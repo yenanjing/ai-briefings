@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Briefing - 2026-11-30</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 40px; padding: 40px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; color: white; }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    header .date { font-size: 1.2em; opacity: 0.9; }
+    header .stats { margin-top: 15px; font-size: 0.95em; opacity: 0.85; }
+    section { margin-bottom: 40px; }
+    h2 { font-size: 1.5em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; color: #1a1a2e; }
+    .paper { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .paper h3 { color: #1a1a2e; margin-bottom: 12px; font-size: 1.1em; }
+    .paper p { margin-bottom: 6px; font-size: 0.92em; color: #4a4a5a; }
+    .paper a { color: #667eea; text-decoration: none; }
+    .paper a:hover { text-decoration: underline; }
+    .repo { background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .repo a { color: #667eea; text-decoration: none; font-size: 1.05em; }
+    .repo .stars { color: #f39c12; font-weight: bold; }
+    .repo p { width: 100%; color: #4a4a5a; font-size: 0.9em; margin-top: 4px; }
+    footer { text-align: center; margin-top: 40px; padding: 20px; color: #888; font-size: 0.9em; }
+    footer a { color: #667eea; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>AI 研究简报</h1>
+    <div class="date">2026-11-30</div>
+    <div class="stats">12 篇精选论文 · 10 个 GitHub 趋势项目 · arXiv 获取级别 L1</div>
+  </header>
+
+  <section>
+    <h2>📌 今日主题</h2>
+    <div class="paper">
+      <p><strong>1. VLA 推理效率工程化</strong>：TrailBlazer-R 用行为分解+投机解码把 VLA 部署延迟砍 1.4-1.5×，端侧 Jetson 可用。</p>
+      <p><strong>2. 量化正确性新发现</strong>：MXFP8 注意力在已发布模型中存在因果性破坏，量化 scale 共享是隐患。</p>
+      <p><strong>3. 安全防御无假设化</strong>：SafeTime 证明时序预测后门防御可以不需要任何干净数据或攻击知识。</p>
+      <p><strong>4. 世界模型评估升级</strong>：LongWM-Bench 揭示「好看」与「记得住、演化得对」是不同能力。</p>
+      <p><strong>5. 共形预测软件危机</strong>：13 个主流包约 30 处缺陷，统计保证在软件层面悄悄丢失。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>📄 论文精选（12 篇）</h2>
+    <div class="paper">
+      <h3>9.6🌟 TrailBlazer-R: Speculative Decoding for Autoregressive Vision-Language-Action Models in Robotics</h3>
+      <p><strong>作者</strong>: Haibo Hu, Weilan Wang, Qiao Li, Nan Guan, Chun Jason Xue</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.36064">2611.36064</a> · <strong>分类</strong>: cs.RO</p>
+      <p><strong>代码</strong>: <a href="https://github.com/DanileHaibo/Trailblazer-R">https://github.com/DanileHaibo/Trailblazer-R</a></p>
+      <p><strong>核心创新</strong>: 将 VLA 七维动作预测拆解为平移连续性/旋转连续性/抓取时机三个行为子任务，用轻量非自回归 drafter 做近似投机解码；控制器感知接受准则以物理单位运动容差判定。WorldVLA/RynnVLA-002 在 LIBERO 四套件 1.42-1.44× 加速、成功率损失 0.2pp 内，Jetson AGX Orin 端侧 1.42-1.52×。</p>
+    </div>
+    <div class="paper">
+      <h3>9.2🌟 VASP: Visual-anchored Agent for Scientific Poster Generation</h3>
+      <p><strong>作者</strong>: Huihan Wang, Jiatian Chen, Yiming Li, Siyuan Zhang, Yanhui Hong, Nan Wang</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.36048">2611.36048</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>代码</strong>: <a href="https://github.com/WTHH031230/VASP">https://github.com/WTHH031230/VASP</a></p>
+      <p><strong>核心创新</strong>: 视觉优先的海报生成 agent：Vision-Centric Anchoring 让关键视觉证据决定空间分配，Semantic-Geometric Decoupling 把科学解释交给 LLM、几何计算交给程序并显式声明 claim-evidence 关系。Paper2Poster 100 篇评测视觉呈现 94.3 vs 88.1，图提取 mAP 94.3 vs 84.1。</p>
+    </div>
+    <div class="paper">
+      <h3>8.8🌟 A Masked Future Is Not a Hidden Future: Keeping MXFP8 Attention Causal</h3>
+      <p><strong>作者</strong>: Pushkar Patel, Romit Jain, Tejesh Bhalla</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.36044">2611.36044</a> · <strong>分类</strong>: cs.LG, cs.AI</p>
+      
+      <p><strong>核心创新</strong>: 首次实证 NVIDIA Blackwell MXFP8 注意力中跨 token 共享量化 scale 会破坏因果性——被 mask 的未来 token 能改变早期 token 的舍入结果，已在已发布模型中验证。提出 token-local scale 因果 kernel，Qwen3-4B 32K 上下文不一致性 0.416%→0.021%，训练吞吐 +4.9%、vLLM FP8 解码 +3.8-9.9%。</p>
+    </div>
+    <div class="paper">
+      <h3>8.8🌟 The Target Betrays the Trigger: Defending Multivariate Time-Series Forecasters Against Backdoor Attacks</h3>
+      <p><strong>作者</strong>: Chibueze Peace Obioma, Youcheng Sun, Edoardo Manino, Mustafa A. Mustafa</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.36079">2611.36079</a> · <strong>分类</strong>: cs.LG, cs.AI</p>
+      
+      <p><strong>核心创新</strong>: 观察到时序预测后门攻击者必须提供训练监督，而该监督在目标侧留下超越相位匹配自然动态的证据。SafeTime 无需干净数据/参考模型/触发器知识，重标注可疑通道目标后重训，植入效应 0.998→0.096；自适应白盒攻击下 0.73-0.95→0.003-0.015。</p>
+    </div>
+    <div class="paper">
+      <h3>8.8🌟 LongWM-Bench: Benchmarking Persistent and Navigable Worlds over Long-Horizon Interaction</h3>
+      <p><strong>作者</strong>: Jiaming Wang, Yufei Chen, Jiangtao Wu 等</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.36088">2611.36088</a> · <strong>分类</strong>: cs.CV</p>
+      
+      <p><strong>核心创新</strong>: 首个面向长时程交互世界模型的持久性与可导航性基准：300 任务、60-180 秒目标 rollout、延迟重访轨迹族。评测 12 个交互世界模型发现外观一致性相近的模型重访记忆差异巨大，相机响应准确可与物理/因果有效性弱并存，连贯场景演化是普遍短板。</p>
+    </div>
+    <div class="paper">
+      <h3>8.6🌟 Clinical Reports Are Not Image Captions</h3>
+      <p><strong>作者</strong>: Ömer Faruk Durugöl, Jiayi Wang, Teodora Spasojevic 等</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.36039">2611.36039</a> · <strong>分类</strong>: cs.CV</p>
+      
+      <p><strong>核心创新</strong>: 指出 3D CT VLM 把放射报告当 caption 训练是错的——报告更像 checklist。STAT 将每句报告改写为「发现名+状态+位置」的 typed findings 并监督到 patch token，仅训 0.65M 线性头。域内胸 CT zero-shot AUROC 87.7、外部医院 82.8、腹部 CT 92.3，全面超越训练编码器的模型。</p>
+    </div>
+    <div class="paper">
+      <h3>8.6🌟 QuoRem: One Quotient-Remainder Parent for Temporal Precision Switching in Diffusion Transformers</h3>
+      <p><strong>作者</strong>: Junzhao Huang, Tai Yu, Yiming Zhou 等</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.36084">2611.36084</a> · <strong>分类</strong>: cs.CV</p>
+      
+      <p><strong>核心创新</strong>: 单父 checkpoint 同时运行 W8A8 与免 adapter W4A4：offset 商余分解将 8-bit 权重无损拆为近无偏 4-bit 商平面+余数平面，Waterline profiler 统一单次/多相切换调度。四个 DiT 骨干上显存减半、较 BF16 最高 2.18× 加速，速度-保真 Pareto 最优。</p>
+    </div>
+    <div class="paper">
+      <h3>8.6🌟 pyconformal: Exact and Fast Conformal Prediction for Tabular Data and Time Series</h3>
+      <p><strong>作者</strong>: Valery Manokhin</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.36063">2611.36063</a> · <strong>分类</strong>: cs.LG</p>
+      
+      <p><strong>核心创新</strong>: 逐模块审计 13 个 Python/R 共形预测包发现约 30 处缺陷：两个预测库 90% 目标仅覆盖 63%，自适应共形推理裁剪工作水平直接丢失保证。发布 MIT 许可的 pyconformal，约 30 种方法全部对照定义与保证测试，Venn-Abers 百万点 0.37s vs 75s。</p>
+    </div>
+    <div class="paper">
+      <h3>8.4🌟 RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction</h3>
+      <p><strong>作者</strong>: Felix Saretzky, Andreas Pauly, Thomas Engel, Jakob Rehof</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.36076">2611.36076</a> · <strong>分类</strong>: cs.LG, cs.AI</p>
+      
+      <p><strong>核心创新</strong>: 首个纯合成数据预训练的剩余寿命预测基础模型：SDE 退化过程+结构因果图生成传感器数据，xLSTM 编码器预测健康状态/退化动态/RUL。九个 run-to-failure 基准零样本评测，在仅有 2-4 台失效记录时超越专门训练的模型。</p>
+    </div>
+    <div class="paper">
+      <h3>8.2🌟 Improved Regret in Adversarial MDPs via Model-Free Self-Normalized Policy Optimization</h3>
+      <p><strong>作者</strong>: Orin Levy, Aviv Rosenberg, Alon Cohen, Yishay Mansour</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.36067">2611.36067</a> · <strong>分类</strong>: cs.LG</p>
+      
+      <p><strong>核心创新</strong>: SN-PO：无模型对抗 MDP 算法，每个状态在与访问频率成反比的 episode 块内固定动作分布再自归一化。遗憾界 O(H^1.75·√(SAK)) 改进此前 H^2.5 并去除加性项，首次在聚合反馈+未知转移下给出 √S 依赖界。</p>
+    </div>
+    <div class="paper">
+      <h3>8.2🌟 Simplicity is Enough: ReAct Agents for Prompt Optimization</h3>
+      <p><strong>作者</strong>: Andrei Dumitrescu, Andrei C. Rusu, Adrian Catalin Badea 等</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.36061">2611.36061</a> · <strong>分类</strong>: cs.CL, cs.AI, cs.LG</p>
+      
+      <p><strong>核心创新</strong>: ReAPO 用最朴素的 ReAct 循环+评估/反思工具做 prompt 优化，证明无需专门的搜索/进化机制即可匹配或超越专用方法，评估 rollout 少 2-7×、API 成本更低。并指出小基准单次评估会因 LLM 方差掩盖真实增益。</p>
+    </div>
+    <div class="paper">
+      <h3>8.0🌟 Aligned, yet distinct: Shared–Private Factorization of Multimodal Representations with Formal Guarantees</h3>
+      <p><strong>作者</strong>: Huyen Vo, María Martínez-García, Jonas Fischer, Isabel Valera</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.36054">2611.36054</a> · <strong>分类</strong>: cs.LG</p>
+      
+      <p><strong>核心创新</strong>: FAnchor 用预训练嵌入上的轻量 adapter 实现共享/私有信息分解：AnchorNCE 将共享表征对齐到算术均值锚点（随模态数线性扩展）并形式化保证块对角结构，私有组件保留全部模态特有信息。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔥 GitHub Trending（按当日新增 Star 降序）</h2>
+    <div class="repo">
+      <a href="https://github.com/elementalsouls/Claude-BugHunter">elementalsouls/Claude-BugHunter</a>
+      <span class="stars">+1221 ⭐ today</span>
+      <p>Claude Code 漏洞挖掘/红队技能包（85 技能）</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/obra/superpowers">obra/superpowers</a>
+      <span class="stars">+826 ⭐ today</span>
+      <p>Agent 技能框架与软件开发方法论</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/mjmirza/app-store-compliance">mjmirza/app-store-compliance</a>
+      <span class="stars">+715 ⭐ today</span>
+      <p>上架合规 playbook + AI 编码 agent skill</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/firecrawl/firecrawl">firecrawl/firecrawl</a>
+      <span class="stars">+655 ⭐ today</span>
+      <p>Agent 知识基础设施，550+ 数据源统一 API</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/HKUDS/CLI-Anything">HKUDS/CLI-Anything</a>
+      <span class="stars">+622 ⭐ today</span>
+      <p>让所有软件 Agent-Native</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/XiaoYouChR/Ghost-Downloader-3">XiaoYouChR/Ghost-Downloader-3</a>
+      <span class="stars">+614 ⭐ today</span>
+      <p>下载器集大成者</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/zhouxiaoka/autoclip">zhouxiaoka/autoclip</a>
+      <span class="stars">+557 ⭐ today</span>
+      <p>本地优先开源 AI 视频剪辑 + MCP</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/mvanhorn/last30days-skill">mvanhorn/last30days-skill</a>
+      <span class="stars">+552 ⭐ today</span>
+      <p>跨平台研究 skill</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/cathrynlavery/diagram-design">cathrynlavery/diagram-design</a>
+      <span class="stars">+530 ⭐ today</span>
+      <p>编码 agent 编辑级图表设计（52 种）</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/jingyaogong/minimind">jingyaogong/minimind</a>
+      <span class="stars">+353 ⭐ today</span>
+      <p>两小时从 0 训 64M 大模型</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Generated on 2026-11-30 · <a href="https://github.com/yenanjing/ai-briefings">GitHub Repo</a></p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Briefing - 2026-12-02</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 40px; padding: 40px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; color: white; }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    header .date { font-size: 1.2em; opacity: 0.9; }
+    header .stats { margin-top: 15px; font-size: 0.95em; opacity: 0.85; }
+    section { margin-bottom: 40px; }
+    h2 { font-size: 1.5em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; color: #1a1a2e; }
+    .paper { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .paper h3 { color: #1a1a2e; margin-bottom: 12px; font-size: 1.1em; }
+    .paper p { margin-bottom: 6px; font-size: 0.92em; color: #4a4a5a; }
+    .paper a { color: #667eea; text-decoration: none; }
+    .paper a:hover { text-decoration: underline; }
+    .repo { background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .repo a { color: #667eea; text-decoration: none; font-size: 1.05em; }
+    .repo .stars { color: #f39c12; font-weight: bold; }
+    .repo p { width: 100%; color: #4a4a5a; font-size: 0.9em; margin-top: 4px; }
+    footer { text-align: center; margin-top: 40px; padding: 20px; color: #888; font-size: 0.9em; }
+    footer a { color: #667eea; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>AI 研究简报</h1>
+    <div class="date">2026-12-02</div>
+    <div class="stats">12 篇精选论文 · 10 个 GitHub 趋势项目 · arXiv 获取级别 L3（RSS 兜底）</div>
+  </header>
+
+  <section>
+    <h2>📌 今日主题</h2>
+    <div class="paper">
+      <p><strong>1. Agent 执行可靠性成为主线</strong>：Navigent 用几何接地执行批评器校验导航动作、SudoBench 揭示 Agent 运行时授权上下文缺失（十个前沿 LLM 联合通过率仅 5.8%）、Boundary Fragility 定位机器人操作失败集中在接触/分支边界——从导航、安全、操作三个角度指向同一结论：Agent 的失败不在"不会想"而在"做不实"。</p>
+      <p><strong>2. RL 后训练的规模化病理</strong>：Endogenous Forgetting 刻画 on-policy RL 中模型自身演化决定数据分布导致的内生遗忘，成功轨迹回放即可缓解；HiCCR 证明多模态 RLVR 统一 token 信用分配经验次优（随机噪声都优于均匀分配）并给出双层重分配修复。</p>
+      <p><strong>3. 可执行世界状态边界明确化</strong>：VideoCoS 系统回答"代码化世界状态何时有用"（显式 3D 几何受益、物理真实性失效），SciGenesis 把可执行世界扩展到 500 个科研仪器，Apollo World 把 Agentic 世界模型推到自动驾驶闭环。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>📄 论文精选（12 篇）</h2>
+    <div class="paper">
+      <h3>9.2🌟 Navigent: A Geometry-Grounded Agentic Framework for Vision Language Navigation</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.34249">2611.34249</a> · <strong>分类</strong>: cs.AI · <strong>代码</strong>: <a href="https://github.com/MarsLab-Navigent/Navigent">GitHub</a></p>
+      <p><strong>核心创新</strong>: 冻结 MLLM 之上构建几何接地执行批评器（GEC），做动作-位移一致性与运动-地标一致性双重校验，检测到偏差即中断剩余动作序列并触发重观测/局部调整/节点恢复。R2R-CE 与 RxR-CE 未见验证集 SR 达 84.0%/86.0%、SPL 72.9%/69.1%，离线自改进只改提示词与批评逻辑不动权重。</p>
+    </div>
+    <div class="paper">
+      <h3>9.0🌟 SudoBench: A Contextual Authorization Benchmark for LLM Agents</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.35886">2611.35886</a> · <strong>分类</strong>: cs.AI · <strong>代码</strong>: <a href="https://github.com/wang-research-lab/SudoBench">GitHub</a></p>
+      <p><strong>核心创新</strong>: 审计 OpenClaw 系 Agent 运行时发现其只校验"消息能否到达 Agent"，指令以纯文本传给模型，授权决策几乎全部在证据不足下做出。135 组成对场景（混淆代理/来源标签间接注入/范围检查注入），同一请求一半须执行一半须拒绝。十个前沿 LLM 联合通过率仅 5.8%，加来源标签+能力清单升至 49%，全拦截 oracle 也只到 63%——授权检查应放进 harness。</p>
+    </div>
+    <div class="paper">
+      <h3>9.0🌟 Endogenous Forgetting in RL Post-Training</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.35529">2611.35529</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 提出"内生遗忘"：模型自身演化决定有效数据分布导致的非平稳性，使旧能力在 on-policy RL 扩展中流失。受控实验证明按时间序训练成功轨迹比乱序遗忘严重得多；成功轨迹回放跨多任务多模型族降低遗忘与性能振荡，pass@1 持平或更高、解覆盖率大幅提升。</p>
+    </div>
+    <div class="paper">
+      <h3>8.8🌟 CoE-Agent: Co-Evolving Patient-Doctor Agents via Interactive Policy Graph Optimization</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.35995">2611.35995</a> · <strong>分类</strong>: cs.AI · <strong>代码</strong>: <a href="https://github.com/hotdogisme/CoE-Agent">GitHub</a></p>
+      <p><strong>核心创新</strong>: 医患双 Agent 共进化框架：动态病人 Agent 维护演化认知状态模拟非平稳行为，医生 Agent 生成 DAG 策略图统一交互/工具/推理，IPGO 联合强化结构有效性与任务正确性；跨任务策略图剪枝聚合后蒸馏统一规划器。MedChain/ClinicalBench 平均分超 SOTA 11.13%/23.63%，推理最快 19.5×。</p>
+    </div>
+    <div class="paper">
+      <h3>8.8🌟 VideoCoS: When Do Executable World States Help Video Reasoning and Generation?</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.35375">2611.35375</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 统一读写形式化：推理=状态查询、生成=状态编辑，用 Blender 代码作为可执行世界状态。七类读写任务给出三条边界结论：显式 3D 几何操作受益、多噪声估计与物理真实性任务失效、推理效果取决于任务相关信息精度而非视觉保真度。为混合世界模型（代码管结构+扩散管渲染）提供实证依据。</p>
+    </div>
+    <div class="paper">
+      <h3>8.8🌟 HiCCR: Not All Tokens Should Be Treated Equally — Context Credits Reassignment</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.37368">2611.37368</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 发现多模态 RLVR 统一 token 优势分配的经验次优性——随机噪声缩放优势都优于均匀分配；从注意力/梯度归因/图像嵌入功能依赖三轴证明视觉 grounding 被削弱，并给出语言先验主导下均匀信用放大文本偏好梯度失衡的理论机制。HiCCR 双层重分配开销 &lt;3%，十个基准达同规模开源 SOTA。</p>
+    </div>
+    <div class="paper">
+      <h3>8.6🌟 VGR-Searcher: Enhancing Visually Grounded Reasoning for Multimodal Search Agents</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.35691">2611.35691</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 数据合成管线针对"看一眼就够"的训练数据缺陷：语义相关图像对比构造需跨多次搜索持续解析的视觉线索，互补推理链单独留多解、组合才唯一确定答案。9B 模型 SFT+RL 后十个视觉搜索基准全面超越专用搜索 Agent，BrowseComp-V³ 领先 14.7 个百分点。</p>
+    </div>
+    <div class="paper">
+      <h3>8.5🌟 Apollo World: Building Driveable Worlds at Scale</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.36445">2611.36445</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 自动驾驶 Agentic 世界模型：交通参与者建模为各怀目标、随自车与其他 Agent 自适应的 AI Agent，交互驱动世界演化，生成式世界按因果序联合产出多视角相机+LiDAR 观测。支持从单场景到连续虚拟 Robotaxi 行程的闭环探索，补足驾驶日志"每段记录只是一种实现"的根本缺陷。</p>
+    </div>
+    <div class="paper">
+      <h3>8.5🌟 Boundary Fragility in Chunked Robot Manipulation and Post-Training</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.35684">2611.35684</a> · <strong>分类</strong>: cs.AI · <strong>代码</strong>: <a href="https://github.com/ershiyidian/libero-selftest">GitHub</a></p>
+      <p><strong>核心创新</strong>: 证明分块机器人操作的失败不在平滑运动段的均匀漂移，而集中在物理接触边界与决策分支边界。针对性干预把异步完成率 41.4%→90.6%、峰值力 452.9N→183.6N；截断反馈边界监督+接触重规划把 flow-matching 卡死恢复 35.0%→88.3%；RL 后训练只坍缩开分支选择，仅跑开步预 RL 策略即恢复 7B VLA 3D 接近覆盖率 0.227→0.342。</p>
+    </div>
+    <div class="paper">
+      <h3>8.4🌟 G-Skill: Graph-Grounded Skill Evolution for Agentic Reinforcement Learning</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.36935">2611.36935</a> · <strong>分类</strong>: cs.AI · <strong>代码</strong>: <a href="https://github.com/XMUDeepLIT/G-Skill">GitHub</a></p>
+      <p><strong>核心创新</strong>: 把累积经验表示为持久任务级状态转移图而非孤立技能：利用跨 rollout 共享状态免 LLM 生成地导出任务/步骤双粒度技能，新 rollout 原位扩图实现技能与策略共进化。ALFWorld/WebShop 上超越技能库基线并普遍提升多种 RL 方法。</p>
+    </div>
+    <div class="paper">
+      <h3>8.3🌟 SciGenesis: Building Executable Scientific Worlds for Embodied Intelligence</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.36784">2611.36784</a> · <strong>分类</strong>: cs.AI · <strong>代码</strong>: <a href="https://rui-li023.github.io/scigenesis-site">项目主页</a></p>
+      <p><strong>核心创新</strong>: 500 个五学科科研仪器资产库（部件级建模+实时状态显示+按手册组装物理/电子机制），共享科学环境打通仪器操作与实验结果；SciGenesis-Bench 评测多模态 LLM/VLA/世界-动作模型。发现：LLM 会读显示认步骤但难以接地控制与阻断证据，SciGenesis 训练的操作策略可可靠迁移真机。</p>
+    </div>
+    <div class="paper">
+      <h3>8.2🌟 MANoR: Agree to Disagree — Multimodal Autonomous Negotiation for Entity Representation Learning</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.36986">2611.36986</a> · <strong>分类</strong>: cs.AI · <strong>代码</strong>: <a href="https://github.com/HubuKG/MANoR">GitHub</a></p>
+      <p><strong>核心创新</strong>: 把模态视为融合前协商的自主语义 Agent：质心引导子空间收缩稳定表征、协商注意力做选择性跨模态交互不坍缩模态边界、不确定性校准融合按维度偶然不确定性与模态级可靠性算关系感知权重。KVC16K Hits@1 相对提升 17.72%。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔥 GitHub Trending（按当日新增 Star 降序）</h2>
+    <div class="repo"><a href="https://github.com/elementalsouls/Claude-BugHunter">elementalsouls/Claude-BugHunter</a><span class="stars">+1,587 ⭐ today</span><p>Claude Code 漏洞挖掘/外部红队技能包，85 个技能</p></div>
+    <div class="repo"><a href="https://github.com/obra/superpowers">obra/superpowers</a><span class="stars">+1,022 ⭐ today</span><p>Agent 技能框架与软件开发方法论</p></div>
+    <div class="repo"><a href="https://github.com/cathrynlavery/diagram-design">cathrynlavery/diagram-design</a><span class="stars">+897 ⭐ today</span><p>面向 Claude Code/Codex/Cursor 的编辑级图表设计</p></div>
+    <div class="repo"><a href="https://github.com/XiaoYouChR/Ghost-Downloader-3">XiaoYouChR/Ghost-Downloader-3</a><span class="stars">+821 ⭐ today</span><p>集大成下载器</p></div>
+    <div class="repo"><a href="https://github.com/firecrawl/firecrawl">firecrawl/firecrawl</a><span class="stars">+814 ⭐ today</span><p>Agent 知识基础设施：网页抓取转 LLM 就绪数据</p></div>
+    <div class="repo"><a href="https://github.com/zhouxiaoka/autoclip">zhouxiaoka/autoclip</a><span class="stars">+799 ⭐ today</span><p>本地优先开源 OpusClip 替代，AI 视频剪辑+MCP</p></div>
+    <div class="repo"><a href="https://github.com/mvanhorn/last30days-skill">mvanhorn/last30days-skill</a><span class="stars">+757 ⭐ today</span><p>跨 Reddit/X/YouTube/HN 研究任意话题的 Agent 技能</p></div>
+    <div class="repo"><a href="https://github.com/jingyaogong/minimind">jingyaogong/minimind</a><span class="stars">+699 ⭐ today</span><p>2 小时从 0 训出 64M 大模型</p></div>
+    <div class="repo"><a href="https://github.com/HKUDS/CLI-Anything">HKUDS/CLI-Anything</a><span class="stars">+618 ⭐ today</span><p>让所有软件 Agent-Native</p></div>
+    <div class="repo"><a href="https://github.com/mjmirza/app-store-compliance">mjmirza/app-store-compliance</a><span class="stars">+571 ⭐ today</span><p>避免 App Store/Google Play 被拒的开源清单</p></div>
+  </section>
+
+  <footer>
+    <p>生成时间：2026-12-02 11:00 CST · 数据来源：arXiv cs.AI RSS（L3 兜底）· <a href="https://yenanjing.github.io/ai-briefings/">索引</a></p>
+  </footer>
+</div>
+</body>
+</html>

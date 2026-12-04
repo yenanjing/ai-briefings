@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Briefing - 2026-12-04</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 40px; padding: 40px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; color: white; }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    header .date { font-size: 1.2em; opacity: 0.9; }
+    header .stats { margin-top: 15px; font-size: 0.95em; opacity: 0.85; }
+    section { margin-bottom: 40px; }
+    h2 { font-size: 1.5em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; color: #1a1a2e; }
+    .paper { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .paper h3 { color: #1a1a2e; margin-bottom: 12px; font-size: 1.1em; }
+    .paper p { margin-bottom: 6px; font-size: 0.92em; color: #4a4a5a; }
+    .paper a { color: #667eea; text-decoration: none; }
+    .paper a:hover { text-decoration: underline; }
+    .repo { background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .repo a { color: #667eea; text-decoration: none; font-size: 1.05em; }
+    .repo .stars { color: #f39c12; font-weight: bold; }
+    .repo p { width: 100%; color: #4a4a5a; font-size: 0.9em; margin-top: 4px; }
+    footer { text-align: center; margin-top: 40px; padding: 20px; color: #888; font-size: 0.9em; }
+    footer a { color: #667eea; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>AI 研究简报</h1>
+    <div class="date">2026-12-04</div>
+    <div class="stats">12 篇精选论文 · 10 个 GitHub 趋势项目 · arXiv 获取级别 L1（完整 OR 查询一次成功）</div>
+  </header>
+
+  <section>
+    <h2>📌 今日主题</h2>
+    <div class="paper">
+      <p><strong>1. Agent 算力经济学与可信自治</strong>：Program Search 经济学给出"模型 &gt; 搜索方法 &gt; 预算"的投入优先级（等算力下进化系统不优于简单 Greedy）；Copanion 用证据契约+人类介入把自主研究 Agent 做到可审计；PreVision 主张 coding agent 的世界模型应预测"产品级结果"（官方测试是否通过）而非下一观测。</p>
+      <p><strong>2. 具身与世界模型</strong>：GRIPWorld 单次前传几何引导的交互感知机器人世界模型、PingParty 首个"世界不暂停"的实时多 Agent 协同基准、ArticuLatent 把铰接推理接进预训练 3D 生成器隐空间、Post-Grasp Retrieval 零样本 VLM 空间推理解决杂乱场景抓取后回收。</p>
+      <p><strong>3. 生成系统工程化</strong>：AR 视频 KV 缓存实证（middle KV 是连续视觉参考，保留它因果提升长程一致性）、Wayfarer 一致性驱动扩展可探索 3DGS 世界、C2R 驾驶 VLA 单次自回归完成轨迹自精化并刷新 NAVSIM 系列 SOTA。</p>
+      <p><strong>4. 训练病理诊断与修复</strong>：Recentering 定位 OPSD 蒸馏学生的逐层激活偏移并给出免训练推理时修正；MURL 用 RL 学习流式视频记忆更新策略替代启发式压缩。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>📄 论文精选（12 篇）</h2>
+    <div class="paper">
+      <h3>9.0🌟 The Economics of LLM-Driven Program Search: What Model, Method, and Budget Achieve</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.04951">2612.04951</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 首个把模型、搜索方法、算力预算三输入放进同一共享环境的最完整受控评估（20 任务 × 7 方法 × 9 模型）。三条结论：计算成本计量单位决定方法排名（进化系统每次尝试耗中位净 token 达 4.3 倍，等算力下不优于 Greedy/Parallel Greedy）；更强模型 &gt; 更好搜索方法；预算收益递减（1000→3000 次尝试成本三倍无明确提升）。提出 SFPG（强模型链交给便宜模型），0.16-0.70× 成本持平质量。给从业者的优先级：先模型、再简单贪心循环、最后预算。</p>
+    </div>
+    <div class="paper">
+      <h3>8.8🌟 Coarse-to-Refine: Trajectory Self-Refinement in Single Autoregressive Pass for Driving VLA</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.04922">2612.04922</a> · <strong>分类</strong>: cs.CV · <strong>代码</strong>: <a href="https://mashiroln.github.io/coarse2refine/">项目主页</a></p>
+      <p><strong>核心创新</strong>: 驾驶 VLA 轨迹自精化框架：单次自回归 pass 内先出粗轨迹、对其显式推理、再自回归生成精化轨迹。证明精化公式本身驱动 IL 提升、并让 RL 能利用推理内容进一步优化。NAVSIM v1 92.1 PDMS、v2 90.4 EPDMS†、NavHard 49.6 EPDMS，全面 SOTA。</p>
+    </div>
+    <div class="paper">
+      <h3>8.8🌟 Predict the Product, Not the Observation: Product-Level World Models for Coding Agents</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.04946">2612.04946</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 指出 coding agent 的世界模型不应预测下一观测（编辑成功与否返回同样的确认），而应预测产品级状态：代码是否通过官方测试、渲染程序行为如何。PreVision 在训练时把验证过的产品预测写入关键决策点的推理中，教会 agent 预期结果并依自己的预测行动。ProWM-Bench 上任务成功率较 agent-only 训练 +10.4pp（SWE-MM）、+7.7pp（SWE-rebench V2 + ScaleSWE）。</p>
+    </div>
+    <div class="paper">
+      <h3>8.8🌟 Copanion: Towards a Trustworthy Autonomous Research Agent</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.04936">2612.04936</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 提出可信自主研究三原则（自我改进、可审计、人类能动性），落地为经验驱动方法演化 + 结构化证据契约 + 交互式 Generative-UI 报告 + 主动/被动人类转向。论文评审分超最强基线 7.0%，推荐系统模型超越人类 SOTA 与 Codex 开发方法，post-training 推理准确率比 Codex 高 25%，每断言文件读取少 51.7%。</p>
+    </div>
+    <div class="paper">
+      <h3>8.6🌟 Shifted in Training, Recovered at Inference: Recentering Thinking Models in Privileged On-Policy Self-Distillation</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.04920">2612.04920</a> · <strong>分类</strong>: cs.CL</p>
+      <p><strong>核心创新</strong>: 诊断 OPSD 应用于长 CoT 思考模型的性能退化/引用幻觉/抑制重考虑三大问题：学生与基座在共享前缀上的残差流差异主要是每层一个与问题无关的公共偏移向量。Recentering 免训练推理时减去该偏移即逆转退化：Qwen3（1.7B/4B/8B）与 OLMo 3（7B）上恢复全预算精度、短预算保留 58-95% OPSD 增益、引用幻觉降 56-75%、恢复 35-63% 被抑制的重考虑。</p>
+    </div>
+    <div class="paper">
+      <h3>8.4🌟 Learning Memory Update Policies for Streaming Video Understanding through RL (MURL)</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.04928">2612.04928</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 用 RL 学习视觉 token 保留策略替代启发式记忆压缩：冻结 VLM 骨干，轻量选择器对历史与新观测 token 打分，历史门控融合当前上下文分数与存储重要性估计指导反复压缩，视频级 caption 反馈训练。适配混合骨干线性注意力层（传统 KV 剪枝不适用），Qwen3.5-4B/9B 在 StreamingBench/OVO-Bench/Video-MME 流式协议下验证有效。</p>
+    </div>
+    <div class="paper">
+      <h3>8.4🌟 GRIPWorld: Interaction-Aware Robot World Modeling with Single-Pass Geometric Guidance</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.04926">2612.04926</a> · <strong>分类</strong>: cs.RO</p>
+      <p><strong>核心创新</strong>: 动作条件机器人世界模型：深度预测分支单次前传学习未来场景结构并提供中间特征引导 RGB 去噪（无需采样完整未来深度序列），交互区域定向监督保留操作关键局部信息。视觉保真度、空间一致性、局部交互质量均提升，真机实验验证可用于策略评估与合成数据增强的策略改进。</p>
+    </div>
+    <div class="paper">
+      <h3>8.3🌟 What to Cache for Consistent Autoregressive Video Generation</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.04959">2612.04959</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 聚焦 AR 视频生成 KV 缓存中被忽视的 middle KV（介于初始 sink 与近期窗口之间）：跨多个视频生成骨干的实证确立保留 middle KV 因果提升长程一致性，两个发现——对 middle KV 的注意力广泛分布而非集中于特定帧或提示转换边界；middle KV 充当连续视觉参考，其缓存误差会传播到后续帧（按与最新帧相似度选历史会放大误差）。</p>
+    </div>
+    <div class="paper">
+      <h3>8.3🌟 Post-Grasp Retrieval in Cluttered Scenes via Zero-Shot VLM-guided Spatial Reasoning and Active Perception</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.04919">2612.04919</a> · <strong>分类</strong>: cs.RO · <strong>代码</strong>: <a href="https://github.com/HFTshoon/post-grasp-retrieval">GitHub</a></p>
+      <p><strong>核心创新</strong>: 干扰感知的抓取后回收框架：体素化主动感知模块获取信息量视角，VLM 聚合把图像级方向推理转为 3D 回收方向场，结合 TSDF 几何评分选择兼顾语义合理性与几何可行性的提取方向。相比 FetchBench 模仿学习基线扰动减少 56.8%/51.3%，代码开源。</p>
+    </div>
+    <div class="paper">
+      <h3>8.3🌟 Wayfarer: Expanding Explorable 3D Worlds via Consistency-Driven Image Generation</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.04915">2612.04915</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 免训练从单图/文本构建并扩展 3DGS 世界，支持全向观看与远距探索。核心思路：把已累积 3D 世界同时用作图像生成条件与一致性验证参考——生成器只补未见区域与缺失细节，VLM agent 系统检查生成全景与更新后 3D 世界的一致性并指导修复。长路线下比现有方法更锐利完整，支持世界编辑与探索方向引导。</p>
+    </div>
+    <div class="paper">
+      <h3>8.2🌟 PingParty: Real-Time Coordination of Embodied Agent Teams</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.04935">2612.04935</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 首个针对"世界不暂停"实时协同的具身 Agent 团队基准：现有评测都在世界暂停时进行，掩盖了决策与通信的物理时间成本。120Hz 2-4 人平台跳跃游戏 + 1Hz 10/25 人团队 WoW 副本两种环境，刻画固定决策-动作延迟下的速度-表达力张力，暴露基于过期世界状态行动的失败模式。</p>
+    </div>
+    <div class="paper">
+      <h3>8.1🌟 ArticuLatent: Grounding Articulation in Generative Latent Space</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.04937">2612.04937</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 把预训练 3D 生成器改造为铰接接地的几何特征骨干：空间结构化隐变量与中间流特征保留细粒度表面细节并捕获全对象上下文。VLM agent 提供运动学图 + 每个可动部件单次点选，三个轻量解码器完成部件分割、标签上采样与关节参数估计，在铰接监督稀缺下实现精确部件几何与关节建模。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔥 GitHub Trending（按当日新增 Star 降序）</h2>
+    <div class="repo"><a href="https://github.com/elementalsouls/Claude-BugHunter">elementalsouls/Claude-BugHunter</a><span class="stars">+1,422 ⭐ today</span><p>Claude Code 漏洞挖掘/外部红队技能包（85 技能/16 命令/681 披露报告模式）</p></div>
+    <div class="repo"><a href="https://github.com/firecrawl/firecrawl">firecrawl/firecrawl</a><span class="stars">+966 ⭐ today</span><p>Agent 知识基础设施：连接 Agent 与网页及 Alexandria 库</p></div>
+    <div class="repo"><a href="https://github.com/obra/superpowers">obra/superpowers</a><span class="stars">+904 ⭐ today</span><p>Agent 技能框架与软件开发方法论</p></div>
+    <div class="repo"><a href="https://github.com/cathrynlavery/diagram-design">cathrynlavery/diagram-design</a><span class="stars">+759 ⭐ today</span><p>面向 Claude Code/Codex/Copilot/Cursor 的编辑级图表设计（54 种图型）</p></div>
+    <div class="repo"><a href="https://github.com/mvanhorn/last30days-skill">mvanhorn/last30days-skill</a><span class="stars">+689 ⭐ today</span><p>跨 Reddit/X/YouTube/TikTok/HN 研究任意话题的 Agent 技能</p></div>
+    <div class="repo"><a href="https://github.com/HKUDS/CLI-Anything">HKUDS/CLI-Anything</a><span class="stars">+585 ⭐ today</span><p>让所有软件 Agent-Native</p></div>
+    <div class="repo"><a href="https://github.com/jingyaogong/minimind">jingyaogong/minimind</a><span class="stars">+513 ⭐ today</span><p>2 小时从 0 训出 64M 大模型</p></div>
+    <div class="repo"><a href="https://github.com/google-labs-code/stitch-skills">google-labs-code/stitch-skills</a><span class="stars">+490 ⭐ today</span><p>Stitch MCP 服务器的 Agent Skills 库（兼容 Claude Code/Cursor/Gemini CLI）</p></div>
+    <div class="repo"><a href="https://github.com/mjmirza/app-store-compliance">mjmirza/app-store-compliance</a><span class="stars">+402 ⭐ today</span><p>避免 App Store/Google Play 被拒：128 种拒绝模式 + AI coding agent 技能</p></div>
+    <div class="repo"><a href="https://github.com/Tracer-Cloud/opensre">Tracer-Cloud/opensre</a><span class="stars">+365 ⭐ today</span><p>CI/CD 可靠性开源 Agent</p></div>
+  </section>
+
+  <footer>
+    <p>生成时间：2026-12-04 11:00 CST · 数据来源：arXiv API（L1 完整 OR 查询）· <a href="https://yenanjing.github.io/ai-briefings/">索引</a></p>
+  </footer>
+</div>
+</body>
+</html>

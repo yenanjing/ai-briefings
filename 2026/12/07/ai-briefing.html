@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Briefing - 2026-12-07</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 40px; padding: 40px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; color: white; }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    header .date { font-size: 1.2em; opacity: 0.9; }
+    header .stats { margin-top: 15px; font-size: 0.95em; opacity: 0.85; }
+    section { margin-bottom: 40px; }
+    h2 { font-size: 1.5em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; color: #1a1a2e; }
+    .paper { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .paper h3 { color: #1a1a2e; margin-bottom: 12px; font-size: 1.1em; }
+    .paper p { margin-bottom: 6px; font-size: 0.92em; color: #4a4a5a; }
+    .paper a { color: #667eea; text-decoration: none; }
+    .paper a:hover { text-decoration: underline; }
+    .repo { background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .repo a { color: #667eea; text-decoration: none; font-size: 1.05em; }
+    .repo .stars { color: #f39c12; font-weight: bold; }
+    .repo p { width: 100%; color: #4a4a5a; font-size: 0.9em; margin-top: 4px; }
+    footer { text-align: center; margin-top: 40px; padding: 20px; color: #888; font-size: 0.9em; }
+    footer a { color: #667eea; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>AI 研究简报</h1>
+    <div class="date">2026-12-07</div>
+    <div class="stats">12 篇精选论文 · 10 个 GitHub 趋势项目 · arXiv 获取级别 L1（完整 OR 查询一次成功）</div>
+  </header>
+
+  <section>
+    <h2>📌 今日主题</h2>
+    <div class="paper">
+      <p><strong>1. Agent 自进化与形式化保障</strong>：Lean-Blockchain Agentic Coding 用 Lean 4 内核证明把"Agent 任意改代码"约束为语义等价定理成立（41 轮提速 29 倍）；S-Code 把验证过的修复蒸馏为可审批、可共享的经验与技能（成功率 +10.6/12.0pp、少 22-23% 调用）；icm-architect 爆火（+2,723⭐）延续"文件夹结构即 Agent 架构"的轻量化组织思路。</p>
+      <p><strong>2. 跨具身与实时交互</strong>：EmbodiX 首次实现零样本控制未见机器人机体（8.1%→44.8%），配套 11 万配置形态数据集；JoyTwin 异步双系统让 VLM 在实时 3D 游戏中边想边做且推理成本反降 32.7%；SKS 用 Backup 估值做预算感知 kernel 搜索（2.196× 加速）。</p>
+      <p><strong>3. 模型能力边界诊断</strong>：Rate/class/missing conserved quantity 用守恒量刻画规模化语言模型的"墙"：上下文承诺一两个窗口跳后即丢失；CausalNarrative 证明规则反事实 97.4% 的能力在叙事形式下崩塌到 32.5%；Cost-Aware Routing 把 LLM 路由重构为 MCR/ICR/ACR 三类经济学问题。</p>
+      <p><strong>4. 空间与城市智能</strong>：UrbanAtlas 8B agentic VLM 做城市时空推理（超基座 35.9%）；SpatialMem 跨视角 3D 记忆解决单目重建身份错误（ReVSI 65.3%）；GroundTeX 从 LaTeX 原生 PDF tagging 生成忠实训练数据（错误少 7-26 倍）。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>📄 论文精选（12 篇）</h2>
+    <div class="paper">
+      <h3>9.2🌟 Lean-Blockchain Agentic Coding: Certifying Existing Python in Lean 4</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.07467">2612.07467</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 把 Lean 4 形式化验证引入生产级 Python 代码的 agentic coding：每个代码版本是一个"区块"，由 Lean 内核用证明接受其变更，重认证保持局部化（只证改动部分）。用可执行 Lean 规约 PySem 迭代构建 Python 3.13 语义解释器链，41 轮内把认证解释器在排序/图程序核心集上提速 29.0 倍，为"Agent 任意改代码但语义等价定理必须成立"的约束式编程范式给出首个生产语言实现。</p>
+    </div>
+    <div class="paper">
+      <h3>9.0🌟 Robot morphology bridges task intent and robot-native action for embodied intelligence (EmbodiX)</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.07456">2612.07456</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 首个零样本跨具身控制框架：大规模形态-表征预训练把标准机器人描述（URDF）转为可复用表征，将共享任务意图翻译为身体可行、机器人原生的动作，无需目标机体示教或参数更新。配套发布首个专为跨具身泛化构建的大规模形态数据集 EmbodiVerse-110K（110,602 条可溯源配置）。零样本成功率：6-7 自由度末端执行器空间迁移 8.1%→44.8%，36 组未见臂-夹爪组合 11.6%→38.5%。</p>
+    </div>
+    <div class="paper">
+      <h3>8.9🌟 GroundTeX: From Tagged PDF Compilation to Faithful Training Data for Document Parsing</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.07483">2612.07483</a> · <strong>分类</strong>: cs.CV · <strong>代码</strong>: <a href="https://github.com/phorn1/groundtex">GitHub/项目页</a></p>
+      <p><strong>核心创新</strong>: 发现文档解析模型的训练标注本身就是错误源头（丢内容、乱序、公式表格错乱），提出用 LaTeX 原生 PDF tagging 生成忠实标注的全自动管线：编译 LaTeX 到 tagged PDF 并提取页级标注（阅读顺序内容块+边界框、LaTeX 公式、HTML 表格）。发布 120 万页训练数据与 GroundTeX-Bench，标注错误比 DocGenome、NVIDIA NVpdftext 等四个既有管线少 7-26 倍；5 万页 GroundTeX 微调效果超过 25 万页其他管线数据。</p>
+    </div>
+    <div class="paper">
+      <h3>8.8🌟 Rate, class, and the missing conserved quantity in language models</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.07486">2612.07486</a> · <strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: 用物理学守恒量视角刻画规模化语言模型的"墙"：局部规则决定速率、结构性质决定增长类，改进速率永不改变类。在 transformer 相互作用粒子模型上计算三个层级：无界残差流携带扰动的传播距离是有界归一化的 5.6-27 倍（源于流增长而非敏感度）；任何规模下上下文中已做出的"承诺"在十个窗口跳后都衰减到随机水平。假设语言模型必须守恒的量是上下文中已做的承诺集合——现有模型一两个窗口跳后就丢失，这是当前架构的基线缺陷。</p>
+    </div>
+    <div class="paper">
+      <h3>8.7🌟 Verified Experience and Shared Skills for Safe, Speedy, Self-Evolving Coding Agents (S-Code)</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.07455">2612.07455</a> · <strong>分类</strong>: cs.SE · <strong>代码</strong>: <a href="https://al2wang.github.io/s-code/">GitHub/项目页</a></p>
+      <p><strong>核心创新</strong>: 开源 coding harness 的自进化层：把 Agent 验证过的修复蒸馏为短小可复用的"经验"（模型权重与代码不变），失败检查通过后才提炼候选、审批后才准入后续会话；发布的 Skill 需要两名非发布者评估者报告合格结果才能触达其他 Agent。循环编码/终端任务上成功率较无记忆提升 10.6/12.0 个百分点（Holm 校正显著），每解决任务少用 22-23% 模型调用，且全面优于同源运行构建的摘要式记忆。</p>
+    </div>
+    <div class="paper">
+      <h3>8.6🌟 JoyTwin: Acting While Thinking in Real-Time 3D Games</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.07498">2612.07498</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 异步双系统 Agent 解决 VLM 实时交互难题：深思 Planner 推理任务并制定子目标，快速多模态 Executor 在 Planner 思考期间持续观察并行动，Planner 必要时也可直接介入游戏。无需游戏特定训练，同一深思骨干下 20 款实时 3D 游戏 28 场对局赢 20 场，超越 SOTA 游戏 Agent VISTA；额外控制回路反而使整体推理成本下降 32.7%（单 agent 游戏 30.8%、对抗局 34.6%）。</p>
+    </div>
+    <div class="paper">
+      <h3>8.5🌟 Three Types of Cost-Aware LLM Routing</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.07500">2612.07500</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 从经济学视角重构成本感知 LLM 路由领域：按推理资源的估值、约束与分配方式划分三类基本问题——边际成本路由 MCR（质量增益 vs 增量成本）、个体成本路由 ICR（个体预算内最优质量）、聚合成本路由 ACR（共享预算跨查询最优分配）。建立统一评估框架（预测精度、质量-成本前沿、各类型专属指标），8 种路由方法在金融成本与能耗估算下系统实验：质量-成本前沿相似的方法在特定成本目标上表现差异巨大；刻画三类数学性质、等价条件与预测误差影响。</p>
+    </div>
+    <div class="paper">
+      <h3>8.4🌟 CausalNarrative: Benchmarking Counterfactual Reasoning in LLMs with Corresponding Rules and Narratives</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.07472">2612.07472</a> · <strong>分类</strong>: cs.CL</p>
+      <p><strong>核心创新</strong>: 揭示 LLM 反事实推理对表达形式的敏感性：1,000 道由结构因果模型精确枚举求解的题目，每题一条显式规则文本 + 三条对应叙事（共 4,000 评测文本），诊断性证据约束与罕见反例区分逻辑必然与合理预测。三个 LLM 三次重复运行：显式规则 97.38% → 叙事 32.46%，而等长的扩展规则仍有 97.01%——强规则反事实能力不能迁移到对应叙事，暴露叙事理解中因果机制识别的深层缺陷。</p>
+    </div>
+    <div class="paper">
+      <h3>8.3🌟 UrbanAtlas: An Agentic Vision-Language Model for Spatio-Temporal Reasoning in Dynamic Urban Sensing</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.07530">2612.07530</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 8B agentic VLM 做动态城市感知时空推理：构建覆盖卫星/街景/跨视角的大规模时空感知数据集（五大任务族），把异构任务形式化为带虚拟工具的 agentic 推理过程，提出 Dynamic Process-Aware 奖励联合评估工具使用、中间推理、输出结构与答案准确率并跨组件/步骤动态分配信用。12 项评测设置平均准确率 0.608，超 Qwen3-VL-8B 基座 35.9%，未见城市迁移与外部基准零样本泛化均强。</p>
+    </div>
+    <div class="paper">
+      <h3>8.2🌟 CORE-MAS: Counterfactual, Task-Aware Recoverable Memory for Collaborative LLM Agents</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.07503">2612.07503</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 提出任务-能力-可恢复集体记忆（TCRM）：以存储预算与访问权限下"充分证据路径的存活"评估记忆放置。三机制协同——TW-Hyper 把任务证据表示为溯源标注的 AND/OR 结构、CWRA 按故障加权覆盖增益分配记录与证据束、ECCR 校验检索记录并做一轮定向检索恢复遗漏证据。采购基准上故障加权任务准确率超复制式/任务感知基线 12.9-28.8 个百分点，100% 预算时与 oracle 参考差距一个点以内。</p>
+    </div>
+    <div class="paper">
+      <h3>8.1🌟 SpatialMem: Object-Level 3D Memory Boosts Spatial Understanding from Monocular Videos</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.07511">2612.07511</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 解决单目重建中相邻物体融合/单物体碎裂的身份错误：跨视角视觉证据做跨视角精化，分离粘连物体、合并碎裂实例，把物体及其几何支撑组织为可复用 3D 记忆，支撑显式空间程序与可学习问答读出（接入冻结 VLM）。每视频最多 300 帧 RGB 即在 ReVSI 七任务平均 65.3% 领先，计数/绝对距离/相对距离/房间面积全部第一；学习读出让 Qwen3-VL-8B 在 SQA3D/ScanQA 提升 5.4/2.3 个百分点。</p>
+    </div>
+    <div class="paper">
+      <h3>8.0🌟 SKS: Speculative Kernel Search with Budget-Aware Backup Valuation</h3>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.07459">2612.07459</a> · <strong>分类</strong>: cs.PF</p>
+      <p><strong>核心创新</strong>: LLM 驱动 GPU kernel 优化的搜索策略：单次生成同时构造主实现 Main 与至多一个可独立测试的 Backup（来自生成器指定的核心编辑），预算感知评分结合即时效用与 Backup 的增量延续价值（考虑 Main 未达标概率与剩余预算）。推导末槽位 Backup 增量价值的解析式。59 个 KernelBench 任务（每任务至多 20 槽）上对 PyTorch eager 几何平均加速 2.196 倍，37 任务至少 1.05 倍，双指标超六个基线；133 个 Backup 中 11 个改进现任、4 个任务靠 Backup 首次达标。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔥 GitHub Trending（按当日新增 Star 降序）</h2>
+    <div class="repo"><a href="https://github.com/RinDig/icm-architect">RinDig/icm-architect</a><span class="stars">+2,723 ⭐ today</span><p>Agent skill：把任意流程/想法/问题设计为 ICM 工作区（文件夹结构即 Agent 架构），或把现有文件夹重构为 ICM</p></div>
+    <div class="repo"><a href="https://github.com/Niko1221/Strata">Niko1221/Strata</a><span class="stars">+1,170 ⭐ today</span><p>消费级硬件一键运行大模型：推理引擎支持 Intel/AMD/Nvidia/Apple 全平台（Win/Linux/Mac）</p></div>
+    <div class="repo"><a href="https://github.com/thesysdev/openui">thesysdev/openui</a><span class="stars">+1,056 ⭐ today</span><p>生成式 UI 开放标准</p></div>
+    <div class="repo"><a href="https://github.com/Infisical/infisical">Infisical/infisical</a><span class="stars">+702 ⭐ today</span><p>开源密钥/证书/访问与 AI Agent 安全平台</p></div>
+    <div class="repo"><a href="https://github.com/unslothai/unsloth">unslothai/unsloth</a><span class="stars">+476 ⭐ today</span><p>本地 UI 运行与训练 LLM/diffusion 模型，支持 GGUF/MLX/Qwen4/DeepSeek-V4.1/FLUX 等</p></div>
+    <div class="repo"><a href="https://github.com/andrewyng/openworker">andrewyng/openworker</a><span class="stars">+427 ⭐ today</span><p>吴恩达团队开源 AI 同事桌面应用 + Harness SDK：本地优先、治理内建（审批阶梯/审计/沙箱）</p></div>
+    <div class="repo"><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">ChromeDevTools/chrome-devtools-mcp</a><span class="stars">+405 ⭐ today</span><p>给 coding agent 用的 Chrome DevTools MCP</p></div>
+    <div class="repo"><a href="https://github.com/ArnasDon/wacrm">ArnasDon/wacrm</a><span class="stars">+357 ⭐ today</span><p>WhatsApp 自托管 CRM 模板：共享收件箱/联系人/销售管道/群发/无代码自动化</p></div>
+    <div class="repo"><a href="https://github.com/jundot/omlx">jundot/omlx</a><span class="stars">+306 ⭐ today</span><p>Apple Silicon LLM 推理服务器：连续批处理 + SSD 缓存，macOS 菜单栏管理</p></div>
+    <div class="repo"><a href="https://github.com/jesdga95/basalt">jesdga95/basalt</a><span class="stars">+304 ⭐ today</span><p>NVIDIA Blackwell 优化本地推理引擎</p></div>
+  </section>
+
+  <footer>
+    <p>生成时间：2026-12-07 11:00 CST · 数据来源：arXiv API（L1 完整 OR 查询）· <a href="https://yenanjing.github.io/ai-briefings/">索引</a></p>
+  </footer>
+</div>
+</body>
+</html>

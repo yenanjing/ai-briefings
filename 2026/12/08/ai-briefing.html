@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Briefing - 2026-12-08</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 40px; padding: 40px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; color: white; }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    header .date { font-size: 1.2em; opacity: 0.9; }
+    header .stats { margin-top: 15px; font-size: 0.95em; opacity: 0.85; }
+    section { margin-bottom: 40px; }
+    h2 { font-size: 1.5em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; color: #1a1a2e; }
+    .paper { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .paper h3 { color: #1a1a2e; margin-bottom: 12px; font-size: 1.1em; }
+    .paper p { margin-bottom: 6px; font-size: 0.92em; color: #4a4a5a; }
+    .paper a { color: #667eea; text-decoration: none; }
+    .paper a:hover { text-decoration: underline; }
+    .repo { background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .repo a { color: #667eea; text-decoration: none; font-size: 1.05em; }
+    .repo .stars { color: #f39c12; font-weight: bold; }
+    .repo p { width: 100%; color: #4a4a5a; font-size: 0.9em; margin-top: 4px; }
+    footer { text-align: center; margin-top: 40px; padding: 20px; color: #888; font-size: 0.9em; }
+    footer a { color: #667eea; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>AI 研究简报</h1>
+    <div class="date">2026-12-08</div>
+    <div class="stats">12 篇精选论文 · 10 个 GitHub 趋势项目 · arXiv 获取级别 L1（完整 OR 查询一次成功）</div>
+  </header>
+
+  <section>
+    <h2>📌 今日主题</h2>
+    <div class="paper">
+      <p><strong>1. VLA 部署可靠性与安全</strong>：三篇论文聚焦"机器人策略上线后怎么办"——System 0.5 在冻结 VLA 与机器人本体间插入恢复层，未知底层变化下 π0.5 成功率 76.9%→84.7%；DETOX 只读机器人遥测做运行时防御，391 次突发危害 99% 提前告警、93% 阻止；What-If Weights 用"预调权重包+旋钮"让冻结世界模型免微调适配物理故障（成功率 2.8%→60-80%）。</p>
+      <p><strong>2. 世界模型与具身协同</strong>：TeamEgoWAM 首个多智能体自我中心世界-动作模型（联合位置误差降 13.3%）；RAPID-WAM 发现只保留 1/4 动作敏感特征即可保性能，世界条件表征压缩 11,760 倍、推理加速 4.53 倍；RoVLA 层级化 Ground-and-Align 后训练让视频预训练 VLA 迁移到目标机器人（LIBERO-10 93.8%）。</p>
+      <p><strong>3. Agent 可靠性与评测</strong>：ChemFlowAgent 用可检规约+验证路由调试生成可执行化工流程仿真（87.06% vs mini-SWE-agent +25.59pp）；Retry, Repeat or Quit 系统测量 15 个本地小模型工具调用失败后的行为——错误记录反而让 0.36B-1.7B 模型更可能重复失败调用；LLM 合谋检测器被因果对照实验揭穿：只看"聊了什么"分不清改变行为的协调与纯粹对话。</p>
+      <p><strong>4. 推理系统与效率</strong>：FLOP 延迟排名在 TPU v5p 与 v6e 间反转（roofline 交叉点实证）；DAPC 去偏注意力提示压缩修复位置偏置与短语碎片两种失败模式；LIME 做 SNN-chiplet LIF 压缩协同设计（膜电位内存降 32 倍）。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>📄 论文精选（12 篇）</h2>
+    <div class="paper">
+      <h3>9.0🌟 The Autonomous Research Compiler for Physics-Verified Device Design (ARC)</h3>
+      <p><strong>作者</strong>: Rui Ding, Junhong Chen, Yuxin Chen · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.08604">2612.08604</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 把 138.9 万篇全文论文编译为 555 万个类型化器件图，并在其上运行物理验证闭环研究：先固定 13 器件族/93 架构/231 组件角色/22 物理关系的 schema，编译器只产出 schema 合法图；单一通用器件孪生跨 93 种架构排序组件替换，49 个 fail-closed 物理引擎独享科学论断认证权——任何论断没有可执行物理验证即不成立。25 个计算协同设计问题上得分 94.71，远超两个带搜索与代码执行的前沿模型（74.38/70.30），且后者在禁止下结论的阴性对照上 50 次响应零弃权。</p>
+    </div>
+    <div class="paper">
+      <h3>8.9🌟 System 0.5: Learning to Restore Nominal VLA Execution Under Unknown Low-Level Changes</h3>
+      <p><strong>作者</strong>: Sangho Yun, Minsoo Kim, Hwanjo Yu · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.08624">2612.08624</a> · <strong>分类</strong>: cs.RO</p>
+      <p><strong>核心创新</strong>: 在冻结 VLA 与"System 0"（控制器+机器人本体）之间插入一个恢复层：在线估计 System 0 动力学，把每个指令块向其名义执行校正，无需辨识阶段、仿真内经学习前向模型训练（无 RL）。八种训练中未见的 System 0 变化下，π0.5 的 LIBERO 成功率 76.9%→84.7%；对照实验（向指令本身校正反而降到 25.6%）支持"名义执行"才是正确参考；同一层免重训练迁移到 OpenVLA-OFT 与 GR00T N1.7，真实 UR5e 上自由运动跟踪误差降 87%、任务中位时间减半。</p>
+    </div>
+    <div class="paper">
+      <h3>8.8🌟 DETOX: Runtime Defense for Vision-Language-Action Models under Attack</h3>
+      <p><strong>作者</strong>: Sangho Yun, Minsoo Kim, Hwanjo Yu · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.08621">2612.08621</a> · <strong>分类</strong>: cs.RO</p>
+      <p><strong>核心创新</strong>: 针对"攻击者可篡改 VLA 权重/指令/相机图像"的运行时防御：放弃所有可被攻击者影响的监控面，只读机器人自身遥测（攻击者只能通过物理移动改变它），按同物理上下文的干净步打分，告警即保持。仅用干净运行与模拟物理故障拟合、无攻击数据，后门与指令攻击下 391 次突发松脱/过力/超速 99% 在发生前告警、93% 被阻止；干净无害回合误报仅 0.56%；真实 UR5e 上 10 次后门触发开爪保住 9 次。与 System 0.5 同团队，构成 VLA 部署"恢复+防御"组合。</p>
+    </div>
+    <div class="paper">
+      <h3>8.8🌟 What-If Weights: Adapting a Frozen World Model to Physical Faults with a Few Dials</h3>
+      <p><strong>作者</strong>: Mohammed Ishaq Ansari, Naveed Akhtar · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.08607">2612.08607</a> · <strong>分类</strong>: cs.RO</p>
+      <p><strong>核心创新</strong>: 部署后物理会变而世界模型冻结在训练物理上——提出部署前在可开关故障的基础仿真器里预调模型副本，把与原权重的差值存为 what-if 包；机器人上按旋钮缩放叠加到冻结权重，每步从预测-观测差重新估计旋钮，且只需在规划器打分的少数坐标上估计（1400 万权重模型归结为推断 2-3 个旋钮）。五个故障设定上三个旋钮把成功率从最高 2.8% 提到 60.0-80.0%（在线微调同期仅 3.3-56.7%）；对他人发布的模型事后套用，两个旋钮在全部五个故障上超越已发表在线自适应方法最多 22.4 分。</p>
+    </div>
+    <div class="paper">
+      <h3>8.7🌟 RAPID-WAM: Rethinking the World-Action Interface for Compact Action Decoding</h3>
+      <p><strong>作者</strong>: Xiaoheng Ma, Yichen Lai, Jinhao Zhang, Hongrui Wang 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.08628">2612.08628</a> · <strong>分类</strong>: cs.RO</p>
+      <p><strong>核心创新</strong>: 对三种代表性世界-动作模型做特征干预，发现只保留约 1/4 最动作敏感的世界特征即可保持接近全量访问的闭环性能；据此提出轻量世界-动作接口：任务条件查询从多个世界模型深度读取并压缩表征为紧凑控制条件再解码动作。默认动作-only 设定下，送入动作解码的世界条件表征压缩 11,760 倍，LIBERO-Plus 成功率 49.7%→70.7%，端到端策略推理加速 4.53 倍，在动作-only/逆动力学/联合三种形式下全面超越对应 Fast-WAM 基线。</p>
+    </div>
+    <div class="paper">
+      <h3>8.6🌟 ChemFlowAgent: Expert-Audited, Skill-Grounded Multi-Agent Generation of Executable IDAES Chemical Process Simulations</h3>
+      <p><strong>作者</strong>: Yuxin Lin, Ziyun Zhang, Eldin Wee Chuan Lim, Xinghao Ding · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.08634">2612.08634</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 文本到化工流程仿真 Agent 的可靠性设计：Planner 把自然语言请求翻译为机器可检的 Process Specification（显式表示单元操作与流股拓扑），IDAES 技能库提供可复用构建模式，阶段特定验证器检查执行结果，验证路由的 Debug Agent 把失败归因到规划/规约/代码三层并定向修复。ChemFlowBench 含 340 个化工专家撰写的仿真请求，严格评估（IDAES 执行成功+求解器收敛+单元模型清单+有效 SVG）下解决 87.06%，超 mini-SWE-agent 25.59 个百分点。</p>
+    </div>
+    <div class="paper">
+      <h3>8.6🌟 Retry, Repeat or Quit: What Small Local Agents Do After a Tool Call Fails</h3>
+      <p><strong>作者</strong>: Mohammad Abdur Rafi Farhab · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.08648">2612.08648</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 首个系统测量"工具调用失败后小模型怎么办"的研究：15 个 0.36B-8B 开源模型、96 任务注入失败基准、6 种 harness 条件、8,593 个评分回合。错误重发率 0%-70% 且跟模型家族比跟规模更相关（1.7B 处 SmolLM2 重复 38% 而 Qwen 0%）；teacher-forced 概率回放显示错误记录在 ≤1.5B 抬高失败调用概率、≥3B 反而降低，且与观察到的重复行为不相关（ρ=-0.34）；删除失败调用使池化重复率降 5.0 分、死循环 22.6%→14.9%，但对 Llama 3.1 8B 反而 21%→61%——没有一刀切的 harness 修复。harness 与全部 12,048 条 episode 日志已开源。</p>
+    </div>
+    <div class="paper">
+      <h3>8.5🌟 TeamEgoWAM: A Joint World-Action Model for Egocentric Teams</h3>
+      <p><strong>作者</strong>: Junjue Liao, Jiuming Liu, Myron Mo, Yuhu Guo 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.08637">2612.08637</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 首个多智能体自我中心世界-动作模型：统一预测器跨所有视角共享，每个视角读自身观测与所有智能体动作历史，联合预测可变人数的 3D 动作与未来自我中心表征；接入 Wan 视频解码器可滚动生成高保真自我中心视频。Harmony4D/EgoHumans 上联合位置误差降 13.3%，多智能体世界状态预测超单智能体 EgoAgent 31.6 分，生成视频 LPIPS 至少低 10.3%；作为具身策略数据生成器使 Diffusion Policy 关节误差再降 11.5%。</p>
+    </div>
+    <div class="paper">
+      <h3>8.4🌟 When FLOP-based Latency Rankings Reverse Across Accelerator Generations</h3>
+      <p><strong>作者</strong>: Goutham Ganesh Kumar, Ashutosh Kumar, Aditya Ganesh Kumar 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.08656">2612.08656</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 用受控实验证明 FLOP 数作为推理成本代理会在加速器代际间给出相反的延迟排名：roofline 模型预测唯一交叉机器平衡点 I*=Fb/Qa，两个等输入输出宽度的 BF16 投影工作负载在 4,096-24,576 七个 token 数上实测——两段瓶颈投影在 TPU v5p 上快（比率 0.74-0.83）而在 TPU v6e 上慢（1.05-1.18）。对"按 FLOP 选架构/部署硬件"的常见做法给出明确警示：算术强度与机器平衡必须一起看。</p>
+    </div>
+    <div class="paper">
+      <h3>8.3🌟 DAPC: Efficient Prompt Compression with Debiased Attention for Long-Context Transformer Inference</h3>
+      <p><strong>作者</strong>: Xiaolong Meng, Junping Du, Zhe Xue, Yingxia Shao 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.08622">2612.08622</a> · <strong>分类</strong>: cs.CL · <strong>代码</strong>: <a href="https://github.com/xiaoloongmeng/DAPC">GitHub</a></p>
+      <p><strong>核心创新</strong>: 指出基于注意力的免训练提示压缩隐含"注意力分数忠实反映 token 重要性"假设，并通过受控实验定位两种失败模式：注意力强烈偏向位置/局部结构 favored 的 token；同短语 token 待遇不均导致短语碎片化。提出 CAD（构造任务无关负查询抑制共享背景注意力）+ A2S（把高分 token 视为短语边界扩展为候选 span，提取粒度从 token 升到连贯短语），LongBench/InfiniteBench/DenseNeedle 一致超越既有注意力压缩。</p>
+    </div>
+    <div class="paper">
+      <h3>8.3🌟 RoVLA: Hierarchical Ground-and-Align Post-Training for Video-Pretrained VLAs</h3>
+      <p><strong>作者</strong>: Shuaiyang Xie, He Guan, Gaoteng Liu, Yuxi Wang 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.08606">2612.08606</a> · <strong>分类</strong>: cs.RO</p>
+      <p><strong>核心创新</strong>: 解决"视频预训练基础模型迁移到目标机器人"的两级鸿沟：Embodied Grounding 阶段在域随机化观测下联合优化宽泛机器人轨迹与少量目标示教，把视频先验接地到目标动作空间；Flow Preference Alignment 阶段在连续流空间做离线偏好优化修复闭环一致性（同专家监督下选专家一致的随机流假设，用接地参考策略约束更新）。全程离线、无外部奖励/评论家/人类偏好/额外机器人交互，LIBERO-10 93.8%，四个真实任务每任务仅需 50 条示教。</p>
+    </div>
+    <div class="paper">
+      <h3>8.2🌟 Talk Is Not Coordination: Testing LLM-Collusion Detectors Against a Causal Control</h3>
+      <p><strong>作者</strong>: Sai Hari Krishnan Gopikrishnan · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.08633">2612.08633</a> · <strong>分类</strong>: cs.MA</p>
+      <p><strong>核心创新</strong>: 用两个预注册因果对照揭穿 LLM 合谋检测器："有话无行"（卖方照常通信但定价决策看不到消息）下价格与关闭通信无异（均值 $86.83），消息裁判却标记全部 6 局；"有害无谋"（禁止通信但每家私下同激励）价格升到 $95.73，价格筛查反而全部命中。预注册的五族检测器中只有严格版推理裁判同时正确拒绝两个对照——且仅因其评估的推理从未见过消息。现有信号没有一个真正检验"消息是否导致定价行为"，对反垄断与 AI Agent 安全评测都有直接含义。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔥 GitHub Trending（AI 相关，按当日新增 Star 降序）</h2>
+    <div class="repo"><a href="https://github.com/Niko1221/Strata">Niko1221/Strata</a><span class="stars">⭐ 56,417（今日 +2,852）</span><p>消费级硬件跑大模型推理引擎，一键安装支持 Intel/AMD/Nvidia/Apple 全家桶（C++）</p></div>
+    <div class="repo"><a href="https://github.com/lukasz-madon/awesome-remote-job">lukasz-madon/awesome-remote-job</a><span class="stars">⭐ 54,432（今日 +1,780）</span><p>远程工作资源精选列表</p></div>
+    <div class="repo"><a href="https://github.com/thesysdev/openui">thesysdev/openui</a><span class="stars">⭐ 20,736（今日 +1,306）</span><p>生成式 UI 开放标准（TypeScript）</p></div>
+    <div class="repo"><a href="https://github.com/RinDig/icm-architect">RinDig/icm-architect</a><span class="stars">⭐ 9,000（今日 +1,293）</span><p>Agent skill：把流程/想法/问题设计为 ICM 工作区（文件夹结构即 Agent 架构），连续多日霸榜（Python）</p></div>
+    <div class="repo"><a href="https://github.com/magnitudedev/magnitude">magnitudedev/magnitude</a><span class="stars">⭐ 11,936（今日 +1,026）</span><p>开源推理引擎：模型分散到 GPU/RAM/SSD，日常 Mac/PC 可跑（Rust）</p></div>
+    <div class="repo"><a href="https://github.com/tt-a1i/archify">tt-a1i/archify</a><span class="stars">⭐ 105,599（今日 +712）</span><p>把想法/计划/代码库变成交互式图表或一页答案，Claude Code/Codex/Cursor 的 Agent Skill（JavaScript）</p></div>
+    <div class="repo"><a href="https://github.com/BitterSecurity/Decepticon">BitterSecurity/Decepticon</a><span class="stars">⭐ 8,617（今日 +684）</span><p>红队自主渗透测试 Agent（Python）</p></div>
+    <div class="repo"><a href="https://github.com/Infisical/infisical">Infisical/infisical</a><span class="stars">⭐ 33,127（今日 +582）</span><p>开源密钥/证书/访问与 AI Agent 安全平台（TypeScript）</p></div>
+    <div class="repo"><a href="https://github.com/jesdga95/basalt">jesdga95/basalt</a><span class="stars">⭐ 4,091（今日 +523）</span><p>针对 NVIDIA Blackwell 优化的本地推理引擎（C++）</p></div>
+    <div class="repo"><a href="https://github.com/unslothai/unsloth">unslothai/unsloth</a><span class="stars">⭐ 82,163（今日 +483）</span><p>本地 UI 运行与训练 LLM/扩散模型，支持 GGUF/MLX 等（Python）</p></div>
+    <div class="paper"><p>📊 <strong>今日趋势主线</strong>：本地推理引擎大爆发（Strata、magnitude、basalt、omlx 四个引擎类项目同榜），Agent Skill 生态持续走热（icm-architect、archify）。</p></div>
+  </section>
+
+  <footer>
+    <p>数据来源：arXiv API（cs.AI/LG/CL/CV/RO/NE/stat.ML）· GitHub Trending</p>
+    <p>生成时间：2026-12-08 · <a href="https://yenanjing.github.io/ai-briefings/">全部简报索引</a></p>
+  </footer>
+</div>
+</body>
+</html>

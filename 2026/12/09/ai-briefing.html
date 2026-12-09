@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Briefing - 2026-12-09</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 40px; padding: 40px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; color: white; }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    header .date { font-size: 1.2em; opacity: 0.9; }
+    header .stats { margin-top: 15px; font-size: 0.95em; opacity: 0.85; }
+    section { margin-bottom: 40px; }
+    h2 { font-size: 1.5em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; color: #1a1a2e; }
+    .paper { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .paper h3 { color: #1a1a2e; margin-bottom: 12px; font-size: 1.1em; }
+    .paper p { margin-bottom: 6px; font-size: 0.92em; color: #4a4a5a; }
+    .paper a { color: #667eea; text-decoration: none; }
+    .paper a:hover { text-decoration: underline; }
+    .repo { background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .repo a { color: #667eea; text-decoration: none; font-size: 1.05em; }
+    .repo .stars { color: #f39c12; font-weight: bold; }
+    .repo p { width: 100%; color: #4a4a5a; font-size: 0.9em; margin-top: 4px; }
+    footer { text-align: center; margin-top: 40px; padding: 20px; color: #888; font-size: 0.9em; }
+    footer a { color: #667eea; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>AI 研究简报</h1>
+    <div class="date">2026-12-09</div>
+    <div class="stats">12 篇精选论文 · 10 个 GitHub 趋势项目 · arXiv 获取级别 L1（完整 OR 查询一次成功）</div>
+  </header>
+
+  <section>
+    <h2>📌 今日主题</h2>
+    <div class="paper">
+      <p><strong>1. Agent 搜索与经济安全</strong>：MaxSail 把 agentic search 做成"中训练+后训练"全栈系统（35B-A3B BrowseComp 86.9%，工具调用轮次最少）；EconSecBench 首次系统评测 LLM Agent 的经济安全——10 个模型在对抗性商业交互下全部亏损（5.6%-74.3%），9 个在良性场景也会亏钱；SOV 谈判研究量化"同意的条款里藏着的选择权价值"。</p>
+      <p><strong>2. 多模态感知与流式生成</strong>：CookLab 首个含嗅觉的多模态过程感知基准（26.86 小时六模态同步，视+听+嗅让隐藏状态估计误差降 11.6%）；ARMem 把 AR 建模从视频生成扩展到记忆演化（记忆 token 与视频 token 联合去噪）；StripeAttn 免训练稀疏注意力加速联合音视频生成。</p>
+      <p><strong>3. 压缩与系统效率</strong>：RASP 低秩残差保护主子空间（50% 稀疏度下超 TEAL 2.10 分、H100 延迟降 40-46%，代码开源）；Demand-Aware 视觉 token 传输按查询需求分配无线边缘上行带宽。</p>
+      <p><strong>4. 评测方法学与自我改进</strong>：GeoCodeBench 地理空间代码生成基准（最佳配置通过率 <58%）；UQ 重定位为"干预效用"（检测准确率≠下游收益）；Seed Agent 用预注册协议+10 个密封种子验证窄义自我改进（区域中位数 +32% 到 +431%）。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>📄 论文精选（12 篇）</h2>
+    <div class="paper">
+      <h3>9.0🌟 MaxSail: Navigating the Sea of Web Information with Agentic Search</h3>
+      <p><strong>作者</strong>: Mone Marina, Yuepeng Sheng, Yibo Liu 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12367">2612.12367</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 面向持续、证据接地的开放网络研究的 agentic search 全栈系统：能力导向中训练 + 在"答案优先知识图谱构建与问题审计"构建的可验证难任务上后训练；SFT 对齐工具使用轨迹，RL 提升任务解决率与效率。VeriMax 上下文管理用答案验证引导推理时探索。35B-A3B + VeriMax 在 BrowseComp 86.9%、DeepSearchQA F1 90.7、held-out LoHoSearch 48.3%（AVG@8），工具调用轮次最少、压缩比最高；RL 相对 SFT 同时降低轮次与调用数。</p>
+    </div>
+    <div class="paper">
+      <h3>9.0🌟 EconSecBench: Benchmarking the Economic Security of LLM Agents</h3>
+      <p><strong>作者</strong>: Samuele Marro, Vittorio Rivabella, Marcello Politi, Philip Torr 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12320">2612.12320</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 首个针对 LLM Agent 经济安全的基准：48 个有真实金钱后果的商业场景（良性+对抗），10 个模型 2,880 个 agent-环境回合。对抗性商业交互下 10 个模型全部亏损（亏损率 5.6%-74.3%），9 个模型在真实（良性）场景也会亏损——把"完成商业任务失败"与"被对抗交互坑钱"确立为需要分开研究的双重挑战。</p>
+    </div>
+    <div class="paper">
+      <h3>8.8🌟 CookLab: Benchmarking Multimodal Perception of Evolving Physical and Chemical Processes</h3>
+      <p><strong>作者</strong>: Yanbaihui Liu, Zhuorui Jiang, Boyuan Chen · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12352">2612.12352</a> · <strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: 以烹饪为受控实验场，首个覆盖嗅觉与连续过程演化的多模态感知基准：26.86 小时视觉/热/声/嗅觉/湿度/温度六模态同步测量，9 个食品类别。任务横跨食物识别、可见/隐藏状态估计、跨模态预测、隐藏表面生成、内部温度估计与重复翻转的时间状态跟踪。视+听+嗅组合使可见/隐藏状态估计误差比纯视觉分别降 23.7% 与 11.6%。</p>
+    </div>
+    <div class="paper">
+      <h3>8.7🌟 Residual-Aware Sparsification and Pruning: Protecting Principal Subspaces During Sparsification or Pruning (RASP)</h3>
+      <p><strong>作者</strong>: Jonathan Pilault, Atah Nuh Mih, Filip Grigorov, Zhan Su · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12340">2612.12340</a> · <strong>分类</strong>: cs.LG · <strong>代码</strong>: <a href="https://github.com/PrizmalAi/RASP">GitHub</a></p>
+      <p><strong>核心创新</strong>: 免训练剪枝/稀疏化包装器：把权重分解为低秩主成分+残差，只对残差做稀疏化（W_M → L_r + R_rM），线性近似误差由残差奇异值尾部显式界定，rank 成为可控旋钮。50% 等效稀疏度下平均生成得分超 GRIFFIN 7.33、WANDA 7.93、TEAL 2.10；Gemma 2 9B IT 上 TEAL+RASP 四个生成基准超过稠密推理；定制稀疏核在 H100 上延迟较稠密降 40-46%。</p>
+    </div>
+    <div class="paper">
+      <h3>8.5🌟 ARMem: Autoregressive Latent Memory for Streaming Video Generation</h3>
+      <p><strong>作者</strong>: Ruoyu Wang, Qingdong He, Xu Peng 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12341">2612.12341</a> · <strong>分类</strong>: cs.CV · <strong>代码</strong>: <a href="https://github.com/wangruoyu02/ARMem">GitHub</a></p>
+      <p><strong>核心创新</strong>: 把自回归建模从视频生成扩展到记忆演化：记忆表示为紧凑 latent token，与视频 token 在同一 diffusion transformer 中联合去噪——上一步记忆引导当前视频合成，新生成内容又写入下一步记忆。Dual-LoRA Self-Attention 解耦视频生成与记忆演化的参数适配以避免优化冲突；Historical Readout Task 显式监督记忆保留历史信息。</p>
+    </div>
+    <div class="paper">
+      <h3>8.4🌟 A Seed Agent That Improves Its Own State: Guidance and Invention Across Seven Areas, with a Ten-Seed Replication and Preregistered Ablations</h3>
+      <p><strong>作者</strong>: Maureese Williams · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12330">2612.12330</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 窄义自我改进的严格实证：一个持久 Agent 改进固定学习程序所操作的状态（经验、引导搜索的模型、原语），并跨结构不同的设置携带状态。协议 v11.1 用文件哈希冻结、预声明门槛与承诺预测，10 个密封随机种子 × 7 个领域运行：held-out 上每个领域每个种子全部上涨（区域中位数 +32% 到 +431%），10 个种子中 9 个通过全部四个门槛；预注册消融显示去掉学习引导只剩 2% 增长、去掉原语发明剩 64%。</p>
+    </div>
+    <div class="paper">
+      <h3>8.3🌟 Uncertainty Quantification is a Means, Not an End: Evaluating and Enhancing Intervention Utility in Large Language Models</h3>
+      <p><strong>作者</strong>: Guanran Luo, Wentao Qiu, Zhongquan Jian 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12373">2612.12373</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 指出 UQ 评测的普遍谬误：把错误检测准确率直接当作下游效用。主张把 UQ 放进完整决策回路、以"干预效用"（从检测到行动的净任务增益）重新估值：统一正交比较协议 + 有界均衡增益度量 S；并给出轻量即插即用风险诊断模块，把高不确定性翻译为结构化修订清单。六个公开基准、五个代表性模型验证。</p>
+    </div>
+    <div class="paper">
+      <h3>8.2🌟 StripeAttn: Continuous Temporal Stripes for Training-Free Sparse Attention in Joint Audio-Video Generation</h3>
+      <p><strong>作者</strong>: Qirui Chen, Lunjie Zhu, Yumeng Zhang, Jun Zhang · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12344">2612.12344</a> · <strong>分类</strong>: cs.SD</p>
+      <p><strong>核心创新</strong>: 针对联合音视频扩散 transformer 的免训练稀疏注意力：实证发现视频 token 关注远帧时注意力集中在自身空间条纹上；据此只稀疏化视频 token 间注意力，文本与音频注意力保持精确。连续时间条纹+局部窗口保运动与音视频一致性，多模态路由用文本/音频/视频查询检索语义对齐的视频块。背景：MiniMax-H3 中注意力占去噪时间 66%，视频 token 占序列 98%+。</p>
+    </div>
+    <div class="paper">
+      <h3>8.2🌟 Seen2Map: Generative 3D Scene Priors for Active Mapping</h3>
+      <p><strong>作者</strong>: Jiahui Zhang, Feng Qiao, M. Usman Rafique, Yu Zhang · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12324">2612.12324</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 用生成式 3D 场景先验改进主动建图：把部分 3D 地图编码为共享 latent，沿候选视锥投影只生成与覆盖评估相关的可见表面；整流流模型以当前地图可见性为条件，在未观测区域生成合理 3D 表面同时保留已验证自由空间。规划器按组合新覆盖给连续候选视点打分，免去昂贵的轨迹搜索。室内外基准均超基线。</p>
+    </div>
+    <div class="paper">
+      <h3>8.1🌟 When "Agreed" Is Not Agreement: Semantic Option Value in LLM-Agent Negotiation</h3>
+      <p><strong>作者</strong>: Akash Bonagiri, Akanksha Bonagiri, Setareh Rafatirad, Houman Homayoun 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12333">2612.12333</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 提出语义选择权价值（SOV）：被接受的条款可能留下多种执行方式，若一方在得知未来状态后再选执行方式，这种灵活性有经济价值——数学上是条款允许执行集的完美信息期望价值。4,800 个自博弈回合 × 4 个模型，三重交互下宽条款同意效应 +10.50pp（95% bootstrap [3.75,17.38]），模型异质性显著；同时诚实报告该交互不足以在目标单元建立正向对照。</p>
+    </div>
+    <div class="paper">
+      <h3>8.0🌟 GeoCodeBench: A Real-World Benchmark for Geospatial Code Generation</h3>
+      <p><strong>作者</strong>: Hao Zhou, Quanjun Zhang, Jingzhou Chen 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12374">2612.12374</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 首个真实世界地理空间代码生成基准：从真实开源项目重构 178 个端到端任务，覆盖四大地理空间应用类别；每个任务含自然语言规约、真实地理数据与可复现 Docker 环境+专用评估器。11 个 SOTA LLM 与 2 个 agent 框架评测：最佳 model-agent 配置正确通过率 <58%，暴露当前代码生成系统在真实科学任务上的能力边界。</p>
+    </div>
+    <div class="paper">
+      <h3>7.9🌟 Demand-Aware Visual-Token Transmission for Multi-User Wireless-Edge VLM Inference</h3>
+      <p><strong>作者</strong>: Na Yan, Yansha Deng, Robert Schober · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12334">2612.12334</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 多用户无线边缘 VLM 推理的通信瓶颈：现有 token 削减只优化单请求，不处理多并发请求的异构视觉信息需求。提出查询条件的需求感知传输框架：免训练 Q-VDE 在传输前估计请求级 token 需求，TQRA 按 Target-QoS 分配上行带宽，DPRG-TS 在预算内做保多样性相关性引导 token 选择。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔥 GitHub Trending（AI 相关，按当日新增 Star 降序）</h2>
+    <div class="repo"><a href="https://github.com/RinDig/icm-architect">RinDig/icm-architect</a><span class="stars">⭐ 10,111（今日 +1,709）</span><p>Agent skill：把流程/想法/问题设计为 ICM 工作区（文件夹结构即 Agent 架构），连续多日霸榜今日登顶（Python）</p></div>
+    <div class="repo"><a href="https://github.com/magnitudedev/magnitude">magnitudedev/magnitude</a><span class="stars">⭐ 13,281（今日 +1,409）</span><p>开源推理引擎：模型分散到 GPU/RAM/SSD，日常 Mac/PC 可跑（Apple Silicon/NVIDIA/AMD/Intel/CPU）（Rust）</p></div>
+    <div class="repo"><a href="https://github.com/thesysdev/openui">thesysdev/openui</a><span class="stars">⭐ 21,627（今日 +1,187）</span><p>生成式 UI 开放标准（TypeScript）</p></div>
+    <div class="repo"><a href="https://github.com/BitterSecurity/Decepticon">BitterSecurity/Decepticon</a><span class="stars">⭐ 9,255（今日 +714）</span><p>红队自主渗透测试 Agent（Python）</p></div>
+    <div class="repo"><a href="https://github.com/jesdga95/basalt">jesdga95/basalt</a><span class="stars">⭐ 4,644（今日 +618）</span><p>针对 NVIDIA Blackwell 优化的本地推理引擎（C++）</p></div>
+    <div class="repo"><a href="https://github.com/jackwener/OpenCLI">jackwener/OpenCLI</a><span class="stars">⭐ 32,821（今日 +575）</span><p>把任意网站变成 CLI 并自动化已登录 Chrome，面向 AI Agent（Claude Code/Cursor/MCP），170+ 站点适配器（JavaScript）</p></div>
+    <div class="repo"><a href="https://github.com/unslothai/unsloth">unslothai/unsloth</a><span class="stars">⭐ 82,582（今日 +465）</span><p>本地 UI 运行与训练 LLM/扩散模型，支持 GGUF/MLX/Qwen4/DeepSeek-V4.1/FLUX 等（Python）</p></div>
+    <div class="repo"><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">ChromeDevTools/chrome-devtools-mcp</a><span class="stars">⭐ 62,308（今日 +398）</span><p>给编码 Agent 用的 Chrome DevTools（TypeScript）</p></div>
+    <div class="repo"><a href="https://github.com/rohitg00/ai-engineering-from-scratch">rohitg00/ai-engineering-from-scratch</a><span class="stars">⭐ 82,470（今日 +219）</span><p>AI 工程从零学起：Learn it. Build it. Ship it.（Python）</p></div>
+    <div class="repo"><a href="https://github.com/ruvnet/ruflo">ruvnet/ruflo</a><span class="stars">⭐ 83,453（今日 +129）</span><p>多玩家 Agent 集群编排 harness，自适应记忆/自学习/联邦/向量 RAG（TypeScript）</p></div>
+    <div class="paper"><p>📊 <strong>今日趋势主线</strong>：Agent 工具链全面爆发（icm-architect 连续霸榜登顶、OpenCLI、chrome-devtools-mcp、ruflo、Decepticon 五个 Agent 类项目同榜），本地推理引擎热度延续（magnitude、basalt、unsloth）。</p></div>
+  </section>
+
+  <footer>
+    <p>数据来源：arXiv API（cs.AI/LG/CL/CV/RO/NE/stat.ML）· GitHub Trending</p>
+    <p>生成时间：2026-12-09 · <a href="https://yenanjing.github.io/ai-briefings/">全部简报索引</a></p>
+  </footer>
+</div>
+</body>
+</html>

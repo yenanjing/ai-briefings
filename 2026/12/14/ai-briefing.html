@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Briefing - 2026-12-14</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 40px; padding: 40px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; color: white; }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    header .date { font-size: 1.2em; opacity: 0.9; }
+    header .stats { margin-top: 15px; font-size: 0.95em; opacity: 0.85; }
+    section { margin-bottom: 40px; }
+    h2 { font-size: 1.5em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; color: #1a1a2e; }
+    .paper { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .paper h3 { color: #1a1a2e; margin-bottom: 12px; font-size: 1.1em; }
+    .paper p { margin-bottom: 6px; font-size: 0.92em; color: #4a4a5a; }
+    .paper a { color: #667eea; text-decoration: none; }
+    .paper a:hover { text-decoration: underline; }
+    .repo { background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .repo a { color: #667eea; text-decoration: none; font-size: 1.05em; }
+    .repo .stars { color: #f39c12; font-weight: bold; }
+    .repo p { width: 100%; color: #4a4a5a; font-size: 0.9em; margin-top: 4px; }
+    footer { text-align: center; margin-top: 40px; padding: 20px; color: #888; font-size: 0.9em; }
+    footer a { color: #667eea; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>AI 研究简报</h1>
+    <div class="date">2026-12-14</div>
+    <div class="stats">12 篇精选论文 · 10 个 GitHub 趋势项目 · arXiv 获取级别 L1（第一次 429，重试成功）</div>
+  </header>
+
+  <section>
+    <h2>📌 今日主题</h2>
+    <div class="paper">
+      <p><strong>1. AI 自主科研走到物理前沿</strong>：OpenPhysics-Bench 用 41 个开放物理问题 + 程序化验证器测 AI 自主科研，20 个模型配置 × 1200 次自主运行产出 35 项经独立验证的新科学结果——含 7 个量子纠错码最优距离、周期性三体轨道存在性严格证明、五电荷平衡点数超 Maxwell 猜想。</p>
+      <p><strong>2. 草图认知：从画了什么到该画什么</strong>：Stroke-JEPA 把素描当作人类预测过程的记录来训练 JEPA（1/3 参数、1/6 计算量超越光栅 JEPA，跨视角笔画匹配 96% vs 79%）；SketchSmith 提出"隐含部件分割"——十个现成 LVLM 全部答不出"杯子上缺了什么"，微调后 IoU 6.6→42.9。</p>
+      <p><strong>3. 机器人控制免演示</strong>：NMG 仅用运动学模型从零训练多目标闭环策略（98% 到达率、0.30ms/步，PPO 同预算不足 1%）；SHADOW 用地形/接触梯度让单一人形控制器以 44 个平地参考在真实 Unitree G1 上走台阶、推撞恢复 40.2%→66.4%。</p>
+      <p><strong>4. 检索、评测与偏好学习</strong>：RDR 用指令条件编码器统一单跳/多跳递归检索（4.75M 样本 RRW，四多跳基准全超 SOTA）；HistoGym 揭示病理导航 agent 与分类器引导搜索的 87% vs 24% 分野；主动偏好学习在来源漂移与平局反馈下的理论刻画。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>📄 论文精选（12 篇）</h2>
+    <div class="paper">
+      <h3>9.1🌟 OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics</h3>
+      <p><strong>作者</strong>: Yixiong Chen, Yue Ma, Shujia Liang 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.18501">2612.18501</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 首个以"开放研究问题"为主体的 AI 科研基准：50 个物理任务含 41 个开放问题，每个任务用文献参考 + 程序化验证器度量超越已有结果的进度，经领域专家评审、对抗性验证器测试与轨迹审计三重校验。20 个模型配置 × 1200 次自主运行（每任务 6 小时），AI 在 41 个开放问题中的 30 个上推进了已有参考结果；独立验证确认 35 项新科学结果——7 个量子纠错码表项最优距离、周期性三体轨道存在性严格证明、五等正电荷平衡点构型数超 Maxwell 猜想。发现：AI 擅长严格证明与认证计算，弱于新构造与优化。</p>
+    </div>
+    <div class="paper">
+      <h3>9.0🌟 Stroke-JEPA: Sketching the World One Stroke at a Time</h3>
+      <p><strong>作者</strong>: Chaitat Utintu, Arkaprabha Basu, Yi-Zhe Song · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.18513">2612.18513</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 关键洞察：照片记录世界长什么样，素描记录人如何一笔一笔构建对世界的图像——每张素描都是人类预测过程的 rollout。Stroke-JEPA 在这个记录上训练 JEPA：因果上下文编码器按作画顺序读笔画，预测器仅凭下一笔起点回归目标编码器嵌入。无序列位置嵌入使作画顺序可单独消融。预训练于 QuickDraw，以 1/3 参数、1/6 计算量在 TU-Berlin/Sketchy 上超越光栅 JEPA；未完成素描更早识别、跨视角笔画匹配 96% vs 79% Recall@1、凭预测误差挑出缺失笔画 17% vs 6%。</p>
+    </div>
+    <div class="paper">
+      <h3>8.9🌟 Neural Motion Generator: Learning Ordered Multi-Goal Motion without Demonstrations</h3>
+      <p><strong>作者</strong>: Chen Yang, Yueci Deng, Zhiyuan Hong 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.18506">2612.18506</a> · <strong>分类</strong>: cs.RO</p>
+      <p><strong>核心创新</strong>: 免演示机器人多阶段操作：NMG 仅用机器人运动学模型从零训练每臂一个闭环策略，到达有序关节空间/夹爪目标序列。反向构造任务——把有界关节随机游走经正向运动学映射为目标序列并丢弃路径，保证每个目标序列零动作标签可解。全视野 pathwise 解析策略梯度（APG）优化主动目标 Transformer，每步计算量与序列长度无关。零样本 98% 自由空间到达率、0.30ms/控制步，PPO 同预算下成功率不足 1%；7-DoF pick-and-place 匹配轨迹优化，6-DoF 臂上反超。</p>
+    </div>
+    <div class="paper">
+      <h3>8.8🌟 SHADOW: Steering Generalist Humanoid Control through Terrain and Contact Gradients</h3>
+      <p><strong>作者</strong>: Haitong He, Hairuo Wei, Xinrong Yang 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.18505">2612.18505</a> · <strong>分类</strong>: cs.RO</p>
+      <p><strong>核心创新</strong>: 人形全身控制的核心假设：地形与接触相关梯度帮助机器人从平地参考动作适应崎岖地形。SHADOW 用地形接地的可微世界模型训练单一控制器：平面落脚梯度引导双脚离开台阶边缘，前向运动学从预测姿态计算地形几何以保留接触奖励到早期动作的链路梯度，接触头估计每脚承重概率使步态奖励平滑。仅 44 个平地参考片段训练：LaFAN 七类地形 MPJPE 降 29%，下台阶全脚掌支撑 55.2%→78.3%，5 秒推撞恢复 40.2%→66.4%；77,098 次跟踪试验成功率 98.1%，深度图像学生部署于真实 Unitree G1。</p>
+    </div>
+    <div class="paper">
+      <h3>8.7🌟 Recursive Dense Retrieval</h3>
+      <p><strong>作者</strong>: Justus-Jonas Erker, Indraneil Paul, Nishchay Yadav, Nils Reimers 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.18472">2612.18472</a> · <strong>分类</strong>: cs.CL</p>
+      <p><strong>核心创新</strong>: 统一单跳与多跳递归检索的 RDR 框架：指令条件编码器把检索目标与已观察工件映射为稠密下一步查询，重复编码与索引查找构建检索树，跨节点聚合证据分数产生读出。因指令是嵌入状态的一部分，同一编码器既能精炼单跳查询又能跟随多跳证据链。配套 4.75M 样本 Recursive Retrieval Worlds 训练集。RDR-8B 在 MuSiQue/BrowseComp+ 达 80.14/25.28 Recall@5，四个多跳基准全部超越 SOTA；单跳五基准均值 +2.5，对话式检索 70.79 nDCG@10。承诺开源模型、数据与评测代码。</p>
+    </div>
+    <div class="paper">
+      <h3>8.6🌟 SketchSmith: Seeing What Should Be There, Not Just What Is Drawn</h3>
+      <p><strong>作者</strong>: Chaitat Utintu, Arkaprabha Basu, Anjan Dutta, Yi-Zhe Song · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.18510">2612.18510</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 提出"隐含部件分割"：模型须指出命名部件是完整画出/部分画出/缺失，并在没有任何笔画存在时分割出它——答案不在纸面上。素描让问题干净：删标注笔画即得三种情况精确真值。十个现成 LVLM 全军覆没：无一说出部件缺失，全部低于忽略指令的 baseline。但知识在：微调 LISA-13B 缺失部件 IoU 6.6→42.9，剩余错误在位置而非形状。SketchSmith 先分割后陈述、单 token 解码范围与已画笔画、Locus Map 定位部件，两个基准领先；冻结预训练 inpainting 模型补洞。</p>
+    </div>
+    <div class="paper">
+      <h3>8.5🌟 HistoGym: Benchmarking Whole-Slide Navigation Agents Against Pathologists under an Observation Budget</h3>
+      <p><strong>作者</strong>: Zhi-Bo Liu, Yuchen Zhang, Jia Shen 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.18471">2612.18471</a> · <strong>分类</strong>: cs.CV · <strong>代码</strong>: <a href="https://github.com/zhibo-liu/histogym">GitHub</a></p>
+      <p><strong>核心创新</strong>: 把全切片导航形式化为图像金字塔上的序贯决策：agent 平移缩放从起始窗口到 20 倍肿瘤 tile，代价是查看 tile 数。开放基准含九种起始窗口 × 三种病灶尺寸的可验证可解 episode，与 19 位病理学家同片对照。揭示分野：tile 级分类器引导的搜索看得越多找得越多（87%），RL/模仿学习/VLM 驱动的 agent 最多 24%，起始窗口达 8mm 后全部低于 50%。机制解释：低倍视野只显示有无肿瘤不显示方向，方向来自候选比较——这些 agent 没学会；在可见倍率下全 tile 打分把分类器引导搜索从 34% 提到 87%。</p>
+    </div>
+    <div class="paper">
+      <h3>8.4🌟 AnchorWorld: Spatially Controllable 3D World Generation via Optimal Transport</h3>
+      <p><strong>作者</strong>: Yinghao Li, Lingdong Shen, Jiacheng Li 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.18458">2612.18458</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 多提示词空间可控 3D 世界生成的训练无关框架：把上下文 token 表示为经验分布，计算空间加权 Wasserstein 重心建立提示词间特征级对应（而非假设序列位置对应语义或独立混合预测）；阶段特定生成用传输条件做稀疏结构生成、预测混合做结构化 latent 生成，重叠窗口更新共享世界状态；协调高斯解码按世界 voxel 与高斯槽对齐局部输出、非线性转换前池化、重叠副本间重分配不透明度，消除边界伪影。</p>
+    </div>
+    <div class="paper">
+      <h3>8.3🌟 ResGate: A Category Firewall for Selectively Serving Abliterated Language Models</h3>
+      <p><strong>作者</strong>: Kai Ni, Jiaming Li · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.18498">2612.18498</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 解决"abliteration"（移除拒绝方向）模型的安全悖论：能答网络安全问题也能答生物武器问题。ResGate 是单次前向的类别防火墙：权重编辑限制在中层窄带，每个入站提示在更早的未修改层用轻量线性探针检查——像网络防火墙的预编译应用签名，闭式计算无需梯度下降。高分提示激活编辑层，低分提示同一前向中绕过全部权重编辑执行原始权重（确定性解码下响应完全一致）。四个稠密/MoE 模型上网络安全合规升至 85.9%，约九成有害请求被路由回未编辑基座。</p>
+    </div>
+    <div class="paper">
+      <h3>8.2🌟 Config2Weights: Generating LLM Initializations from Architecture Configurations</h3>
+      <p><strong>作者</strong>: Bedionita Soro, Aoxuan Silvia Zhang, Bruno Andreis, Boris Knyazev 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.18451">2612.18451</a> · <strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: 权重空间生成建模从架构配置直接合成 LLM 初始化：从预训练 LLM 权重集合学习，条件于架构配置（可选任务嵌入）。两个互补变体：直接配置到权重映射、预训练条件 VAE latent 空间中的条件 latent flow。held-out Llama 上生成适配器使 HellaSwag 较随机初始化提升至 12.35 点；GPT-2 测试困惑度 115.8–131.0 vs LoGAH 的 454.3–552.2；零微调为八个未见机器人策略架构生成可用策略；单共享生成器在 ARC-Challenge 超 Drag-and-Drop LLMs 9+ 点。</p>
+    </div>
+    <div class="paper">
+      <h3>8.1🌟 From Tokens to Physical Evidence: Query-Aware Visual Compression for Efficient 3D-VLMs</h3>
+      <p><strong>作者</strong>: Mu Qiao, Jie Yin, Yunzhi Zhuge, Huchuan Lu 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.18487">2612.18487</a> · <strong>分类</strong>: cs.CV · <strong>代码</strong>: <a href="https://qiaomu0516.github.io/Q3DPress/">项目主页</a></p>
+      <p><strong>核心创新</strong>: 3D-VLM 视觉压缩单元从单个 token 升级为"查询感知物理证据"：Stage I 的查询感知组选择把空间对齐观测组织为证据组并用闭式组移除分数估计查询条件必要性，锚定组融合把组内互补观测合并为锚定证据 token；Stage II 空间感知冗余剪枝联合语义相似度、查询必要性与 3D 距离去组间冗余，保留空间上不同的实例。10% token 保留率下在 Video-3D-LLM/VLM-3R 保持 95.4%/89.5% 原始性能，超最强竞品 5.7/2.9 点。</p>
+    </div>
+    <div class="paper">
+      <h3>8.0🌟 Active Preference Learning Under Deployment Shift and Ties</h3>
+      <p><strong>作者</strong>: Anass Al ammiri, Sebastian Schmidt, Stephan Günnemann · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.18466">2612.18466</a> · <strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: LLM 后训练中主动偏好学习的两个被忽视现实：反馈来源（任务域/标注组）可能不一致且采集与部署比例不同——单一奖励模型无法表示所有来源偏好时，换标签来源就会改变学到的奖励模型（即使数据无限）。局部 bias-variance 分析分离该持续效应与估计误差，导出方差最小化来源分配；Rao-Kupper 平局模型中存在相变：平局足够可能时，等预测奖励的比较对不再最大化奖励差信息。结论：主动偏好收集须同时考虑反馈从哪来与偏好如何表达。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔥 GitHub Trending（AI 相关，按当日新增 Star 降序）</h2>
+    <div class="repo"><a href="https://github.com/DietrichGebert/ponytail">DietrichGebert/ponytail</a><span class="stars">⭐ 212,166（今日 +1,316）</span><p>让 AI agent 像最懒的资深工程师一样思考：最好的代码是不写的代码（JavaScript）</p></div>
+    <div class="repo"><a href="https://github.com/mksglu/context-mode">mksglu/context-mode</a><span class="stars">⭐ 39,248（今日 +1,059）</span><p>免费本地插件：把工具输出挡在编码 Agent 上下文窗口之外（JavaScript）</p></div>
+    <div class="repo"><a href="https://github.com/cloudflare/security-audit-skill">cloudflare/security-audit-skill</a><span class="stars">⭐ 87,120（今日 +820）</span><p>编码 agent 多阶段安全审计 skill，独立验证的机器可查证据（JavaScript）</p></div>
+    <div class="repo"><a href="https://github.com/koala73/worldmonitor">koala73/worldmonitor</a><span class="stars">⭐ 94,282（今日 +604）</span><p>开源实时全球情报仪表盘 + REST API + MCP server（TypeScript）</p></div>
+    <div class="repo"><a href="https://github.com/NousResearch/hermes-agent">NousResearch/hermes-agent</a><span class="stars">⭐ 271,729（今日 +576）</span><p>The agent that grows with you（Python）</p></div>
+    <div class="repo"><a href="https://github.com/AlexsJones/llmfit">AlexsJones/llmfit</a><span class="stars">⭐ 40,277（今日 +202）</span><p>数百模型与提供商，一条命令找到适配你硬件的模型（Rust）</p></div>
+    <div class="repo"><a href="https://github.com/abhinavxd/libredesk">abhinavxd/libredesk</a><span class="stars">⭐ 4,288（今日 +134）</span><p>单二进制自托管客服工单系统（Go）</p></div>
+    <div class="repo"><a href="https://github.com/KeygraphHQ/shannon">KeygraphHQ/shannon</a><span class="stars">⭐ 53,497（今日 +83）</span><p>AI 渗透测试：分析源码找 Web/API 漏洞（TypeScript）</p></div>
+    <div class="repo"><a href="https://github.com/shiyu-coder/Kronos">shiyu-coder/Kronos</a><span class="stars">⭐ 49,118（今日 +67）</span><p>金融市场语言的基础模型（Python）</p></div>
+    <div class="repo"><a href="https://github.com/antoniaci/blackbird">antoniaci/blackbird</a><span class="stars">⭐ 10,950（今日 +67）</span><p>按用户名/邮箱搜索社交账号的 OSINT 工具（Python）</p></div>
+  </section>
+
+  <footer>
+    <p>Generated on 2026-12-14 · <a href="https://yenanjing.github.io/ai-briefings/">返回索引</a></p>
+  </footer>
+</div>
+</body>
+</html>

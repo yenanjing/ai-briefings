@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Briefing - 2026-12-16</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 40px; padding: 40px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; color: white; }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    header .date { font-size: 1.2em; opacity: 0.9; }
+    header .stats { margin-top: 15px; font-size: 0.95em; opacity: 0.85; }
+    section { margin-bottom: 40px; }
+    h2 { font-size: 1.5em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; color: #1a1a2e; }
+    .paper { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .paper h3 { color: #1a1a2e; margin-bottom: 12px; font-size: 1.1em; }
+    .paper p { margin-bottom: 6px; font-size: 0.92em; color: #4a4a5a; }
+    .paper a { color: #667eea; text-decoration: none; }
+    .paper a:hover { text-decoration: underline; }
+    .repo { background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .repo a { color: #667eea; text-decoration: none; font-size: 1.05em; }
+    .repo .stars { color: #f39c12; font-weight: bold; }
+    .repo p { width: 100%; color: #4a4a5a; font-size: 0.9em; margin-top: 4px; }
+    footer { text-align: center; margin-top: 40px; padding: 20px; color: #888; font-size: 0.9em; }
+    footer a { color: #667eea; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>AI 研究简报</h1>
+    <div class="date">2026-12-16</div>
+    <div class="stats">12 篇精选论文 · 9 个 GitHub 趋势项目 · arXiv 获取级别 L1（一次成功）</div>
+  </header>
+
+  <section>
+    <h2>📌 今日主题</h2>
+    <div class="paper">
+      <p><strong>1. 机器人执行鲁棒性：从"排练"到"看什么"</strong>：ARISE 让 VLM 在执行前审查 TCP 轨迹、用自进化阶段化技能树做离线递归自我改进（π0.5 RoboTwin 2.0 Hard +17.4pp，GPT-6.2 真机直接控制 3/10 → 排练后 10/10）；Learning What Not to See 用动作损失梯度定位低归因区域做反事实重组，只在训练时干预（真机未见物体 41.4%→88.0%）。</p>
+      <p><strong>2. 评测方法学的两个陷阱</strong>：What Validation Misses 用 103 组 LoveDA 官方测试服务器实测证明验证集结论在小差异上失效（rank 翻倍验证 +0.41 测试仅 +0.06，全量微调验证输 LoRA 测试反超 0.98）；AUB-Wiki 从 Wikidata 确定性生成歧义基准，把偶然性/认知性不确定性放到两条近独立轴上分别校验。</p>
+      <p><strong>3. 视频智能走向全双工流式</strong>：UniVIA 用"执行状态解耦"替代权重解耦——fork-and-commit 异步机制在共享 KV-cache 页上派生子流回答、父流持续感知，9B 模型 10 项流式任务 7 项开源第一，感知延迟仅 63-94ms。</p>
+      <p><strong>4. 安全形式化与 Agent 工程经济学</strong>：Henzinger 组把安全屏蔽重构为专家乘积（硬安全 × 软调制，最小干扰调制器可综合）；Harness Matters 用 30 个模型受控对比证明 Agent 表现不能只归因于模型能力——分析工作在模型与 harness 间的分配是独立设计变量。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>📄 论文精选（12 篇）</h2>
+    <div class="paper">
+      <h3>8.9🌟 ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree</h3>
+      <p><strong>作者</strong>: Mu Huang, Yubin Hu, Liangjun Xing, Bo Dai, Yinghao Xu 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.24235">2612.24235</a> · <strong>分类</strong>: cs.RO</p>
+      <p><strong>核心创新</strong>: 执行前审查范式：VLM 在执行前用图像 + 按需 3D 点查询评估 TCP 轨迹的预期物理后果，决定照做还是修改。自然语言指令组织为阶段化技能树（跨任务共享物理阶段模块），通过离线递归自我改进从日志 rollout 自动构建与演化：归因失败到因果阶段、合并重复修正为共享模块、选择性验证后才保留。三轮 RSI 后冻结 π0.5 在 RoboTwin 2.0 Hard 达 94.2%（+17.4pp），InternW0-Δ 在 RoboDojo 58.1%（+34.1pp）；技能树零样本迁移使 LingBot-VLA2 达 96.0%，GPT-6.2 在真机 Franka FR3 上从直接控制 3/10 提升到排练自身动作提案后 10/10，且技能树仅相当于平铺提示 42% 的词量。</p>
+    </div>
+    <div class="paper">
+      <h3>8.6🌟 Learning What Not to See: Saliency-Guided Counterfactual Recomposition for Robust Vision-Language-Action Policies</h3>
+      <p><strong>作者</strong>: Lei Zhao, Yongsheng Zhao, Ji Ge 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.24176">2612.24176</a> · <strong>分类</strong>: cs.RO</p>
+      <p><strong>核心创新</strong>: 把 VLA 在杂乱场景的失败归因为"欠规约"：干净演示没说哪些视觉内容应被忽略。方法用训练反向传播的副产品——动作损失梯度——定位低归因区域，从其他训练场景重采样这些区域内容并联合扰动光照，要求动作不变；无需分割、生成模型、仿真器或推理期改动。RoboTwin 2.0 五十任务上 clean-to-randomized 成功率 π0.5 40.0%→61.5%、π-five 48.1%→64.0%、GR00T 14.1%→25.3%；真机未见物体平均闭环成功率 41.4%→88.0%。消融显示归因引导放置优于随机放置和更准的编码器显著性。</p>
+    </div>
+    <div class="paper">
+      <h3>8.6🌟 What Validation Misses: Evaluating Low-Rank Adaptation of DINOv2 for Aerial Semantic Segmentation</h3>
+      <p><strong>作者</strong>: Amirmohammad Montazeri, L. Minh Dang, Hyeonjoon Moon · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.24184">2612.24184</a> · <strong>分类</strong>: cs.CV · <strong>代码</strong>: <a href="https://github.com/EmirMontazeri/LoRA-DINO">LoRA-DINO</a></p>
+      <p><strong>核心创新</strong>: 罕见的官方测试服务器实测研究：103 组 LoveDA 运行（每组 3 种子）全部在官方测试服务器评分、绝不按测试选择。结论：验证集关于小差异的结论在测试上失效——rank 翻倍验证 +0.41 mIoU 测试仅 +0.06；全量微调验证低于 LoRA、测试反超 0.98；验证/测试总体相关 0.80 但 rank 扫描内仅 0.05。测试上真正有效的是：做适配、更大 backbone 而非更大 adapter、更多标注。另测量六种评测陷阱；iSAID 上适配带来 +7.4~13.0。</p>
+    </div>
+    <div class="paper">
+      <h3>8.5🌟 DeCo: Training-Free Basis Maps for Depth Correction</h3>
+      <p><strong>作者</strong>: Ludvig Dillén, Sebastian Cavada, Michael Felsberg, Viktor Larsson 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.24222">2612.24222</a> · <strong>分类</strong>: cs.CV · <strong>代码</strong>: <a href="https://github.com/LudvigDillen/DeCo">DeCo</a></p>
+      <p><strong>核心创新</strong>: 免训练深度基：现成深度网络最后一层特征本就是 log 深度的线性组合，对其做降维即得紧凑、空间可变的深度参数化——无需像稠密修正那样每图百万参数，也无需训练专用基预测网络。集成进 EPO、MP-SfM、BLASt3R 均提升深度精度，每图仅需少量参数。</p>
+    </div>
+    <div class="paper">
+      <h3>8.4🌟 UniVIA: A Unified Video Intelligence Architecture for Offline Understanding and Duplex Streaming Interaction</h3>
+      <p><strong>作者</strong>: Weisong Liu, Zheng Chang, Feilong Tang, Jiankang Deng, Zhaoxiang Zhang 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.24193">2612.24193</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 单一共享 VLM 同时服务离线理解与全双工流式交互：感知与生成在"执行状态"而非权重上解耦——异步 fork-and-commit 让持久父流持续观看新帧，每次触发在共享 KV-cache 页上派生子流，从固定因果快照解码完整答案后提交回记忆。配套因果流式管线（粗到细 onset 定位、前缀-only 答案生成、QVA 重排、SBFL 稀疏触发优化）。9B 模型在 10 项流式任务 7 项、11 项离线指标 9 项居开源第一；1 FPS 下回答 1024 token 感知延迟仅 63-94ms。</p>
+    </div>
+    <div class="paper">
+      <h3>8.4🌟 Expert Modulated Safety Shields</h3>
+      <p><strong>作者</strong>: Filip Cano, Thomas Henzinger, Konstantin Kueffner · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.24183">2612.24183</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 把运行时安全屏蔽重构为专家乘积：安全专家对不安全动作赋零概率（硬约束支持集），调制专家在剩余安全动作上按偏好重加权（软行为引导）。经典屏蔽成为特例；提出基于原始/屏蔽策略期望散度的干扰量化，并形式化"最小干扰调制器综合"问题——给出值迭代精确解与面向大问题的数据驱动 RL 变体。HighwayEnv 多环境实证显著降低轨迹总干扰。</p>
+    </div>
+    <div class="paper">
+      <h3>8.1🌟 Optimal Rates for Distribution Learning with Flow Matching on Compact Domains</h3>
+      <p><strong>作者</strong>: Yuan Gao, Yuling Jiao · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.24225">2612.24225</a> · <strong>分类</strong>: stat.ML</p>
+      <p><strong>核心创新</strong>: 紧凑域上流匹配分布学习的极小极大理论：处理 t→1 时速度场边界任意强收缩、扩张却有界的困难行为——在有界单侧 Lipschitz 系数约束下，于二分时间区间上用独立深度 ReLU 网络。建立估计速度场精确流与其 Runge-Kutta 离散化的 Wasserstein-2 最优速率 n^-(s+1)/(2s+d)，⌈n^1/(2s+d)⌉ 次遍历即达极小极大指数；q 阶段 k 阶 RK 方法以 Õ(q·r^-1/k) 次网络评估保速率。</p>
+    </div>
+    <div class="paper">
+      <h3>8.0🌟 Harness Matters: Code Execution versus Analytical Tools for Agentic Root Cause Analysis</h3>
+      <p><strong>作者</strong>: Erik Johannes Husom, Arda Goknil, Merve Astekin, Hui Song · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.24182">2612.24182</a> · <strong>分类</strong>: cs.SE</p>
+      <p><strong>核心创新</strong>: 首个跨多模型的受控研究回答 Agent 设计关键问题：微服务根因分析中，让模型用持久 Python 沙箱自己分析原始遥测，还是由 harness 预分析、只暴露结构化证据供审计？47 个 RCAEval 故障注入案例 × 17 个本地模型（7 家族）+ 13 个托管模型（OpenAI/Mistral），以统计方法 BARO 为非 LLM 参照。结论：Agent 表现不能只归因于模型能力，分析工作在模型与 harness 间的分配是必须单独评测的设计选择。</p>
+    </div>
+    <div class="paper">
+      <h3>7.8🌟 UniBody: One Decoder Is Enough for Label-Free Acceleration of SAM 3D Body</h3>
+      <p><strong>作者</strong>: Dara Varam, Taraneh Aminosharieh Najafi, David Atienza · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.24195">2612.24195</a> · <strong>分类</strong>: cs.CV · <strong>代码</strong>: <a href="https://daravaram.github.io/UniBody">项目主页</a></p>
+      <p><strong>核心创新</strong>: 统一单解码器：丢弃 SAM 3D Body 加速版的独立手部分支与启发式融合，一个身体 crop + 两个低分辨率手部 crop 的 token 直接进身体解码器，在无标注图像上从 Fast SAM 3D Body 蒸馏。只读约 1/3 视觉 token，所有指标持平或超越教师：单人 1.8×、16 人 3.1× 加速（对原版 8.9×/7.5×），每帧能耗降 2.3×/3.3×——处理 4 人能耗约等于教师处理 1 人。无任何基线同时更省电且更准。</p>
+    </div>
+    <div class="paper">
+      <h3>7.6🌟 SPOT: Spotting Product incOnsistencies Through Multimodal Representation Learning</h3>
+      <p><strong>作者</strong>: Federico Cocchi, Virginia Negri, Brayan Impata · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.24215">2612.24215</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 检测不一致与定位证据不必是两个目标：在单个特化 token 上附加 InfoNCE 对比损失、与标准交叉熵生成联训，得到既可判别分类又可定位证据的表征。一个模态无关模型同时接地于结构化元数据与渲染截图，生成 token 量远低于同类方案。发布 MIRROR 数据集（14k 训练 + 2k 测试，双格式、受控不一致）；4B 模型全局检测精度超强基线 9.1pp。</p>
+    </div>
+    <div class="paper">
+      <h3>7.5🌟 AUB-Wiki: Benchmarking Uncertainty Decomposition in Language Models under Controlled Ambiguity</h3>
+      <p><strong>作者</strong>: Azza Jenane, Nassim Walha, Florian Buettner · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.24203">2612.24203</a> · <strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: 现有歧义数据集无法分别校验偶然性/认知性不确定性。AUB-Wiki 从 Wikidata 确定性生成指代歧义问题（全程无 LLM 参与）：每题附知识图谱蕴含的全部澄清集，每个澄清有验证过的答案与模型无关的覆盖分，澄清数量与覆盖度构成两条近独立的"歧义 × 知识难度"轴，多数题有匹配的无歧义对照。用其对多个开源权重模型基准化 UQ 与分解方法。</p>
+    </div>
+    <div class="paper">
+      <h3>7.5🌟 Harf: Bridging the Rendering Gap for Arabic Text in Text-to-Image Diffusion Models</h3>
+      <p><strong>作者</strong>: Youssef Mohamed, Mohamed Elhoseiny, Abdelrahman Eldesokey · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.24234">2612.24234</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 两阶段让预训练扩散模型仅用合成数据原生渲染阿拉伯文字：第一阶段字形条件微调学字母形态，混入基础模型自生成的风格化英文图保持风格多样性与英文能力（借鉴跨语言迁移）；第二阶段蒸馏为纯文本提示条件、推理免字形。发布 HARFBENCH（12 轴文字正确性 + 伪词/无文字对照）：精确匹配 51.2% vs 直接微调 26.4%，训练样本仅 1/3；场景整合 0.808 接近基座 0.848（直接微调仅 0.494）。代码、模型、数据、基准全开源。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔥 GitHub 趋势项目（按当日新增 Star 降序）</h2>
+    <div class="repo"><a href="https://github.com/heygen-com/hyperframes">heygen-com/hyperframes</a><span class="stars">+3,193⭐ 今日</span><span>总 106,947 · TypeScript</span><p>开源 AI 视频编辑器：剪辑自己的素材，或创建/重制任何视频</p></div>
+    <div class="repo"><a href="https://github.com/BitterSecurity/Decepticon">BitterSecurity/Decepticon</a><span class="stars">+1,685⭐ 今日</span><span>总 16,298 · Python</span><p>红队自主黑客 Agent</p></div>
+    <div class="repo"><a href="https://github.com/mksglu/context-mode">mksglu/context-mode</a><span class="stars">+968⭐ 今日</span><span>总 41,273 · JavaScript</span><p>免费本地插件，把工具输出挡在编码 Agent 上下文窗口之外</p></div>
+    <div class="repo"><a href="https://github.com/mattpocock/skills">mattpocock/skills</a><span class="stars">+953⭐ 今日</span><span>总 348,422 · Shell</span><p>Skills for Real Engineers，直接来自作者 .agents 目录</p></div>
+    <div class="repo"><a href="https://github.com/NousResearch/hermes-agent">NousResearch/hermes-agent</a><span class="stars">+672⭐ 今日</span><span>总 273,078 · Python</span><p>与你一起成长的 Agent</p></div>
+    <div class="repo"><a href="https://github.com/obra/superpowers">obra/superpowers</a><span class="stars">+588⭐ 今日</span><span>总 338,593 · Shell</span><p>可用的 Agent 技能框架与软件开发方法论</p></div>
+    <div class="repo"><a href="https://github.com/openai/plugins">openai/plugins</a><span class="stars">+106⭐ 今日</span><span>总 9,277 · JavaScript</span><p>OpenAI 插件</p></div>
+    <div class="repo"><a href="https://github.com/shiyu-coder/Kronos">shiyu-coder/Kronos</a><span class="stars">+76⭐ 今日</span><span>总 49,481 · Python</span><p>金融市场语言基础模型</p></div>
+    <p style="color:#888;font-size:0.85em;margin-top:12px;">注：已剔除成人内容项目（twobirdsfly/Hentai-Park +2,654⭐）与非 AI 项目（horizon-rust/horizon、danieldaeschle/rusty-teams）。</p>
+  </section>
+
+  <footer>
+    <p>生成于 2026-12-16 · arXiv L1 级获取 · <a href="https://yenanjing.github.io/ai-briefings/">全部简报</a></p>
+  </footer>
+</div>
+</body>
+</html>

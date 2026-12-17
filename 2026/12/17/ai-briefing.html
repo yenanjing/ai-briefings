@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Briefing - 2026-12-17</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 40px; padding: 40px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; color: white; }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    header .date { font-size: 1.2em; opacity: 0.9; }
+    header .stats { margin-top: 15px; font-size: 0.95em; opacity: 0.85; }
+    section { margin-bottom: 40px; }
+    h2 { font-size: 1.5em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; color: #1a1a2e; }
+    .paper { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .paper h3 { color: #1a1a2e; margin-bottom: 12px; font-size: 1.1em; }
+    .paper p { margin-bottom: 6px; font-size: 0.92em; color: #4a4a5a; }
+    .paper a { color: #667eea; text-decoration: none; }
+    .paper a:hover { text-decoration: underline; }
+    .repo { background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .repo a { color: #667eea; text-decoration: none; font-size: 1.05em; }
+    .repo .stars { color: #f39c12; font-weight: bold; }
+    .repo p { width: 100%; color: #4a4a5a; font-size: 0.9em; margin-top: 4px; }
+    footer { text-align: center; margin-top: 40px; padding: 20px; color: #888; font-size: 0.9em; }
+    footer a { color: #667eea; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>AI 研究简报</h1>
+    <div class="date">2026-12-17</div>
+    <div class="stats">12 篇精选论文 · 7 个 GitHub 趋势项目 · arXiv 获取级别 L1（第 2 次成功）</div>
+  </header>
+
+  <section>
+    <h2>📌 今日主题</h2>
+    <div class="paper">
+      <p><strong>1. Agent 能力边界：会「画」不等于会「造」，训练侧另有补法</strong>：WatchYourSTEP 用 44 项确定性检查揭示前沿 Agent 的功能类通过率 63-86%、工程设计规则类仅 23-41%，设计规则清单把 Claude Opus 从 42% 提到 73%，更高推理预算与几何工具几乎无帮助；STIR 从训练侧补上另一半——状态引导轨迹干预与修复把 Qwen3-14B 的 SWE-bench Verified 从 9.8% 推到 20.4%（超 GRPO 17.0% 与 QwQ-32B 18.8%），且少用 17.5% 训练步到达 GRPO 验证峰值。</p>
+      <p><strong>2. 推理加速与潜在推理的结构天花板</strong>：LoopFlash 让循环 Transformer 的浅层循环借低秩适配器并行预测多 token 并复用请求历史，五个模型五个基准达 5.56–13.24× 加速、2.03–2.51× 优于 LoopSpec；Structural Limits 用三条定律与 d/ln n 几何容量上限统一 2025–2026 潜在推理文献中「可并行搜索」与「单线程塌缩」的矛盾，并在 Pythia / Qwen2.5 上实测确认 |Voc| &gt; d 时单向量并行搜索关闭。</p>
+      <p><strong>3. 「依赖什么」比「编码什么」更可控</strong>：CIFT 在 222 个自然混杂胸片任务中的 214 个提升平衡诊断判别力且可跨院迁移；Factor Reuse Leaks 证明 TEE 掩码因子跨层复用会让两个 Llama 目标被无查询跨层恢复 &gt;97% 一致性；FMSA 用动态分层 GRPO 训练阶段感知监控器，把机器人代码策略的干预召回从 19.82% 提到 96.40%、误报降到 0.26%。</p>
+      <p><strong>4. 方法学反直觉与效率实测</strong>：Rethinking Synthetic Data Hardness 发现生成模型的合成数据始终偏向难样本，而下游效用随硬度单调下降（最易样本训练出的分类器准确率近最难样本的 2 倍）；Beyond Token Counts 在四类视频任务上量化 token 削减与特征构造、读出训练的耦合（FLOPs -40%/-55%，精度仅 -0.78/-0.2pp）。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>📄 论文精选（12 篇）</h2>
+    <div class="paper">
+      <h3>8.9🌟 Can LLM Agents Design Real Machines? A Reference-Free Benchmark for Mechanical Assemblies</h3>
+      <p><strong>作者</strong>: Maximilian Leutschafft, Angela Dai · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.26367">2612.26367</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 首个面向机械装配的「无参考解」Agent 基准 WatchYourSTEP：20 个开放式设计任务（液压泵到行星传动，部分超 280 个部件），用扎根于机械设计文献与标准的 44 项确定性检查判定，既不需要参考方案也不需要 AI 裁判。实测四个前沿 Agent 的功能类通过率 63-86%，工程设计规则类仅 23-41%——能造出原理上能动的机器，却缺少让设计在现实中成立的工程知识。给出设计规则清单把 Claude Opus 从 42% 提到 73%、GPT-6 Astra 从 32% 提到 44%，而提高推理预算和几何工具几乎无帮助。</p>
+    </div>
+    <div class="paper">
+      <h3>8.7🌟 STIR: State-Guided Trajectory Intervention and Repair for Agentic Reinforcement Learning</h3>
+      <p><strong>作者</strong>: Anxin Tian, Xing Li, Yiming Li, Jiannan Wu, Ruiyuan Gao, Lewei Yao 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.26329">2612.26329</a> · <strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: 针对 GRPO 训练编码 Agent 时「全失败组无奖励对比、稀疏成功组缺正样本」的浪费，提出状态引导轨迹干预与修复 STIR：结构化执行证据支持教师诊断、受控沙箱重入与学生自行生成修正，纯文本接口无需教师 logits 或梯度。Qwen3-14B 在 SWE-bench Verified 达 20.4%，对比基座 9.8%、GRPO 17.0%，且超过 QwQ-32B 18.8% 与 Gemma3-27B 10.2%；本地验证 23.13%，比 GRPO 最终检查点高 4.38pp，用少 17.5% 的记录训练步到达其验证峰值。离线 SFT 仅 17.34%，配合受控种子续训支持「状态引导修正」本身的作用。</p>
+    </div>
+    <div class="paper">
+      <h3>8.5🌟 Controlling Feature Reliance in Radiology Foundation Models through Representation Shaping</h3>
+      <p><strong>作者</strong>: Tristan Gallent, Ching Fang, Vera Sorin, Maxwell Reynolds 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.26318">2612.26318</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 把「模型编码了什么」与「预测依赖什么」分开：概念不变微调（CIFT）在内部表征中定位具名混杂因素并惩罚决策对它的依赖，而不是像重平衡数据那样需要稀缺反例，也不像概念擦除那样丢掉共享临床解剖结构。在 222 个自然混杂的胸片分类任务中有 214 个提升平衡诊断判别力、整体性能中位数保持不变，优于擦除与对抗基线，可跨医院迁移、缓解成对混杂且增益可事先预测；在两个临床报告生成器（含一个推理模型）上同样降低文本与提示驱动的混杂。</p>
+    </div>
+    <div class="paper">
+      <h3>8.3🌟 Beyond Token Counts: Efficient Video Encoding Across Tasks</h3>
+      <p><strong>作者</strong>: Michael Dorkenwald, Guillaume Le Moing, Chris Duvarney, Ignacio Rocco, Daniel Zoran, Mehdi S. M. Sajjadi · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.26345">2612.26345</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 系统性拆解「少放 token 会改变下游可用特征」这一被忽视的耦合：以 Selective Deep Processing 为基线，只在选中 token 上跑更深的编码层，横跨识别、深度估计、跟踪、掩码传播四类任务评估 token 选择、特征构造与读出训练的联合作用。联合预训练循环模型 FLOPs 降 40%、SSv2 精度仅降 0.78pp；冻结 VideoMAE / V-JEPA 时 token 减半使 FLOPs 降 55%、精度仅降 0.2pp。去 75% token 时训练过的注意力头可从保留特征预测完整深度图，ScanNet 深度误差比稠密编码高 9-18%；随机与特征变化选择在相同预算下各有任务优势。</p>
+    </div>
+    <div class="paper">
+      <h3>8.2🌟 Structural Limits of Parallel Search in Continuous Chain-of-Thought</h3>
+      <p><strong>作者</strong>: Dinh Minh Hai, Pham Tien Kha · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.26327">2612.26327</a> · <strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: 统一单向量连续思维循环的理论，化解 2025–2026 潜在推理文献里「构造性分析证明可叠加并行广度优先搜索」与「实证审计只见单线程塌缩」的矛盾：两者其实是同一结构机制的不同边界区，受 d/ln n 量级的几何容量上限与三条耦合定律支配。定律 I 给出覆盖–干扰守恒（H 个头在 |Voc| &gt; d+H 时无法消除干扰）；定律 II 在均匀球码上直接证明 keff/k → e^-c² 并封闭 Softmax 过滤窗口；定律 III 证明答案级监督会把 β 推向无穷、keff 塌到 1，绕过凝聚需 Ω(k) 层串行剥离。Pythia 与 Qwen2.5 实测与三定律对齐，指出 |Voc| &gt; d 时单向量并行搜索关闭。</p>
+    </div>
+    <div class="paper">
+      <h3>8.2🌟 Fast Monitor, Slow Agent: Learning Phase-Aware Monitors for Robot Code Policies via Dynamically Stratified GRPO</h3>
+      <p><strong>作者</strong>: Chen Chen, Jiawei An, Jun Ma, Jinming Ma 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.26338">2612.26338</a> · <strong>分类</strong>: cs.RO</p>
+      <p><strong>核心创新</strong>: 针对「Code as Policies 中动作失败后程序仍会继续、但逐步验证又拖慢执行」，提出「快监控、慢 Agent」：阶段感知监控器按相位规则在偏离计划时请求暂停，CaP Agent 再决定继续、改代码还是终止，监控器用动态分层 GRPO 训练并周期性重估易触发决策/格式错误的视频窗口。Qwen3.5-9B 在 607 个窗口上微调把干预召回从 19.82% 提到 96.40%、误报率从 3.77% 降到 0.26%；35 次未见物体与布局试验召回 98.31%（误报 2.80%）；闭环 ASPIRE 仿真中 27B 监控器发现放置错误、Agent 改代码后无需复位完成任务。</p>
+    </div>
+    <div class="paper">
+      <h3>8.2🌟 Any CLUE Wheres WALDO?: Golden Circuit-Free Standard Cell Localization and Classification from Noisy IC SEM Images</h3>
+      <p><strong>作者</strong>: Tishya Sarma Sarkar, Shivam Choudhury, Abhishek Chakraborty 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.26352">2612.26352</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 首个无需 golden circuit（GDSII）与高层功能信息、直接从噪声 IC SEM 图像推断标准单元映射的端到端管线 CLUE for WALDO：先定位重复电源轨把图像切成有界行条，再在条内用零样本分割结合启发式掩码质量评估定位单元，最后分类产出标准单元图与 GDSII 等价 tile。在 IHP 130nm / SkyWater 130nm 三颗芯片上验证，电源轨与单元定位可泛化到 28/40/65/90nm 四个节点；电源轨 micro-F1 0.97，单元定位 AP50 0.839、召回 0.953；无人工标注训练数据下 ConvNeXt-Base 分类器 top-1 80%、macro-F1 0.802。</p>
+    </div>
+    <div class="paper">
+      <h3>8.0🌟 LoopFlash: Multi-Token Self-Drafting and History Reuse for Looped Language Models</h3>
+      <p><strong>作者</strong>: Wenshuai Yao, Yuannuo Feng, Yizhe Chen, Wenyong Zhou · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.26350">2612.26350</a> · <strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: 循环 Transformer 的多 token 自投机解码：只在临时噪声位置施加训练好的低秩适配器，让目标模型自己的浅层循环并行预测多个未来 token；若后缀重复，则直接从请求历史复制更早的续写，冻结的目标在全深度验证两类草案。Ouro-1.4B 上无历史命中时浅层草案在首个预测之外平均正确预测 4.56 个连续 token（共七个附加 token）。五个模型五个基准上对贪心自回归达几何平均 5.56–13.24× 加速，对双草案 LoopSpec 达 2.03–2.51×。</p>
+    </div>
+    <div class="paper">
+      <h3>8.0🌟 Factor Reuse Leaks: Recovering TEE-Shielded Models from Obfuscated Weights</h3>
+      <p><strong>作者</strong>: Hao Yang, Liuqiao Chen, Haifeng Qian, Junqing Gong · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.26319">2612.26319</a> · <strong>分类</strong>: cs.CR</p>
+      <p><strong>核心创新</strong>: 揭示 TEE 保护 LLM 分区（TSLP）的一个新攻击面：为节省稀缺 TEE 内存而跨层复用构成掩码权重的因子，会把各层掩码权重关联起来。FactorMatch 利用该关联做跨层恢复——减去公开预训练权重、去掉估计出的公共掩码结构。受控 BERT 例子中复用把逻辑秘密存储降 91.7%；三个分类模型/任务对上复用使跨层与目标答案的平均一致率提高 34-45pp；两个 Llama 目标上无查询跨层恢复超过 97% 一致性。独立因子池可把它压到约 20%，但逐层恢复仍达 99.34% 并复现目标特有错误，说明防护必须同时评估两条恢复路径。</p>
+    </div>
+    <div class="paper">
+      <h3>8.0🌟 PanoWorld 2.0: Closing the Loop for Whole-House Reconstruction and Generation</h3>
+      <p><strong>作者</strong>: Jinrang Jia, Yifeng Shi, Zhenjia Li, Mingwei Xing, Xinliang Wang · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.26339">2612.26339</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 闭合全屋重建与生成的回路：核心 PanoWorld-Inverse 是以房间为中心的前馈网络，从稀疏位姿全景图联合重建可渲染 3D Gaussian 场景与显式空间结构；用预测的高斯中心把重建与语义特征锚进多尺度体素金字塔，实体特定查询检索证据，房间中心关系注意力用预测几何引导房间查询与建筑元素/场景内容查询交换信息。由恢复结构组装可用 PanoWorld-Edit 编辑的白模，再以几何与风格参考为条件合成多套全屋全景序列并各自重建成可继续引导生成的 3D 资产。发布 3,118 户专业设计住宅基准，500 户留出集输入视角 PSNR 30.37 dB；八轮研究发现建筑元素与主要家具存在累积几何漂移。</p>
+    </div>
+    <div class="paper">
+      <h3>8.0🌟 Rethinking Synthetic Data Hardness: Generative Models Favour Hard Samples</h3>
+      <p><strong>作者</strong>: Pawel Pukowski, Raffaele Marchesi, Venet Osmani · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.26309">2612.26309</a> · <strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: 推翻 hardness-aware 生成方法的共同前提「标准生成模型主要合成简单样本」：在 CIFAR-100 与 Tiny ImageNet 上追踪 EDM（类条件扩散）与 StyleGAN2-ADA（GAN）整条训练轨迹的合成数据硬度谱，发现合成数据相对真实数据始终偏向更高硬度；随生成器收敛、FID/IS 改善，硬度分布向简单侧移动但仍保留偏高难度残差。关键在于按硬度分层的合成子集训练分类器时，下游效用随样本硬度单调下降——用最易合成样本训练出的测试准确率接近最难样本的 2 倍。原因很可能是基于分类器的硬度指标把有信息量的边界样本与不真实的生成伪影混为一谈。</p>
+    </div>
+    <div class="paper">
+      <h3>8.0🌟 FHRFounder: A Fetal Heart Rate Foundation Model across Sensing Modalities</h3>
+      <p><strong>作者</strong>: Jinshuai Gu, Luyao Chen, Zenghui Lin, Jingying Ma 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.26290">2612.26290</a> · <strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: 产前胎心率（FHR）跨模态基础模型：汇集 61,140 例常规 FHR 记录、11,385 名参与者并关联多种临床表型，用约 270,000 条来自不同传感模态的标准化 FHR 序列预训练共享编码器，系统评估 FHR 在 20 个分类任务上的预测价值。多胎、早产、剖宫产、低出生体重等多项结局 AUROC 超 0.70；FHR 信息对常规临床协变量有互补性（低出生体重 0.632→0.724、剖宫产 0.680→0.734）。同时诚实报告八个初始低性能任务在扩大训练集、更换表征与架构后判别力仍普遍偏弱；冻结编码器还支持从胎儿心电图与心音图派生序列上做心律失常与异常妊娠结局识别（AUROC 0.644 / 0.682）。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔥 GitHub Trending（按当日新增 Star 降序）</h2>
+    <div class="repo">
+      <a href="https://github.com/BitterSecurity/Decepticon">BitterSecurity/Decepticon</a>
+      <span class="stars">+2614⭐ today</span>
+      <p>自主红队渗透 Agent</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/heygen-com/hyperframes">heygen-com/hyperframes</a>
+      <span class="stars">+2118⭐ today</span>
+      <p>开源 AI 视频编辑器，可用 Claude Code / Codex 或免费 Studio 剪辑与重制视频</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
+      <span class="stars">+1313⭐ today</span>
+      <p>面向工程师的 Agent Skills 集合，直接来自作者的 .agents 目录</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/shanraisshan/claude-code-best-practice">shanraisshan/claude-code-best-practice</a>
+      <span class="stars">+753⭐ today</span>
+      <p>从 vibe coding 到 agentic engineering 的 Claude Code 最佳实践</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/openai/plugins">openai/plugins</a>
+      <span class="stars">+620⭐ today</span>
+      <p>OpenAI 官方插件仓库</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/jamwithai/production-agentic-rag-course">jamwithai/production-agentic-rag-course</a>
+      <span class="stars">+173⭐ today</span>
+      <p>生产级 Agentic RAG 实战课程</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/vllm-project/vllm-ascend">vllm-project/vllm-ascend</a>
+      <span class="stars">+6⭐ today</span>
+      <p>vLLM 在华为昇腾上的社区维护硬件插件</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>📐 评分说明</h2>
+    <div class="paper">
+      <p>评分维度：作者/机构知名度 30% · 创新点价值 40% · 影响范围 20% · 完整度与严谨性 10%；有开源代码额外 +1🌟。本期 25 篇候选摘要均无 GitHub/HuggingFace 链接，故无代码加分；摘要中无显式机构信号，按规则不写机构行，知名度维度主要依据署名与创新点表现。</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Generated by AI Research Briefing · <a href="https://yenanjing.github.io/ai-briefings/2026/12/17/ai-briefing.html">查看在线版</a></p>
+  </footer>
+</div>
+</body>
+</html>

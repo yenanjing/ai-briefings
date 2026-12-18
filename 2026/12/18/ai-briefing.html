@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Briefing - 2026-12-18</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 40px; padding: 40px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; color: white; }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    header .date { font-size: 1.2em; opacity: 0.9; }
+    header .stats { margin-top: 15px; font-size: 0.95em; opacity: 0.85; }
+    section { margin-bottom: 40px; }
+    h2 { font-size: 1.5em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; color: #1a1a2e; }
+    .paper { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .paper h3 { color: #1a1a2e; margin-bottom: 12px; font-size: 1.1em; }
+    .paper p { margin-bottom: 6px; font-size: 0.92em; color: #4a4a5a; }
+    .paper a { color: #667eea; text-decoration: none; }
+    .paper a:hover { text-decoration: underline; }
+    .repo { background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .repo a { color: #667eea; text-decoration: none; font-size: 1.05em; }
+    .repo .stars { color: #f39c12; font-weight: bold; }
+    .repo p { width: 100%; color: #4a4a5a; font-size: 0.9em; margin-top: 4px; }
+    footer { text-align: center; margin-top: 40px; padding: 20px; color: #888; font-size: 0.9em; }
+    footer a { color: #667eea; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>AI 研究简报</h1>
+    <div class="date">2026-12-18</div>
+    <div class="stats">12 篇精选论文 · 7 个 GitHub 趋势项目 · arXiv 获取级别 L1（第 2 次成功，HTTP 200，63,172 字节，25 篇）</div>
+  </header>
+  <section>
+    <h2>📌 今日主题</h2>
+    <div class="paper">
+      <p><strong>1. Agent 工作流与训练信号的「策略层」精细化</strong>：RTLStrategist 把工作流本身变成可预测、可修订的任务自适应对象（typed Strategy Sketch → WorkflowSpec，失败后按 EDA 证据决定内环修复还是外环重规划），三个 RTL 基准宏平均 Pass@1 84.11%、超最佳外部 MAS 基线 10.16pp 且少用 60.4% 原始模型 token；When Predicting the Environment Hurts Control 用 1,509 个预注册封闭任务证明「联合预测观测」有害控制的两条机制（序列级 token 池化被 AdamW 共享二阶矩放大、观测目标与执行动作不对齐），解耦动作/观测平均可挽回 ScienceWorld 14.05pp；Merge Once, Then Distill 把多教师 on-policy 蒸馏的专家权重用在「初始化 + 在线参照」上，25 步普通 MOPD 即超越全训练 SOTA（8×/4× 步加速）。</p>
+      <p><strong>2. 生成系统的几何一致性与免训练加速</strong>：GMWorld 用 Ray Geometry Prior + 双向几何交互建立相机-LiDAR 跨模态对应，并提出 X-Metric 量化跨模态几何一致性（nuScenes FID/FVD 2.72/8.83、XMC 75.83）；GeoRay 发现 2D 几何导向预训练最适合弥合 X-ray 违禁品检测的模态鸿沟，边缘引导特征回注后达多数据集 SOTA；OptLoop 用离散 ODE 误差界 + 精确马尔可夫动态规划离线求解「跳步 vs 减循环」的调度表，Looped-DiT 在 4.1× 加速下 GenEval 与满深度持平，并零样本迁移到 DPG-Bench 与 Surjo-Image/SDXSv3。</p>
+      <p><strong>3. VLA / 机器人：从内部激活做防御，到真实场景闭环验证</strong>：One Space, Dynamically Many Detectors 在策略内部激活空间统一 OOD 与少样本检测：干净执行时激活方向近似随机、攻击发生则跨 episode 与任务一致，据此把已核实告警的方向存入可复用 bank，检出率 82–97% 且零执行延迟；Autonomous Aerial Man-Overboard Search 把漂流预测、概率搜索规划、实时视觉检测与目标自主验证合成一个机载闭环，发布 7,116 组同步 RGB/近红外/热红外三元组数据集，六次海上试验全部检出（验证精度 95.2%、中位定位误差 1.5 m）；Koopman 四旋翼工作证明含姿态项的有限维观测空间在刚体漂移下不可能不变，转而构造 109 维双线性模型精确刻画输入耦合，机载 100 Hz 实现 18 rad/s 的 360° 翻转。</p>
+      <p><strong>4. 评测方法学与可解释性的「前提校验」</strong>：PACE-Bench 用 1,111 个去捷径变体 + 二元安全合规门重测六个前沿模型，剥离选项后同概念准确率最多掉 30.1pp，安全门后排名重排（GPT-6.2-sol 87.85 居首），盲法专科医生复核一致率 98.0%；Variance Versus Relevance 给出 pre-ReLU Grad-CAM 可精确分解为激活主成分按类梯度投影加权求和，指出「最方差成分即最相关成分」仅在约 3/4 VOC 与 1/2 COCO 样本成立，条件被违背时指向精度从 84–87% 塌到 34–38%；CO2 封存仿真 Agent 则示范把「计算执行 + 随结果演进的研究设计」一并委托给语言模型 Agent，专家只把控问题与方法决策。</p>
+    </div>
+  </section>
+  <section>
+    <h2>📄 论文精选（12 篇）</h2>
+    <div class="paper">
+      <h3>9.0🌟 RTLStrategist: Task-Adaptive and Revisable Workflow Strategies for Multi-Agent RTL Generation</h3>
+      <p><strong>作者</strong>: Shukai Liu, Yu Zhou, Qimin Xu, Siyu Wang, Cailian Chen, Xinping Guan · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.28436">2612.28436</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 把「工作流设计」本身变成任务自适应且可修订的对象：轻量 Strategy Planner 预测并修订编码语义风险、证据效用、资源约束与工作流族的 typed RTL Strategy Sketch，高容量 Workflow Realizer 再映射为编排专用 Agent 与 EDA 工具的 WorkflowSpec；执行失败时由 EDA 证据决定内环有界修复还是外环重规划。SFT 学习合规初始策略与反馈条件修订，GRPO-CFA 把组级 sketch 信用与匹配单字段执行得到的局部优势结合。三个 RTL 基准宏平均 Pass@1 84.11%、超最佳外部 MAS 基线 10.16pp；VerilogEval-v2-ext 达 94.58% 且少用 60.4% 原始模型 token。</p>
+    </div>
+    <div class="paper">
+      <h3>8.9🌟 When Predicting the Environment Hurts Control: Loss Normalization and Target Alignment in Multi-Turn LLM Agents</h3>
+      <p><strong>作者</strong>: Zihang Yu, Ruitong Liu, Siyuan Li, Junyu Lin, Yuxuan Tian, Xiaocen Liu, Lai Wei · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.28456">2612.28456</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 拆解「让多轮 LLM Agent 同时预测环境观测以内部化世界动力学」为何反而损害闭环控制：序列级 token 池化按长度比放大观测权重，动作交叉熵未饱和时近正交的观测梯度经 AdamW 共享二阶矩挤掉动作更新；而独立于标量权重，错配或高惊奇度观测目标即使动作拟合饱和仍会破坏执行与动作合法性。在 ScienceWorld / ALFWorld / InterCode-SQL 做开发实验后，用 1,509 个预注册封闭任务验证两条预测：池化损失使三种子 ScienceWorld 成功率降 14.05pp，对齐目标在未见 SQL 数据库上比同库错配高 4.48pp（其余三项对比不显著）。结论是联合监督须「解耦 token 平均 + 因果对齐观测目标」。</p>
+    </div>
+    <div class="paper">
+      <h3>8.8🌟 Merge Once, Then Distill: Rethinking When to Use Expert Weights in Multi-Teacher On-Policy Distillation</h3>
+      <p><strong>作者</strong>: Yongxian Wei, Jiafei Lyu, Saiyong Yang, Chun Yuan, Li Shen · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.28478">2612.28478</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 重新追问多教师 on-policy 蒸馏（MOPD）中「何时使用专家权重」：强合并初始化让普通 MOPD 在训练早期就超过全训练基线，但学生匹配或超过教师时，直接模仿会对有效回答给出负优势、反过来侵蚀已有强项。提出 Merge-Guided MOPD，以合并模型同时作初始化与在线参照，配合融入合并 token 偏好的领域代理教师、保留专家停止行为的 stopping correction、对已验证学生回答的选择性降权。SmolLM3-3B 与 Qwen3-4B 上仅 25 步普通 MOPD 即超越 Open-MOPD / IM-MOPD（8×/4× 步加速），最终平均恢复率 102.49% / 99.96%，分别高出 14.31 与 11.02pp。</p>
+    </div>
+    <div class="paper">
+      <h3>8.8🌟 One Space, Dynamically Many Detectors: OOD and Few-Shot Detection of Adversarial Inputs to VLA Policies, Toward Self-Evolving Robot Defenses</h3>
+      <p><strong>作者</strong>: Jonathan Brokman, Sindhu Padakandla, Roman Vainshtein · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.28459">2612.28459</a> · <strong>分类</strong>: cs.RO</p>
+      <p><strong>核心创新</strong>: 针对 VLA 策略面临的对抗补丁、像素扰动、恶意指令与后门触发（执行中途攻击尤易造成不可逆物理损伤），在策略内部激活空间给出统一检测框架，无需为新攻击训练单独分类器。机制观察是：在 OOD 敏感子空间内，干净执行时激活方向大体随机，攻击起始则呈现跨 episode 与跨任务一致的方向；据此用已核实告警动态识别并存入可复用方向 bank，把 OOD 基线在线升级为少样本监督检测器。跨 VLA 策略与攻击类型评估检出率 82–97%，且保持零执行延迟。</p>
+    </div>
+    <div class="paper">
+      <h3>8.7🌟 OptLoop: Joint Step-and-Loop Allocation for Looped Diffusion Transformers</h3>
+      <p><strong>作者</strong>: Jin Li, Yueye Yang, Tao Chen, Saikun Sun, Chenhui Wu · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.28420">2612.28420</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 循环扩散 Transformer 的加速有「跳步复用速度」与「减少循环次数」两条轴，性能剖析显示循环外固定开销与中段笔直轨迹使中等预算下跳步的单位毫秒误差远小于截断循环，而紧预算下混合循环数才有益。OptLoop 由离散 ODE 误差界指导，仅用 12 条无标注提示剖析延迟与速度误差，再以精确马尔可夫动态规划离线求解跳步与训练循环数的联合分配，产出静态 O(1) 查找表、推理时零在线计算。Looped-DiT 上 4.1× 加速时 GenEval 与满深度持平，对均匀/解析/缓存基线最高 10× 优势，且零样本迁移到 DPG-Bench、未见引导尺度与 Surjo-Image / SDXSv3。</p>
+    </div>
+    <div class="paper">
+      <h3>8.6🌟 PACE-Bench: Evaluating Large Language Models on Exercise Science Reasoning and Safe Clinical Exercise Prescription</h3>
+      <p><strong>作者</strong>: Chao Zhang, Yiming Wang, Cankun Zhu, Ding Luo, Zhihao Zhao, Jiefeng Wu 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.28470">2612.28470</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 面向「安全运动指导需要运动科学推理 + 医疗风险分诊 + 可执行方案设计」的复合能力，用 Track 1 的 1,111 个去捷径变体（源自 953 道专家题）测开放术语回忆、剂量计算、近选项辨别、缺失前提检测与多步推理，Track 2 用覆盖四个风险层级的 100 次问诊与二元安全合规门（硬安全违规或缺必需动作直接归零）替代可掩盖不安全建议的加分式评分。六个前沿模型上剥离选项使同概念准确率最多降 30.1pp；安全门后 GPT-6.2-sol 以 87.85 居首，而原始处方分最高的两个模型会在高风险场景附上未授权运动计划；要求逐字引用后 100 个合规对照的误拦截降至 0.0%，盲法专科复核 98.0% 在 ±1 分内一致。</p>
+    </div>
+    <div class="paper">
+      <h3>8.5🌟 GMWorld: Geometry-Aware Multimodal Generation for Autonomous Driving</h3>
+      <p><strong>作者</strong>: Jinlong Wang, Yuang Jia, Junhong Lin, Linhui Wang, Siyuan Lu, Yaoyi Li 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.28461">2612.28461</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 针对相机-LiDAR 联合生成中单阶段方法的跨模态对应模糊（传感器投影与采样差异）以及单模态保真度指标无法刻画跨模态几何一致性，提出 Ray Geometry Prior 构造几何候选、Bidirectional Geometric Interaction 选择并传递互补信息、Reliability-aware Geometric Refinement 训练中调整候选权重与消息强度，并配套 X-Metric 从区域分布、边界对齐、局部距离序、逐点距离一致性四维量化一致性。nuScenes 上视频 FID/FVD 2.72/8.83、点云 MMD/JSD 0.13×10⁻⁴/0.027、XMC 75.83，生成数据还能提升下游感知。</p>
+    </div>
+    <div class="paper">
+      <h3>8.5🌟 Variance Versus Relevance in Class Activation Maps</h3>
+      <p><strong>作者</strong>: Ahmet Haydar Ornek, Ahmet Emin Yetkin, Murat Ceylan · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.28433">2612.28433</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 审视「以卷积特征图主成分当作目标位置」这一常见解释的前提：证明 pre-ReLU Grad-CAM 可精确分解为各激活主成分按其在类梯度上投影加权之和，主成分由方差选出、而对 Grad-CAM 的贡献由类相关性决定，两者仅当最方差成分恰是最相关成分时才一致。在理想双源模型中形式化该条件并用合成数据验证；Pascal VOC 2007 / MS COCO 2017 上四个 ImageNet 预训练 CNN 中条件仅约 3/4（VOC）与 1/2（COCO）成立，VOC 上违背时基于方差图的指向精度从 84–87% 掉到 34–38%。另证明 ReLU 前中心化等价于按空间均值阈值化，会使能量型与框型定位指标朝相反方向偏移。</p>
+    </div>
+    <div class="paper">
+      <h3>8.4🌟 Developing a CO2 Storage Study with a Simulation Agent: A Worked Investigation Based on SPE11</h3>
+      <p><strong>作者</strong>: Jakob Torben, Olav Møyner, Knut-Andreas Lie · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.28434">2612.28434</a> · <strong>分类</strong>: cs.CE</p>
+      <p><strong>核心创新</strong>: 论证计算型封存研究可委托给接仿真器的语言模型 Agent 的不只是「可执行流程」，还包括随结果演进的研究设计：以 Makker + JutulDarcy 从地层草图、近似属性与 15 年合成监测数据出发，在 SPE11B 几何上构建模型、跑仿真并在用户给定问题内发展后续调查。用户指定的参数扫描保留 11 个模型与四种迁移预测，Agent 据此比较追加测量、检验预测响应的数值鲁棒性并推荐空间羽流观测；当新数据在细网格上偏向未通过压力筛的模型时，它不放松筛选而启动局部参数精化，还保留一个预测早期盖层进入的替代模型并指出现有监测点均无预警能力。与隐藏合成真值对照后诚实报告剩余预测误差与拟合模型解释边界。</p>
+    </div>
+    <div class="paper">
+      <h3>8.4🌟 Exploring Geometric Pretraining for Unified X-ray Prohibited Item Detection</h3>
+      <p><strong>作者</strong>: Yaqi Cai, Mingxuan Liu, Elisa Ricci, Feng Xue, Lorenzo Vaquero · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.28437">2612.28437</a> · <strong>代码</strong>: <a href="https://github.com/yaqicai/GeoRay">github.com/yaqicai/GeoRay</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: X-ray 扫描改变表面外观但保留物体几何，据此系统比较四种基础骨干，发现 2D 几何导向预训练给出最强的结构表征与最精确的目标定位，且跨数据集结构对应性更稳定。提出 GeoRay：以自监督把预训练结构先验适配到 X-ray 图像，再用轻量边缘引导特征回注增强；大量实验显示它在冻结结构预训练骨干之上仍有提升，并在混合数据集训练中拉开与其他基础模型检测器的差距，多个数据集达 SOTA、可作为 GPT-6 Astra 的定位工具。</p>
+    </div>
+    <div class="paper">
+      <h3>8.3🌟 Autonomous Aerial Man-Overboard Search Operations</h3>
+      <p><strong>作者</strong>: Dimosthenis Angelis, Evangelos Boukas · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.28444">2612.28444</a> · <strong>分类</strong>: cs.RO</p>
+      <p><strong>核心创新</strong>: 把落水人员漂移预测、概率搜索规划、实时视觉检测与自主目标验证整合进统一的短时程 UAV 搜救系统：由事发时间/位置与本地气象预测搜索区并维护空间概率分布，机载视觉观测（含阴性检测）持续在线更新，全部计算在机载完成、无需预定义搜索区或操作员确认。发布公开海事数据集（7,116 组同步 RGB / 近红外 / 热红外三元组，含人体替代物与船只标注）用于训练机载检测器；六次海上假人试验共 68.4 分钟自主搜索、27.67 km 航程全部检出，启用验证的五次全部自主确认，验证精度 95.2%、中位地理定位误差 1.5 m。</p>
+    </div>
+    <div class="paper">
+      <h3>8.2🌟 Exact Input Coupling with Bounded Drift Residuals: Koopman Modeling and Control of Quadrotors</h3>
+      <p><strong>作者</strong>: Chandan Kumar Sah, Jishnu Keshavan · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.28474">2612.28474</a> · <strong>分类</strong>: cs.RO</p>
+      <p><strong>核心创新</strong>: 证明任何含姿态项的有限维可观测空间在刚体漂移下都不可能不变，而推力与力矩输入生成子却存在对任意姿态有效的常输入矩阵精确有限维双线性表示，据此把近似严格限制在漂移残差、输入耦合精确处理。构造闭合 SE(3) 上完整二次字典的 109 维双线性 Koopman 模型，并证明恰需 15 个额外 spin-two 可观测量才足以实现推力闭合；残差与输入无关、在物理坐标上消失且有关于机体角速度与平移速度的显式界，从而对相对提升模型输入状态稳定的任意控制器给出跟踪保证。仿真中双线性 MPC 跟踪六条激进轨迹（4.5 m/s、59° 倾角、5 rad/s）与精确非线性 MPC 误差差在 0.61 cm 内，机载 100 Hz 运行，机动相对模型实现 18 rad/s 的 360° 翻转。</p>
+    </div>
+  </section>
+  <section>
+    <h2>🔥 GitHub 趋势项目（按当日新增 Star 降序）</h2>
+    <div class="repo">
+      <a href="https://github.com/BitterSecurity/Decepticon">BitterSecurity/Decepticon</a>
+      <span class="stars">+1,419⭐ today</span>
+      <span>总计 19,277⭐ · Python</span>
+      <p>Autonomous Hacking Agent for Red Team</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
+      <span class="stars">+1,347⭐ today</span>
+      <span>总计 350,985⭐ · Shell</span>
+      <p>Skills for Real Engineers. Straight from my .agents directory.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/shanraisshan/claude-code-best-practice">shanraisshan/claude-code-best-practice</a>
+      <span class="stars">+1,265⭐ today</span>
+      <span>总计 72,633⭐ · HTML</span>
+      <p>from vibe coding to agentic engineering - practice makes claude perfect</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/openai/plugins">openai/plugins</a>
+      <span class="stars">+1,248⭐ today</span>
+      <span>总计 11,356⭐ · JavaScript</span>
+      <p>OpenAI Plugins</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/obra/superpowers">obra/superpowers</a>
+      <span class="stars">+571⭐ today</span>
+      <span>总计 339,857⭐ · Shell</span>
+      <p>An agentic skills framework &amp; software development methodology that works.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/google-gemini/gemini-skills">google-gemini/gemini-skills</a>
+      <span class="stars">+265⭐ today</span>
+      <span>总计 6,044⭐ · Python</span>
+      <p>Skills for the Gemini API, SDK and model/agent interactions</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/commaai/openpilot">commaai/openpilot</a>
+      <span class="stars">+218⭐ today</span>
+      <span>总计 65,396⭐ · Python</span>
+      <p>openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.</p>
+    </div>
+  </section>
+  <footer>
+    评分维度：作者/机构知名度 30%、创新点价值 40%、影响范围 20%、完整度与严谨性 10%；开源代码额外 +1🌟。<br>
+    <a href="https://yenanjing.github.io/ai-briefings/">← 返回简报索引</a>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Briefing - 2026-12-21</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 40px; padding: 40px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; color: white; }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    header .date { font-size: 1.2em; opacity: 0.9; }
+    header .stats { margin-top: 15px; font-size: 0.95em; opacity: 0.85; }
+    section { margin-bottom: 40px; }
+    h2 { font-size: 1.5em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; color: #1a1a2e; }
+    .paper { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .paper h3 { color: #1a1a2e; margin-bottom: 12px; font-size: 1.1em; }
+    .paper p { margin-bottom: 6px; font-size: 0.92em; color: #4a4a5a; }
+    .paper a { color: #667eea; text-decoration: none; }
+    .paper a:hover { text-decoration: underline; }
+    .repo { background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .repo a { color: #667eea; text-decoration: none; font-size: 1.05em; }
+    .repo .stars { color: #f39c12; font-weight: bold; }
+    .repo p { width: 100%; color: #4a4a5a; font-size: 0.9em; margin-top: 4px; }
+    footer { text-align: center; margin-top: 40px; padding: 20px; color: #888; font-size: 0.9em; }
+    footer a { color: #667eea; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>AI 研究简报</h1>
+    <div class="date">2026-12-21</div>
+    <div class="stats">12 篇精选论文 · 10 个 GitHub 趋势项目 · arXiv 获取级别 L1（第 1 次成功，HTTP 200，60,250 字节，25 篇）</div>
+  </header>
+  <section>
+    <h2>📌 今日主题</h2>
+    <div class="paper">
+      <p><strong>1. 模型合并与扩散语言模型的「隐藏失效面」</strong>：Weight Averaging Silently Drops Exclusive Knowledge 用 MergeWorld 精确事实溯源 + 五组 1.5B–8B 真实合并证明等权平均是「共识过滤器」：合并后的 Llama-3-8B 总体分超双亲却丢掉 33–49% 分支独占事实，等权平均仅保留 29–47%，而把固定的逐事实曝光预算平均分到两个分支可把保留率从 23–29% 抬到 69–98%；Sample the Order, Not the Token 发现掩码扩散语言模型照搬温度采样会让 MATH500 准确率从 35% 崩到 6%，改从「token 生成顺序」而非 token 分布取多样性（Plackett-Luce 单参数扰动 + 多数投票），答案多样性 2–5× 而单次准确率不变， Dream 上最高超标准 self-consistency 45.5 分，还让 GRPO 的零梯度步几乎消失。</p>
+      <p><strong>2. Agent 自进化：从 harness 到方法论</strong>：VideoAHE 直接从未标注视频自动生成并验证有证据支撑的任务，先探索单组件改动影响再决定进化方向，只有在新生成验证任务上通过的修订才保留，三个任务的进化后 harness 在从未参与进化的多个外部基准上稳定超过种子且与种子输入 token 预算持平；AlphaResearch 把自进化从「找新因子」推进到「进化挖掘方法论」，用 PFFR 对已有因子做局部修改并与父因子成对评估，把成功/失败模式蒸馏为可复用的自然语言 refinement skills（不更新模型参数），CSI300/500/800 上年化收益 4.87%/10.96%/10.21%；FlyAudit 用一次结构化调用审计全部规则 + decoy reward 奖励澄清良性嫌疑，并以 rollout 不确定度分层驱动 SFT/GRPO 数据飞轮，EMIA-Fine/Coarse 拒绝 F1 达 0.9166/0.9090，还给出 badcase 何时可迁移的风险分解。</p>
+      <p><strong>3. 机器人持续学习与系统级效率</strong>：ReCo 把 VLA 持续学习的知识复用粒度从「整个 adapter」下沉到隐藏单元：SER 以松弛稀疏子集选择的门控挑出固定预算的旧/新单元并精确折回标准 adapter，FAC 联合训练并在折叠抬高留出损失时蒸馏展开模型，LIBERO 三套件平均 AUC 84.5（含回放的方法最多 71.4）且近零遗忘；FlashAttention-2 反向传播在 NoC 互联核心网格上避免原子累加且完美均衡负载，KV 块常驻 SRAM、Q 块仅在相邻核心间传递，Tenstorrent Blackhole 实现耗时低至走主存实现带宽下界的一半；Spatial-Pyramid 自回归图像生成用单条 1D 序列组织全局与多粒度区域 token，按 global-to-local 分解并行预测每一区域级，保留全部 latent 同时降低顺序解码深度，ImageNet 256×256 上 19 步解码达 gFID 1.21。</p>
+      <p><strong>4. 评测方法学：把「能力」拆回可核实的部署条件</strong>：NewsLabs Leaderboard 把编辑在真实产品里发出的请求原样重放给每个模型，按事实/引语/链接/结构/篇幅/风格六维定义「正确答案」，用程序判定 + 带源句引用的窄问题裁判 + 人工确认三阶段检查，只有无确认错误才算正确，并同时报告首字时间、全文时间与按标价成本；Persian Allusions 用 11 个 LLM 区分「知识缺失」与「激活失败」，发现基础知识与选择题准确率都高但开放式尤其是间接引用大幅下滑，推理优化模型泛化更好而蒸馏模型文化推理明显退化；Platonic Life-Event Models 以丹麦全国登记与美国医院记录训练生命事件模型对照语言模型，局部对齐随规模单调递增而全局对齐在几百万参数后停滞，支持「局部版」柏拉图表征假说；When to KISS ML Goodbye 用 32 配置、每技术 28,000 案例比较 3 种启发式与 5 种 ML 技术，发现显式成本意识比 ML 复杂度更决定结果，简单启发式在 52.9% 配对中不输 ML（80.6% 的胜利来自对手未考虑成本）。</p>
+    </div>
+  </section>
+  <section>
+    <h2>📄 论文精选（12 篇）</h2>
+    <div class="paper">
+      <h3>9.0🌟 Weight Averaging Silently Drops Exclusive Knowledge: Retention and Allocation in Language Model Merging</h3>
+      <p><strong>作者</strong>: Jinyu Tian · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.30467">2612.30467</a> · <strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: 追问微调语言模型的权重平均是否真的合并了各父模型专长：合并后的 Llama-3-8B 在总体 candidate-strip 准确率上超过双亲，却丢失 33–49% 的父模型独占条目。提出带精确事实级溯源的受控环境 MergeWorld，配合 OLMo-2-1B 受控干预与五组 1.5B–8B 真实合并，发现普遍的 Silent Exclusive-Fact Loss（MergeWorld 等权平均仅保留 29–47% 分支独占事实），聚合 storing-parent loss 无法量化或定位，而逐事实阈值化 ΔNLL 可筛出被丢的事实；固定设置 TIES 事后救不回集中事实，但合并前把固定的逐事实曝光预算平均分到两分支能把保留率从 23–29% 提到 69–98%（OLMo-2-1B +28 至 +32pp）。机制实验把原因归于权重稀释与漂移干扰，结论是权重平均更像「偏好共享能力的共识过滤器」。</p>
+    </div>
+    <div class="paper">
+      <h3>8.9🌟 VideoAHE: Annotation-Free Harness Evolution for Multi-Task Video Understanding</h3>
+      <p><strong>作者</strong>: Wenhao Zhang, Jiaqi Ma, Yuxuan Chen, Kuanwei Lin, Ge Li · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.30523">2612.30523</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 针对用编码 agent 迭代进化 MLLM 视频理解 harness 的三类缺陷（过拟合预选数据集、缺乏先验导致搜索空间盲目、只要修复多于回归就保留修订），提出直接从无标注视频进化 harness：对视频问答、时间定位与检索自动生成并验证有证据支撑的任务，进化分「探索」与「进化」两阶段——先主动与开放世界交互、逐一考察单个组件改动的影响再承诺方向，只有在新生成验证任务上通过的修订才被保留。三个任务上进化后的 harness 在累计输入 token 预算与种子持平的前提下，于多个从未参与进化的外部基准稳定超过种子。</p>
+    </div>
+    <div class="paper">
+      <h3>8.9🌟 Sample the Order, Not the Token: Test-Time Scaling for Masked Diffusion Language Models</h3>
+      <p><strong>作者</strong>: Maryam Hashemzadeh, Jerry Huang, Sarath Chandar, Marc-Alexandre Côté · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.30508">2612.30508</a> · <strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: 证明自回归模型有效的温度采样 self-consistency 不适用于掩码扩散语言模型（dLLM）：温度采样使生成长度塌缩、MATH500 准确率从 35% 掉到 6%，拿不到集成所需多样性。提出 Order-Space Exploration（OSE），依据「完美模型的答案分布对 unmasking 顺序不变」这一观察，让多样性来自 token 生成顺序而非 token 分布：对采样器的位置排序做单参数 Plackett-Luce 扰动并对 N 次结果多数投票。答案多样性提升 2–5× 而单次准确率不变，Dream 上多项下游任务最高超标准 self-consistency 45.5 分，且用默认温度的单一固定设置即可（按任务调温的块解码器最佳温度随任务变化且选错会破坏长生成）。OSE rollout 还恢复 GRPO 的学习信号，几乎消除生成任务的零梯度步、消除约一半多选题零梯度步，在 MATH500 / COUNTDOWN 上分别 +7.6 / +8.5，且不改模型、不增加推理成本。</p>
+    </div>
+    <div class="paper">
+      <h3>8.8🌟 ReCo: Reactivating and Consolidating Skill Engrams for Continual Vision-Language-Action Learning</h3>
+      <p><strong>作者</strong>: Xinyuan Yuan, Yangbo Feng, Wandong Zhang, Kailun Yang, Zhao Chen, Yukun Zuo · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.30528">2612.30528</a> · <strong>分类</strong>: cs.RO</p>
+      <p><strong>核心创新</strong>: 研究每技能仅少量演示、不存历史数据的持续 VLA 学习：模块化方法把每个技能冻结进一个 adapter，但把 adapter 当作不可分割单元，新 adapter 从头训练忽略旧知识，混合旧输出既不适应也不约束模型规模。ReCo 主张在隐藏单元级别复用知识（类比大脑召回稀疏 engram 并与新经验巩固）：Sparse Engram Reactivation 用松弛稀疏子集选择的门控挑出固定预算的旧/新单元并精确折回标准 adapter，Fidelity-Aware Consolidation 联合训练这些单元、并在折叠抬高留出损失时蒸馏展开模型。LIBERO-Long/-Goal/-Spatial 上取得全部对比方法最高 AUC 且近零遗忘，超过回放历史数据的方法（平均 AUC 84.5 对最多 71.4），说明冻结技能库能让策略把新技能学得更好而不只是记住旧技能。</p>
+    </div>
+    <div class="paper">
+      <h3>8.7🌟 AlphaResearch: A Self-Evolving Agentic Approach for Alpha Mining and Optimization</h3>
+      <p><strong>作者</strong>: Zhehao Yin, Yifei Li, Wencheng Wu, Yishuo Zhang, Jie Yan · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.30481">2612.30481</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 把自动化 alpha 挖掘从「引导因子搜索方向」推进到「系统精炼已有因子库并进化挖掘方法论本身」：第一阶段经假设生成、因子评估、轨迹演化与知识积累构建父因子库；第二阶段用 Pairwise Factor Feedback Refinement 把关注点从因子级选择改为修改级反馈，对已有因子生成局部修改、在统一协议下评估子因子相对父因子的表现，从而把特定修改与预测性能变化关联起来。成功的修改模式与失败经验被逐步蒸馏为可复用的自然语言 refinement skills，由基于验证的选择机制挑出最终使用的技能，全程不更新底层语言模型参数。在 A 股 CSI300/CSI500/CSI800 上与 16 个基线比较预测质量与下游策略表现，取得最佳整体表现（年化收益 4.87%/10.96%/10.21%），消融确认 PFFR 的成对评估与经验积累在三组股票池上持续带来提升。</p>
+    </div>
+    <div class="paper">
+      <h3>8.6🌟 FlashAttention Backward Pass on a NoC-Connected Core Grid</h3>
+      <p><strong>作者</strong>: Bazyli Klockiewicz · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.30497">2612.30497</a> · <strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: 给出因果 FlashAttention-2 反向传播的调度策略：既避免原子累加，又在核心间完美均衡工作量。把该调度映射到矩形互联核心网格上，让 K/V 块及其梯度常驻核心 SRAM，Q 块及其梯度每步只在相邻核心之间传递，初始加载之后基本不再访问主存，只需偶尔换块。Tenstorrent Blackhole 上的实现是计算受限的，却只需「经主存通信」的 FlashAttention-2 实现带宽下界时间的约一半；单独测量数据搬运可低至该下界的六分之一，留出进一步算力优化空间。该内核还能在 Tenstorrent 硬件上高效实现面向上下文并行训练的 ring attention 反向传播。</p>
+    </div>
+    <div class="paper">
+      <h3>8.6🌟 Learning Spatial-Pyramid Visual Representations for Autoregressive Image Generation</h3>
+      <p><strong>作者</strong>: Jinhua Zhang, Leheng Zhang, Wei Long, Zihong Zhang, Xinchun Ji, Xun Jiang, Shuhang Gu · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.30465">2612.30465</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 指出现有视觉 tokenizer 或用单尺度网格保持空间对应、或用扁平序列聚合全局信息，「跨空间粒度的 token 组织方式」仍未被探索，且端到端训练本身并不决定层次视觉信息应如何为条件预测组织。提出空间金字塔式 1D 视觉表征：把全局 token 与多个空间粒度的区域 token 组织进同一条 1D 序列；对应上下文模型因果地生成全局 token、再以所有更粗粒度组为条件并行预测每一区域级，形成 global-to-local 分解，保留全部 latent token 的同时相比逐 token 预测降低顺序解码深度。联合优化 tokenizer 与上下文模型使表征适配该分解；配合分布对齐后训练与 classifier-free guidance，大模型在 ImageNet 256×256 上用 19 步顺序解码达到 gFID 1.21。</p>
+    </div>
+    <div class="paper">
+      <h3>8.5🌟 FlyAudit: Joint Auditing of E-commerce Images with a Decoy-Aware Data Flywheel</h3>
+      <p><strong>作者</strong>: Chenxiao Liu, Jianhu Zhang, Tengteng Kong, Jie Tang · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.30512">2612.30512</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 电商图像须按细粒度视觉规则逐张审核，但「每规则一次调用」成本倍增、「一次联合调用」又过度举报把良性图也拒掉；且标注者只标失败的那条规则，标签是逐规则到达而线上决策是联合的。FlyAudit 用一次结构化调用审计全部规则：列出疑似违规、逐条用视觉证据核验、输出固定键 JSON，并以 decoy reward 奖励「核验并澄清良性嫌疑」。数据飞轮把 rollout 不确定度分层为 SFT 与 GRPO 两层、以固定集锚定联合任务、挖掘逐规则 badcase，并用风险分解与两个条件刻画 badcase 何时可迁移。EMIA-Fine / EMIA-Coarse 上拒绝 F1 达 0.9166 / 0.9090，跨模型规模超过基线，消融确认 decoy 项与 on-policy 更新各自带来可测量增益。</p>
+    </div>
+    <div class="paper">
+      <h3>8.5🌟 Testing the Platonic Representation Hypothesis with Life-Event Models</h3>
+      <p><strong>作者</strong>: Louis Boucherie, Sune Lehmann · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.30490">2612.30490</a> · <strong>分类</strong>: physics.soc-ph</p>
+      <p><strong>核心创新</strong>: 在一个与语言完全不共享训练数据的模态上检验柏拉图表征假说：把「用丹麦全国登记与美国医院记录的生命事件历史训练的模型」与「仅给同一批事件文字描述、独立训练的语言模型」对齐比较，区分局部对齐（哪些事件互为邻居是否一致）与全局对齐（所有事件对之间的相似度是否一致），并按亚里士多德式批评对机会一致与层选择做校准。生命模型规模每上一个台阶，原始比较中每个语言模型的局部对齐都提升；局部对齐也随语言模型规模/性能提高（两者近乎共线），且在控制共享措辞与编码类别后仍成立。全局对齐在所有配对上都高于随机，但生命模型超过几百万参数后不再随之增长，结果支持「局部版」柏拉图表征假说。</p>
+    </div>
+    <div class="paper">
+      <h3>8.4🌟 The NewsLabs Leaderboard: Evaluating Language Models on the Work of Journalists</h3>
+      <p><strong>作者</strong>: Bruno Nad, Paulo Sankovic, Ivan Muzic · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.30496">2612.30496</a> · <strong>分类</strong>: cs.CL</p>
+      <p><strong>核心创新</strong>: 通用基准回答不了新闻编辑室真正关心的问题（稿件能否不改即发、编辑等多久、成本多少），本工作给出「按工作本身衡量模型」的方法：测试实例是编辑在 NewsLabs 产品中发出的请求，按产品发送时的原样捕获并无改动地重放给每个模型，每条请求自带正确定义（信源、结构、篇幅与编辑部风格），转为事实/引语/链接/结构/篇幅/风格六类检查。检查分三阶段：程序判定可计数或可解析的部分，模型裁判只回答关于短段落的窄问题并引用支持句，人工确认或驳回每个被标记的错误；只有无确认错误才算正确，且同时报告首字时间、全文时间与按标价成本。语音转写另以议会辩论人工校正参考集单独测试并报告整体与分说话人词错率；2026 年 12 月快照（六家厂商十种模型配置）用于说明发布内容与当前样本量下的可信程度，论文重点在方法定义、统计处理与局限。</p>
+    </div>
+    <div class="paper">
+      <h3>8.3🌟 Evaluating Cultural Knowledge and Reasoning in LLMs Through Persian Allusions</h3>
+      <p><strong>作者</strong>: Melika Nobakhtian, Yadollah Yaghoobzadeh, Mohammad Taher Pilehvar · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.30536">2612.30536</a> · <strong>代码</strong>: <a href="https://github.com/MelikaNobakhtian/Allusion">github.com/MelikaNobakhtian/Allusion</a> · <strong>分类</strong>: cs.CL</p>
+      <p><strong>核心创新</strong>: 以「用典识别」这项需要上下文激活文化知识的任务检验 LLM 在开放式比喻场景里调用已存信息的能力：构建波斯文学用典评测框架，含古典诗歌标注与把用典放进新语境的 LLM 生成文本，结合知识测评、选择题与开放式识别，区分失败源于知识缺口还是激活困难。11 个 LLM 上观察到基础知识与选择题准确率都高，但开放式任务、尤其间接引用大幅下滑；推理优化模型对新语境泛化更好，蒸馏模型在文化推理上明显退化。结论是局限不在缺知识，而在无显式提示时难以自发激活文化指涉，因此把用典识别作为「上下文知识部署」基准，并公开代码、数据与结果。</p>
+    </div>
+    <div class="paper">
+      <h3>8.3🌟 When to KISS Machine Learning Goodbye? An Experimental Comparison of Alarm-Based Prescriptive Process Monitoring Techniques</h3>
+      <p><strong>作者</strong>: Andreas Metzger, Vincent Dennis Judyanto · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.30534">2612.30534</a> · <strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: 告警式处方性流程监控为了平衡告警提前量与预测精度普遍引入 ML，但也带来训练、校准、验证与推理开销；按 KISS 原则系统检验简单启发式能否替代：用 32 个实验配置（4 个公开事件日志、2 类预测模型、4 种成本场景）比较 3 种启发式与覆盖监督学习、强化学习和零样本 LLM 的 5 种 ML 技术，每种技术评估 28,000 个案例。发现显式成本意识比 ML 复杂度更决定性：非对称配对中成本感知技术无论是否用 ML 都大幅胜出；双方都纳入成本参数后，简单的期望成本启发式与成本感知 ML 近乎持平。整体上简单启发式在 52.9% 的配对比较中不输 ML，其中 80.6% 的启发式胜利来自对手是成本无感知的 ML，据此给出此类监控系统的工程建议。</p>
+    </div>
+  </section>
+  <section>
+    <h2>🔥 GitHub 趋势项目（按当日新增 Star 降序）</h2>
+    <div class="repo">
+      <a href="https://github.com/Leonxlnx/cinetic">Leonxlnx/cinetic</a>
+      <span class="stars">+1,369⭐ today</span>
+      <span>总计 7,051⭐ · TypeScript</span>
+      <p>Cinematic launch films and motion design from code, directed by your coding agent.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/google/GNM">google/GNM</a>
+      <span class="stars">+1,240⭐ today</span>
+      <span>总计 4,395⭐ · Python</span>
+      <p>An open ecosystem of parametric human models and perception stacks, starting with GNM Head.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/debpalash/VoiceStudio">debpalash/VoiceStudio</a>
+      <span class="stars">+659⭐ today</span>
+      <span>总计 131,623⭐ · Python</span>
+      <p>Open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription &amp; audiobook creation in 646 languages.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/sickn33/agentic-awesome-skills">sickn33/agentic-awesome-skills</a>
+      <span class="stars">+613⭐ today</span>
+      <span>总计 52,848⭐ · Python</span>
+      <p>3,823+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI; CLI, MCP and plugins.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/fastrepl/anarlog">fastrepl/anarlog</a>
+      <span class="stars">+533⭐ today</span>
+      <span>总计 11,849⭐ · Rust</span>
+      <p>Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK &amp; native Rust/GPUI alternative to Granola.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/HiveForensics-AI/knolo-core">HiveForensics-AI/knolo-core</a>
+      <span class="stars">+327⭐ today</span>
+      <span>总计 866⭐ · JavaScript</span>
+      <p>The open framework AI agents use to share knowledge with one another: portable, verifiable Knowledge Images mounted over MCP, local-first and deterministic.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/antirez/ds4">antirez/ds4</a>
+      <span class="stars">+202⭐ today</span>
+      <span>总计 25,079⭐ · C</span>
+      <p>DeepSeek 4 Flash and PRO local inference engine for Metal, CUDA and ROCm.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/SnailSploit/Claude-Red">SnailSploit/Claude-Red</a>
+      <span class="stars">+188⭐ today</span>
+      <span>总计 13,015⭐ · Python</span>
+      <p>A curated library of offensive security skills for the Claude skills system, from SQLi and EDR evasion to exploit development.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/1jehuang/jcode">1jehuang/jcode</a>
+      <span class="stars">+180⭐ today</span>
+      <span>总计 23,106⭐ · Rust</span>
+      <p>High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/ag-ui-protocol/ag-ui">ag-ui-protocol/ag-ui</a>
+      <span class="stars">+57⭐ today</span>
+      <span>总计 23,402⭐ · TypeScript</span>
+      <p>AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.</p>
+    </div>
+  </section>
+  <footer>
+    评分维度：作者/机构知名度 30%、创新点价值 40%、影响范围 20%、完整度与严谨性 10%；开源代码额外 +1🌟。<br>
+    <a href="https://yenanjing.github.io/ai-briefings/">← 返回简报索引</a>
+  </footer>
+</div>
+</body>
+</html>

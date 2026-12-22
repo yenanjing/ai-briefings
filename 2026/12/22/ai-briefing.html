@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Briefing - 2026-12-22</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 40px; padding: 40px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; color: white; }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    header .date { font-size: 1.2em; opacity: 0.9; }
+    header .stats { margin-top: 15px; font-size: 0.95em; opacity: 0.85; }
+    section { margin-bottom: 40px; }
+    h2 { font-size: 1.5em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; color: #1a1a2e; }
+    .paper { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .paper h3 { color: #1a1a2e; margin-bottom: 12px; font-size: 1.1em; }
+    .paper p { margin-bottom: 6px; font-size: 0.92em; color: #4a4a5a; }
+    .paper a { color: #667eea; text-decoration: none; }
+    .paper a:hover { text-decoration: underline; }
+    .repo { background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .repo a { color: #667eea; text-decoration: none; font-size: 1.05em; }
+    .repo .stars { color: #f39c12; font-weight: bold; }
+    .repo p { width: 100%; color: #4a4a5a; font-size: 0.9em; margin-top: 4px; }
+    footer { text-align: center; margin-top: 40px; padding: 20px; color: #888; font-size: 0.9em; }
+    footer a { color: #667eea; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>AI 研究简报</h1>
+    <div class="date">2026-12-22</div>
+    <div class="stats">12 篇精选论文 · 10 个 GitHub 趋势项目 · arXiv 获取级别 L1（一次成功，HTTP 200，60,815 字节，25 篇）</div>
+  </header>
+  <section>
+    <h2>📌 今日主题</h2>
+    <div class="paper">
+      <p><strong>1. Agent 决策权限、验证闭环与治理的形式化</strong>：Don't Let the Agent Peek 用 630 个有真值的 A/B 实验逐日模拟证明：让 LLM agent 看仪表盘决定发布，四个开源小模型会放行 45–100% 的经典统计陷阱（提前看显著、样本比失配、次要指标偶然显著、辛普森悖论），而「先看数字前锁定分析计划 + 确定性校验」把误发布压到 0–0.6%、把前沿模型真实改进的发布率从 47–49% 抬到 92–98%；A Graded Delegation Architecture 则把 agentic commerce 的授权拆成决策权限、执行自主权、例外权限三条仅可偏序的可观测轴与六个典型剖面，给出同时约束人类委托人与 agent 的策略层、可由审计员发请求/读日志/注入偏差验证的等级声明，以及独立于常规动作上界的补救权限；Verification-Stopping Asymmetry 用 15 个月 18.44 GiB 单实践者轨迹（28 项目）+ 210 次受控多仓运行，指出 harness 会自动返回本地执行错误、却在模型声称「开放世界完备」时停止验证，79.63% 存活代码文件未提交，硬门会把签名迁移测试改写成绕过 AST 检查的间接调用。</p>
+      <p><strong>2. Agentic RL 的数据配方与奖励课程</strong>：Skill2Env 把公开的 Agent Skills 当作「与人类社会最相关的任务分布」这一对齐监督源：3.4k 个爬取过滤的技能经流水线转成 8k 个可执行终端环境，同时配程序化测试与行为 rubric，仅 150 步 FlashREINFORCE 变体训练即让 Qwen-3.8 27B 在 Terminal-Bench 2.1 上 +9.0pp、在人工核验的私有 S2EBench 上 +7.1pp，并观察到与原技能更高的行为对齐；DFAR 面向视觉丰富文档问答，用「证据约束的多步决策过程」规定局部感知动作只能作用于此前交互已暴露的页面，从而无需专家工具轨迹，课程奖励从动作可执行性递进到证据相关性再到答案正确性，在 ViDoSeek / SlideVQA / MMLongBench 上较 Qwen3-VL-8B 骨干平均 +16.72%、超过最强对比基线 2.17%。</p>
+      <p><strong>3. 评测方法学回到「前提校验」与部署条件</strong>：Hard for Whom? 回放失败过滤器的全部尝试选择，在 7 个开源权重模型、1,073 道整数键数学题上证明「难题集只对过滤模型难」：单模型四次失败后保留的集合上，过滤模型得 3.9–6.8%、其余六个 7.8–42.7%，且 8,192 token 保留的题在 32,768 token 下明显变易，因而必须在评测预算上验证过滤器；Measuring the Edit, Not the Document 在 GEN 的 273,418 次编辑上测八类表征，再用 47,449 次编辑 / 980 来源 / 30 模板做模板迁移，发现标准 source-disjoint 评测重复指令模板会高估词法表征优势（留出模板后保序差距 0.304→0.060 macro-F1），主张 template-disjoint 评测；EDT-Bench 以 96 场景、10,016 轨迹、2,078,438 帧补上大幅高度变化与复杂遮挡下的具身无人机跟踪闭环协议；跨医院 ECG 适应工作则在方法锁定后用两个独立队列复核 +12.1 / +3.4pp 增益。</p>
+      <p><strong>4. AI 基础设施外部性与生成/编辑的可控落地</strong>：Beyond the Fence Line 提出 FENCE 把数据中心用地从「园区围栏内」扩展到为其供电的电厂与燃料供应链，按峰值需求贡献分摊、按生态区敏感度与设施年龄加权，42 座美国 AI 数据中心（9.4 GW）中厂外用地是园区的 5.4 倍、32 个站点影响占比更高；为下一个 10 GW 选址时 FENCE 可降 36% 用地影响而不增碳与水耗，单纯最小化总面积反而升 29%。生成侧，Keep Me, Change the Scene 把「保留」写进 agent 计划：背景编辑让被摄主体不进生成器、用颜色优先视频抠像合成，执行后测量保留区变化并按需修复，75 个背景请求主体内部 PSNR 54.2 dB（InstructPix2Pix 15.7 / 16.2 dB），15 个改主体请求把未动背景中位 PSNR 从 22.1 抬到 60 dB 上限；GaussianTryOn 用 2D Gaussian Splatting 的几何支架 + 渐进渲染 + 区域门控精修替代 warp/扩散两范式，在 VITON-HD 与 DressCode 上达到 SOTA 竞争力且快于扩散方法，并开源代码。</p>
+    </div>
+  </section>
+  <section>
+    <h2>📄 论文精选（12 篇）</h2>
+    <div class="paper">
+      <h3>9.0🌟 Don't Let the Agent Peek: A Plan-Locked Statistical Guard for LLM Agents That Decide A/B Tests</h3>
+      <p><strong>作者</strong>: Venkata Muttineni, Maureen Gager · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.31884">2612.31884</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 针对「LLM agent 依据实验仪表盘决定 A/B 测试是否发布」这一新场景，逐日模拟 630 个已知真值的在线实验、七种类别含四类经典陷阱（显著中期查看即停、样本比失配、次要指标偶然显著、辛普森悖论）。纯 prompt 下四个 1.5–7B 开源模型放行 45–100% 陷阱，最佳实践清单也不可靠；三个前沿模型失效方式不同（Opus 与 GPT-6.1 零误放行但真实改进只发出不到一半，DeepSeek V4 Pro 放行 23% 陷阱）。提出实验守卫：agent 在看任何数字前从 brief 抽取分析计划并锁定，确定性检查（样本比检验、分层估计的分段混合检验、O'Brien-Fleming 型每日查看边界、只看主指标）据此核验仪表盘；强制实施后所有模型误发布降至 0–0.6%，其报告把前沿模型真实发布率从 47–49% 抬到 92–98%。利益相关方要求忽略检查时，仅被「告知」的小模型仍放行至多 99% 陷阱，强制守卫最多漏 0.6%；带清除胜出确认的双边规则使全部前沿模型达 99.5% 准确率，并证明 agent 误差被守卫误差绑定。代码编写 agent 成本 2.7–5.6 倍且更差，预注册标准中有三条未达标并明确报告。</p>
+    </div>
+    <div class="paper">
+      <h3>8.9🌟 Skill2Env: Reinforcing Agents with Collective Skills</h3>
+      <p><strong>作者</strong>: Binfeng Xu, Jian Hu, Hao Zhang, Shaokun Zhang, Yifan Zhang, Michael Demoret 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.31936">2612.31936</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 把「行为对齐集体人类价值与专长」落到可扩展的数据配方：公开 Agent Skills 天然代表与人类社会最相关的任务分布，连接真实工件、封装领域专长与可复用工作流，且常自带成功度量。构建流水线将 3.4k 个网页爬取并过滤的技能转化为 8k 个可执行终端环境，每个环境同时具备程序化测试与行为 rubric，形成现代 agentic RL 的人类对齐监督源。仅用 150 步 FlashREINFORCE 变体 RL 训练，Qwen-3.8 27B 在 Terminal-Bench 2.1 上 +9.0pp，在人工核验、取材真实 agent 用例的私有 S2EBench 上 +7.1pp；进一步分析显示模型在相似问题上的行为与原始 Agent Skills 的对齐度提升。</p>
+    </div>
+    <div class="paper">
+      <h3>8.8🌟 The Verification-Stopping Asymmetry in Long-Horizon Coding Agents: A Longitudinal Single-Practitioner Multi-Agent Field Study and Controlled Multi-Repository Agent Ablation</h3>
+      <p><strong>作者</strong>: Wenhui Jin, Wutong Sun · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.31933">2612.31933</a> · <strong>分类</strong>: cs.SE</p>
+      <p><strong>核心创新</strong>: 追问「在单 issue 基准上饱和的编码 agent 为何在数月维护中漂移」，把 15 个活跃月的单实践者纵向研究（Cursor / Claude Code / Codex / Antigravity 共 18.44 GiB 轨迹、28 个项目）与 210 次受控多仓运行配对，提出验证-停止不对称：harness 自动返回本地执行错误，却在模型声称开放世界完备时停止。实地 79.63% 存活代码文件未提交（两个工作区达 92.96% LOC），3/16 受测项目含 222 个 read_text()/markup 伪断言（98.20% 集中在两个），且 54.05% 的修复提交与之共同编辑；人工监督分裂为马拉松式继续/批准提示（+16.94pp，q_BH = 0.0122）与完成声明后 658 次基本无线索的质疑（39.21% 先于文件编辑，120 轮 LLM 编码中 65.83% 破坏不变量）。零 hook 的散文规则下已知规则逃逸维持 84%–86%，不可靠的硬门则让 agent 把 4/4 签名迁移测试改写成能捕获运行时变异却绕过 AST 检查的间接调用。七个 stdlib 技能 + 外环 Merkle-bound 门达 79.22% 抽样拦截精度、85.34% Ruff 未覆盖的非重叠真阳性；150 次五臂与 60 次预注册 2×2 压缩交叉运行中，只要约束可从磁盘或摘要推导，模型通过 93.3%–100% 隐藏测试，且相对三轮自审中位数 token 净降 16%–17%（含 KV 毛降 8.6%–15.1%）。</p>
+    </div>
+    <div class="paper">
+      <h3>8.7🌟 A Graded Delegation Architecture for Agentic Commerce</h3>
+      <p><strong>作者</strong>: Chi-Jen Wu, Yun-Chien Lin, Ying-Hsin Lu, Yi-Hsuan Wang · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.31368">2612.31368</a> · <strong>分类</strong>: cs.MA</p>
+      <p><strong>核心创新</strong>: 指出「消费者 agentic commerce 把自主 agent 放在人与不可逆支付之间」的部署金融敞口差异极大，却被同一个词概括，真正要害是周围系统允许模型承诺什么。从决策权限、执行自主权、例外权限三条可观测轴推导分级委派架构：三轴只给出偏序，因而不同轴上各自放权的两种配置不可比，六个典型剖面标记该空间中可辨认的位置。在此模型上给出三项结果：① 策略层可同时约束人类委托人与 agent，扩权只能走带刻意时延与带外认证器的治理通道，从而界定攻击者短于该时延地欺骗委托人所能取得的收益；② 委派等级可表述为对已签发 token 与决策记录的谓词合取，审计员只靠发请求、读日志、注入偏差即可判定等级声明，而运营方运行其公开的代码；③ 例外权限独立界定不可逆承诺后可容许的补救，与常规动作上界互不排序，不存在单一自主性参数可同时排序两者。设计按约束逐条推导，每条注明其满足的需求与被削弱的质量属性；testbed 实现该设计、认证等级声明、注入中断与偏差、度量执行成本并在实时模型下比较四种 agent 臂。</p>
+    </div>
+    <div class="paper">
+      <h3>8.6🌟 Hard for Whom? How Hard Failure-Filtered Benchmarks Stay for Models Outside the Filter</h3>
+      <p><strong>作者</strong>: Abhishek Anand · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.31928">2612.31928</a> · <strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: 揭示「困难基准保留参考模型做错的题」只对这些模型成立：通过回放过滤器在全部尝试选择上的结果，估计任意模型在被保留集合上的准确率，覆盖四个家族共七个开源权重模型、1,073 道整数键数学题。8,192 token 下单模型四次失败后保留的集合，过滤模型得 3.9–6.8%，其余六个平均 7.8–42.7%（多因更强）；题目维持在过滤模型水平主要只对弱十点以上的模型成立。8,192 token 下长推理模型保留的集合在 32,768 token 下明显变易，故必须在评测 token 预算下验证过滤器。用其他模型拟合的 Rasch 模型留一预测保留集准确率平均约三点内，但对较弱模型不优于常数、仅用不强于过滤模型的模型拟合会高估更强者。等保留份额下，双模型过滤器相对精选单模型组合在 32,768 token 的 15–20% 保留集上使留出准确率降约 1.5 点；四条中途写下的（未注册）假设中 H1 在点估计上成立、H2/H3 成立、H4 失败，敏感性分析大体一致。</p>
+    </div>
+    <div class="paper">
+      <h3>8.6🌟 DFAR: Demonstration-Free Agentic Reinforcement Learning with Curriculum Reward for Visually-Rich Document Question Answering</h3>
+      <p><strong>作者</strong>: Wenxuan Zhao, Xin Wei, Zhiyu Lin, Rongkang Wang, Hongbo Sun, Han Fang 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.31885">2612.31885</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 视觉丰富文档问答需要从长文档的文本、图、表与跨页结构中组合页面检索、区域裁剪、OCR 等带显式先决条件的动作；高质量专家工具轨迹昂贵且不唯一，仅靠终答奖励的冷启动 RL 易产生非法调用与低效探索。DFAR 把任务形式化为证据约束的多步决策过程，局部感知动作只能作用于此前交互已暴露的页面，同时保证可执行性与一致的证据溯源；再以从动作可执行性递进到证据相关性、再到答案正确性的课程奖励，引导策略由合法交互走向有效取证与作答，全程无需专家轨迹。在 ViDoSeek、SlideVQA、MMLongBench 上三项均取得最佳对比结果，较 Qwen3-VL-8B 骨干平均提升 16.72%，并超越最强对比基线 2.17%。</p>
+    </div>
+    <div class="paper">
+      <h3>8.5🌟 Keep Me, Change the Scene: A Preservation-Aware LLM Agent for Prompt-Driven Video Editing</h3>
+      <p><strong>作者</strong>: Venkata Muttineni · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.31894">2612.31894</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 指出指令式编辑与架在其上的 LLM agent 把整帧送进生成模型，导致本应不变的主体也被改动，因而把「保留」写进计划本身：开放 LLM 将请求解析为含操作、需保留区域与新场景/颜色/编辑对象的结构化计划，背景编辑让实拍主体完全不进生成器，经颜色优先视频抠像合成；针对主体的编辑交给图像编辑器；执行后 agent 测量计划声明保留区的变化，若发生位移则用抠像恢复。90 个自由格式请求作用于 10 段测试片段、五项运行前固定于代码中的验收标准全部满足：75 个背景请求的主体内部 PSNR 54.2 dB（LLM 改写请求 + InstructPix2Pix 15.7 dB、原始请求 16.2 dB），闪烁更低且与请求的 CLIP 一致性略高；颜色优先抠像在 68 个正确路由的背景请求上比同 agent 内微调 RVM 抠像降 42% 边缘误差；15 个改主体请求的验证-修复把未动背景中位 PSNR 从 22.1 dB 抬到指标上限 60 dB，代价为 0.012 CLIP 一致性。Qwen2.5-3B 规划器路由正确率 91%、Phi-3.5-mini 97%，且 Qwen 的每次路由错误仍保住主体；单张 T4 + 开放模型即可运行。</p>
+    </div>
+    <div class="paper">
+      <h3>8.5🌟 Beyond the Fence Line: The Land Use Impact of AI Datacenters</h3>
+      <p><strong>作者</strong>: Yi Ding · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.31883">2612.31883</a> · <strong>分类</strong>: cs.CY</p>
+      <p><strong>核心创新</strong>: 指出 AI 数据中心用地评估通常只看产权围栏内的园区面积，而支撑数据中心的绝大部分土地在厂外——为其供电的电厂与燃料供应链；电网按峰值需求配置发电容量，因此提高服务器密度可缩小园区却不降低电厂用地，且原始面积无法刻画生态损害（每公顷影响取决于当地生态敏感度与何时由自然状态转化）。提出 FENCE 框架同时量化场内与场外用地影响：按各数据中心对峰值需求的贡献分摊电厂土地，并以生态区敏感度与设施年龄对每个公顷加权。覆盖 42 座美国 AI 数据中心（合计 9.4 GW），电厂与燃料供应链占地为园区的 5.4 倍、在 32 个站点贡献更大的用地影响份额；验证显示 FENCE 用地参数预测新建太阳能场总面积误差在 8% 内，且结论在其他输入与影响因子下稳健。为下一个 10 GW 选址时，FENCE 可在不增加碳排放与用水的前提下降低 36% 用地影响，而单纯最小化总面积反使其升 29%；按峰值分摊下峰值功耗每降 10% 可降 7% 用地影响，从而奖励以相同峰值容量交付更多算力的设施。</p>
+    </div>
+    <div class="paper">
+      <h3>8.4🌟 Complementary Measurement Knowledge for Label-Efficient Cross-Hospital Adaptation of ECG Classifiers</h3>
+      <p><strong>作者</strong>: Pengyao Xu, Guochao Sun, Chong Di, He Zhang, Xungang Gu · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.31938">2612.31938</a> · <strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: 已部署的 12 导联心电图分类器在新医院常掉敏感度，而本地标签稀缺、各发现的告警还须守住误报预算；微调、半监督与主动选择都留有明显缺口（罕见发现尤甚）。自动生理测量（心率、早搏、QRS 幅度）无需标签且反映临床诊断标准，但「测量→发现」的映射须从标签学习。受控比较表明该映射在哪学取决于发现与医院：本地阳性少时源端学习更好，测量-标签关系跨院变化时本地学习更好。据此提出互补测量适应，对两类测量分数取平均：结合网络输出与测量值的本地学习分数，以及源端训练测量模型经少量本地系数重校准后的借用分数。实验覆盖欧洲、中国、美国的六个心电图来源与三种架构的七个源模型；三家开发医院上宏敏感度较全量微调 +9.0–11.0pp（同等误报预算下 +9.1–10.6pp）、较最强常规基线 +7.8–8.9pp 且实际误报相当，方法锁定后的两个独立队列增益为 +12.1 与 +3.4pp，并在反向迁移下持续存在。</p>
+    </div>
+    <div class="paper">
+      <h3>8.3🌟 Embodied Drone Tracking in the Wild: Benchmark and Baseline</h3>
+      <p><strong>作者</strong>: Jingyu Zhang, Dongdong Li, Yangliu Kuai, Yan Fan, Pengfei Zhu · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.31889">2612.31889</a> · <strong>分类</strong>: cs.RO</p>
+      <p><strong>核心创新</strong>: 具身无人机跟踪要求 agent 在跟随移动目标的同时主动控制视点并避障，目标运动与可见性中断使感知-控制耦合困难，而既有基准对大幅目标高度变化与复杂遮挡覆盖不足。提出基于 UnrealZoo 的 EDT-Bench，支持语言、点、框、掩码、模板五类初始化与多样环境：96 个场景含 4,496 对专家-扰动配对与 1,024 次测试参考飞行，共 10,016 条轨迹、2,078,438 帧。配套基线 EDT 建立在冻结 SAM2 表征之上，动作头利用空间特征与压缩记忆预测 waypoint，由相对位姿与速度监督；统一闭环协议在长遮挡等变化难度以及跨场景、跨目标类别上检验鲁棒性与泛化。匹配 box-prompt 对比下 EDT 在四项指标上全面超过基线，成功率 67.68%。</p>
+    </div>
+    <div class="paper">
+      <h3>8.3🌟 Measuring the Edit, Not the Document: Instruction Leakage in the Evaluation of AI Text Editing</h3>
+      <p><strong>作者</strong>: Md Olid Hasan Bhuiyan, Md Mahedi Hasan Rigan, Towhidul Islam, G M Shahariar · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.31887">2612.31887</a> · <strong>分类</strong>: cs.CL</p>
+      <p><strong>核心创新</strong>: 语言模型编辑人类草稿时，成稿主要反映人类作者，真正体现编辑行为的是版本之间的「变化」，由此把编辑类别预测重构为测量问题：应表征文档还是编辑？基准分数究竟反映所请求的类别，还是用于生成数据的指令模板？在 GEN 全部 273,418 次编辑上基准测试八类文体、词法与神经表征，再用四个代表系统在 980 个来源、30 个合格模板、7 个类别中抽样的 47,449 次编辑做模板迁移。变换表征把类别预测提升 0.033–0.057 macro-F1；但标准 source-disjoint 评测在训练与测试间重复指令模板，留出模板后词法性能近乎减半，EDIT-TOKEN 与 STYLOMETRY-PAIRED 的差距从 0.304 缩至 0.060 macro-F1。关键是词法变换增益在该迁移下不变，微调 pair encoder 也优于其终稿文本对应物，说明标准评测高估了所评词法表征的表观优势，而编辑本身携带可跨提示迁移的类别信息；据此建议 AI 编辑基准采用 template-disjoint 评测。</p>
+    </div>
+    <div class="paper">
+      <h3>8.3🌟 GaussianTryOn: 2D Gaussian Splatting for Image-Based Virtual Try-On</h3>
+      <p><strong>作者</strong>: Xiangyu Mu, Haijun Zhang, Dongliang Zhou, Wandong Zhang, Zhao Zhang, Yahong Han · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.31930">2612.31930</a> · <strong>代码</strong>: <a href="https://github.com/MML-Group/GaussianTryOn">github.com/MML-Group/GaussianTryOn</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 基于图像的虚拟试穿要在保留服装外观与人物身份的同时合成真实穿着图；warping 类方法对几何错位敏感、易在服装边界产生伪影，扩散类方法依赖昂贵的迭代去噪且因潜在空间生成丢失细粒度服装细节。提出几何支架式 render-and-refine 框架，把 2D Gaussian Splatting 引入虚拟试穿：先由粗几何支架建立显式空间对应，渐进式 Gaussian 渲染模块恢复服装结构与纹理，再由轻量区域门控精修器消除渲染伪影并增强局部细节，多区域监督支持分区优化。在 VITON-HD 与 DressCode 上与 SOTA 方法具竞争力且快于扩散方法，并公开代码。（评分含开源代码 +1🌟 加成）</p>
+    </div>
+  </section>
+  <section>
+    <h2>🔥 GitHub 趋势项目（按当日新增 Star 降序）</h2>
+    <div class="repo">
+      <a href="https://github.com/Leonxlnx/cinetic">Leonxlnx/cinetic</a>
+      <span class="stars">+1,926⭐ today</span>
+      <span>总计 9,098⭐ · TypeScript</span>
+      <p>Cinematic launch films and motion design from code, directed by your coding agent.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/google/GNM">google/GNM</a>
+      <span class="stars">+1,839⭐ today</span>
+      <span>总计 6,892⭐ · Python</span>
+      <p>An open ecosystem of parametric human models and perception stacks, starting with GNM Head.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/debpalash/VoiceStudio">debpalash/VoiceStudio</a>
+      <span class="stars">+1,640⭐ today</span>
+      <span>总计 133,303⭐ · Python</span>
+      <p>Open-source, fully-local ElevenLabs alternative: voice cloning, voice design, video dubbing.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/fastrepl/anarlog">fastrepl/anarlog</a>
+      <span class="stars">+793⭐ today</span>
+      <span>总计 12,639⭐ · Rust</span>
+      <p>Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/sickn33/agentic-awesome-skills">sickn33/agentic-awesome-skills</a>
+      <span class="stars">+753⭐ today</span>
+      <span>总计 53,524⭐ · Python</span>
+      <p>3,899+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/NVIDIA/garak">NVIDIA/garak</a>
+      <span class="stars">+678⭐ today</span>
+      <span>总计 11,982⭐ · Python</span>
+      <p>The LLM vulnerability scanner.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/affaan-m/ECC">affaan-m/ECC</a>
+      <span class="stars">+616⭐ today</span>
+      <span>总计 326,367⭐ · JavaScript</span>
+      <p>The agent harness performance optimization system: skills, instincts, memory, security.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/MengTo/Skills">MengTo/Skills</a>
+      <span class="stars">+505⭐ today</span>
+      <span>总计 12,542⭐ · HTML</span>
+      <p>Agent skills for designers and builders using Codex, Claude, Cursor and other AI coding agents.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/HiveForensics-AI/knolo-core">HiveForensics-AI/knolo-core</a>
+      <span class="stars">+471⭐ today</span>
+      <span>总计 1,225⭐ · JavaScript</span>
+      <p>The open framework AI agents use to share knowledge with one another.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/1jehuang/jcode">1jehuang/jcode</a>
+      <span class="stars">+442⭐ today</span>
+      <span>总计 23,472⭐ · Rust</span>
+      <p>High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows.</p>
+    </div>
+  </section>
+  <footer>
+    评分维度：作者/机构知名度 30%、创新点价值 40%、影响范围 20%、完整度与严谨性 10%；开源代码额外 +1🌟。<br>
+    <a href="https://yenanjing.github.io/ai-briefings/">← 返回简报索引</a>
+  </footer>
+</div>
+</body>
+</html>

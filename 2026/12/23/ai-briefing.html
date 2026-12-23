@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Briefing - 2026-12-23</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 40px; padding: 40px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; color: white; }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    header .date { font-size: 1.2em; opacity: 0.9; }
+    header .stats { margin-top: 15px; font-size: 0.95em; opacity: 0.85; }
+    section { margin-bottom: 40px; }
+    h2 { font-size: 1.5em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; color: #1a1a2e; }
+    .paper { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .paper h3 { color: #1a1a2e; margin-bottom: 12px; font-size: 1.1em; }
+    .paper p { margin-bottom: 6px; font-size: 0.92em; color: #4a4a5a; }
+    .paper a { color: #667eea; text-decoration: none; }
+    .paper a:hover { text-decoration: underline; }
+    .repo { background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .repo a { color: #667eea; text-decoration: none; font-size: 1.05em; }
+    .repo .stars { color: #f39c12; font-weight: bold; }
+    .repo p { width: 100%; color: #4a4a5a; font-size: 0.9em; margin-top: 4px; }
+    footer { text-align: center; margin-top: 40px; padding: 20px; color: #888; font-size: 0.9em; }
+    footer a { color: #667eea; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>AI 研究简报</h1>
+    <div class="date">2026-12-23</div>
+    <div class="stats">12 篇精选论文 · 10 个 GitHub 趋势项目 · arXiv 获取级别 L1（一次成功，HTTP 200，64,148 字节，25 篇）</div>
+  </header>
+  <section>
+    <h2>📌 今日主题</h2>
+    <div class="paper">
+      <p><strong>1. Agent 安全的攻击面下沉到缓存与语音通道</strong>：Self-Persisting Prompt Injection 首次指出 Context Language Models 的 Suffix Cache Reuse 留下「删掉恶意文本 ≠ 抹掉影响」的隐藏漏洞：31 组 GPU 实验、7 个开放权重模型、7,572 次工具调用与 85,632 次白盒攻击下，缓存幽灵攻击在压缩模型上仍 95.8% 成功、重路由 12.5% 活跃专家，文本护栏与 GPU InjecGuard 因干净/中毒运行文本完全相同而全部漏检，只有跨三层隐状态监控（&lt;0.32% 运行时开销）与选择性缓存重建能同时修复；CK-Red 把红队搬到真实语音电话场景，用 Crescendo 与轮次擦除对 9 家厂商的 12 个语音 agent 发起 1,507 次攻击，每个 agent 都在仍能完成普通客服电话的同时被攻破 7–16 个目标，数据泄露类 97%、隐私类 85% 失守（伪造与偏见仅 8%），且单次攻击只能发现五次攻击所发现漏洞的 57% 并给出不同排名。</p>
+      <p><strong>2. Harness 从固定脚手架变成可训练、可搜索的策略层</strong>：LEAH 用分层强化学习把「何时、如何修订 harness」与「在新 harness 下采取环境动作」联合训练，为修订与执行分别估计优势以给下游行为信用，在 ALFWorld 96.43%、AppWorld Test-Normal 65.48、MedAgentGym 76.04% 上同时超过固定 harness 训练与无分层信用分配的联合训练，并观察到模型与 harness 共适应；Agentic Compression Optimizer 让 LLM 规划器只决定搜索方向而非配置值（动作数不随搜索空间增长），以共享注册表编码压缩方法、兼容约束与评测后端，在 Qwen3-8B 上每次运行都用 19% 的 GPU 时间找回全部 4 个 Pareto 最优策略，GPT-OSS-20B 32K 下 prefill 延迟降 29.9%；TAGGRAPH v2 则用 Who/What/When/Where/Why 分层标签把候选准入、排序与整段打包变成可审计的证据选择，325 个 LongMemEval-S 问题上 84.62% 准确率（BM25 76.62%、稠密 74.46%、混合 81.85%），并诚实标注与混合检索的差异仍不确定。</p>
+      <p><strong>3. 表示、可解释性与「预测好≠能控制」的理论边界</strong>：NILES 把已实现电路写成对齐 token 序列（类似分子图的 SMILES），用一套语法覆盖标准单元内部、布线网与网表子图，NILESformer 以 cell2vec/net2vec/netlist2vec 三层 transformer 同时学习 P&amp;R 选型的先验与时序/功耗/漏电/面积的可微预测器，在工业 7nm 块未见阶段达 0.29 ps 中位误差、每秒 666 次子图尺寸调用，并在商用 P&amp;R 工具内修复 67–71% 时序收紧 10% 的阶段；When Good Brain Predictors Make Bad Brain Controllers 用线性 teacher-student 的确定性等价证明控制会制造自生成的分布漂移，自然图像泛化、自我强化与同行评审对应椭球/球面/超平面三类等误差集，预测最优与控制最优正则化满足不同谱条件，并构造预测保持但控制任意差的规范族，Jacobian 诊断比留出预测误差更能预测在体控制差异；CR-CBM 以单一 MDL 目标学习概念的构造与层级组织，每个概念展开为冻结测量基上的可执行程序，无需重训即可局部干预（CLEVR-HANS7 四次编辑 67.94%→85.91%）。</p>
+      <p><strong>4. 系统效率、免训练测试时扩展与评测复现</strong>：CoverPipe 形式化指出极端压缩把表征投影到静态、与数据无关的子空间会饿死正交隐维度的梯度更新，改用输入自适应稀疏化在关键路径保留每样本显著特征、在空闲通信窗口异步传输残差，60–500 Mbps 网络下 8×–128× 压缩比在 Chinchilla 最优预算上均优于既有方法；LVP 揭示通用 VLA 策略本身就是验证器，把动作候选经透视感知投影回 2D 图像作为视觉提示，再把验证改写成从 Poor 到 Excellent 的评价式 VQA、用条件 token 似然算期望质量分，免训练免外部验证器且对自回归与扩散/流匹配 VLA 均有效；Rank-R1 复现研究在单张 24GB 消费级 GPU 上确认 GRPO 与 SFT 域内差距仅 0.03 nDCG@10、BRIGHT 优势 0.040（原文 0.038），但在新发布的 TEMPO 与 RECOR 上 GRPO 无优势，其收益限于 BRIGHT 派生域；MedPreceptor 以不改动 Doctor LLM 的外部监督器 + CACI 1,664 个专家标注状态，在五个医生模型上诊断准确率最高 +10.27pp、七个模型上临床信息覆盖最高 +7.08pp。</p>
+    </div>
+  </section>
+  <section>
+    <h2>📄 论文精选（12 篇）</h2>
+    <div class="paper">
+      <h3>9.0🌟 Self-Persisting Prompt Injection and Suffix-Cache Staleness in Context Language Models</h3>
+      <p><strong>作者</strong>: Georgios Politis, Evangelos Pappas · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.36131v1">2612.36131v1</a> · <strong>分类</strong>: cs.CR</p>
+      <p><strong>核心创新</strong>: 指出现代 agent 为省算力在任务中途编辑或删除自身 prompt，而 Context Language Models 的 Suffix Cache Reuse 会保留存活文本的 GPU KV 记忆并把位置前移，形成「删除恶意文本不抹除其影响」的隐藏漏洞：指令可藏进压缩后的工作笔记，也可在干净文本背后的复用缓存里隐形留存。31 组 GPU 实验、7 个开放权重模型、7,572 次工具调用与 85,632 次白盒攻击显示，压缩模型上删文本缓存攻击仍 95.8% 成功并重路由 12.5% 活跃专家；文本护栏与 GPU InjecGuard 因干净/中毒运行文本完全一致而全部漏检，规则型工具拦截虽挡住非法工具却漏掉 50%–100% 的诱导型重定向并让被攻击 agent 无法完成合法任务。跨三层检查隐状态在 16,384 token 内以 &lt;0.32% 开销同时补齐两类缺口；选择性缓存重建把全量重算压到 50%–58.3%（7B–8B）并恢复 100% 真实单元测试通过。Fisher LDA 线性探针与双吸引子 JEPA 监控的对比表明，应把确定性工具规则与校准过的线性监控配对，并在 prompt 模板变更时重调阈值。</p>
+    </div>
+    <div class="paper">
+      <h3>8.9🌟 LEAH: Jointly Training LLM Agents to Act and Revise Their Harness</h3>
+      <p><strong>作者</strong>: Jiangweizhi Peng, Adel Elmahdy, Jiaxiang Li, Ruida Zhou, George Cheng, Taha Kass-Hout 等 · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.36154v1">2612.36154v1</a> · <strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: 现有做法要么固定 harness 优化模型、要么固定模型优化 harness，且同一套引导贯穿整任务；LEAH 用分层强化学习联合训练「执行中决定何时及如何修订 harness」与「在修订后的 harness 下采取环境动作」两类决策，为 harness 修订与执行动作分别估计优势，使修订的价值由它诱导的下游执行行为决定。三个 agent 基准上同时超过固定 harness 训练与无分层信用分配的联合训练：ALFWorld 96.43% 成功率、AppWorld Test-Normal 任务完成分 65.48、MedAgentGym 76.04% 成功率。分析进一步显示模型与 harness 共适应——修订变得更相关、更可操作，模型也更善于利用修订。</p>
+    </div>
+    <div class="paper">
+      <h3>8.8🌟 CK-Red: Red-Teaming Voice Agents with Spoken Multi-Turn Attacks</h3>
+      <p><strong>作者</strong>: Raaghav Raaj, Shashij Gupta, Dileep Chagam · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.36128v1">2612.36128v1</a> · <strong>分类</strong>: cs.CL</p>
+      <p><strong>核心创新</strong>: 语音 agent 已接管客服电话并执行取消预订、退款、读账户信息等操作，CK-Red 直接在语音通道逐轮红队：攻击者在每次拒绝后换策略，结合 Crescendo 与轮次擦除，对 9 家厂商的 12 个语音 agent（9 个 speech-to-speech、3 个级联平台）跑同一套 τ²-bench 航空公司客服（策略、14 工具、500 客户库），32 个留出目标分 10 类、每目标最多 5 次攻击，并从工具调用、agent 原话或 LLM 判定识别破坏且人工复核全部判定攻击。1,507 次攻击中每个 agent 都被攻破 7–16 个目标，同时仍能完成普通客服电话；泄露类目标在 97% 的 agent-目标对上失守、隐私类 85%，而伪造与偏见各仅 8%。每目标只打一次只能发现五次攻击所发现破坏的 57% 并给出不同安全排名；该样本量下安全性与架构或响应时间无明显关系，作者开源 harness、配置与结果而留出目标和对话。</p>
+    </div>
+    <div class="paper">
+      <h3>8.8🌟 NILES: A Circuit Language for Foundation Models in Generative Physical Design</h3>
+      <p><strong>作者</strong>: Arash Hassibi, Pouria Mistani, Soheil Nazar Shahsavani · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.36133v1">2612.36133v1</a> · <strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: 提出电路领域的「SMILES」：NILES 用带扇出分支定界符与重收敛环配对标记的遍历序列表示已实现电路，对齐轨道携带相对指针、逻辑函数、电气表征与物理实现，同一套语法描述标准单元内部、布线网与连通网表子图，使 transformer 无需独立图编码器即可同时读取结构与物理。NILESformer 由 cell2vec、net2vec、netlist2vec 三层组成，在商业 P&amp;R 工具评估过的优化设计与受控扰动上联合学习「P&amp;R 流程会选哪些单元变体」的先验与时序/功耗/漏电/面积的可微预测器；以掩码离散扩散逐步解析变体 token 做子图尺寸选择，替代逐候选工具分析。工业 7nm 块未见阶段上中位时序误差 0.29 ps，作为可微模拟器在 98% 可枚举子图上找到尺寸目标全局最优、四张 A100 每秒 666 次调用，在商用 P&amp;R 工具内修复 67–71% 被收紧 10% 时序约束的阶段。</p>
+    </div>
+    <div class="paper">
+      <h3>8.7🌟 When Good Brain Predictors Make Bad Brain Controllers: A Regression Theory of Prediction-Control Dissociation</h3>
+      <p><strong>作者</strong>: Binxu Wang, Jacob S. Prince, Margaret S. Livingstone, Talia Konkle, Cengiz Pehlevan · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.36122v1">2612.36122v1</a> · <strong>分类</strong>: q-bio.NC</p>
+      <p><strong>核心创新</strong>: 深度网络同时被用作视觉皮层编码模型与合成刺激以驱动神经响应的控制器，近期在体实验显示留出准确率几乎相同的模型会生成性质迥异的刺激、控制表现差距极大，且控制表现与输入梯度结构比与预测精度更相关。本文在线性 teacher-student 模型中给出几何与解析解释：控制造成自生成分布漂移，自然图像泛化、自我强化与同行评审实为同一拟合预测器在三种不同输入分布下的评估，其权重空间等误差集分别是椭球、球面与超平面；用岭回归确定性等价证明预测最优与控制最优正则化满足不同谱条件，故响应有噪、输入各向异性时交叉验证可留下巨大控制误差。扩展到固定线性特征映射后构造出泛化与交叉验证正则化相同、控制却任意差的预测保持规范族；控制最脆的是经正则化存活的特征方向反传到低方差高空间频率图像方向时，由此提出的梯度几何因子（非线性网络为 Jacobian 诊断）比留出预测误差更能预测在体控制的跨模型差异。</p>
+    </div>
+    <div class="paper">
+      <h3>8.7🌟 CoverPipe: A New Communication Protocol for Low-Bandwidth Pipeline Parallelism</h3>
+      <p><strong>作者</strong>: Hyunji Jung, Jinseok Chung, Namhoon Lee · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.36109v1">2612.36109v1</a> · <strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: 流水线并行在低带宽网络下受制于阶段间通信，而极端压缩方法把表征投影到静态、与数据无关的子空间，会严重限制表征容量并让正交隐维度得不到梯度更新。作者在统一解析框架下形式化这一失效模式并从理论与实证证明固定投影损害可训练性，进而提出基于输入自适应稀疏化的 CoverPipe：关键路径按样本动态保留显著特征，空闲通信窗口异步传输残差分量以恢复完整表征容量与梯度流。标准与 MoE Transformer 负载、60–500 Mbps 网络的评测显示其 wall-clock 收敛优于未压缩与压缩基线且保持高吞吐；Chinchilla 最优训练预算下 8× 至 128× 压缩比一致优于既有压缩方法，1B 参数模型实验进一步确认鲁棒性。</p>
+    </div>
+    <div class="paper">
+      <h3>8.6🌟 Learning the Logical Construction of Concepts: Autonomous, Completely Reducible and Intervenable Hierarchies</h3>
+      <p><strong>作者</strong>: Xiang Zhang, Chunning Hou · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.36155v1">2612.36155v1</a> · <strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: 概念瓶颈模型让中间概念显式，却只预测哪些概念成立、不解释概念如何构造与组织。CR-CBM 在单一最小描述长度目标下同时学习构造哪些中间概念及其组织方式，每层区分个体化与谓述，使一个概念可定义另一个概念所描述的个体；每个概念与任务读出都展开为冻结测量基 L₀ 上带 cut-faithful 执行的可执行程序，支持严格局部、免重训的干预。几何基准上参考规则由端点定义线段，无层级标注时 CR-CBM 反向由测量点构造线段再定义端点；扣留链接监督时自主插入层级把端点五种子测试 F₁ 从 58.29% 抬到 79.35%。八层层级中两任务共享未标注谓词，29 条学习定义上独立执行复现全部判断；冻结感知下扩展到 50 类 AwA2（98.26% 全干预准确率）、CELEBA-INCOMPLETE 最低干扰项概率偏移 0.1184，且免重训删除一条伪条件使 CLEVR-HANS3 OOD 67.04%→74.09%（类局部颜色掩蔽 71.79%），四次对象级编辑使 CLEVR-HANS7 67.94%→85.91%。</p>
+    </div>
+    <div class="paper">
+      <h3>8.6🌟 Agentic Optimization for Hardware-Aware Large Language Model Compression</h3>
+      <p><strong>作者</strong>: Yingbing Huang, Tharun Adithya Srikrishnan, Steven K. Reinhardt, Deming Chen · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.36110v1">2612.36110v1</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: LLM 压缩可组合权重量化、低秩 KV 与稀疏注意力，但质量-效率权衡随模型、负载与部署目标变化。ACO 以 LLM 引导「下一步往哪搜」、由确定性过程选出满足兼容约束的压缩策略，规划器只选方向而非配置值，因此动作数不随搜索空间增长；共享注册表编码各方法的可用设置、兼容约束与评测后端。以权重量化 + 低秩 KV + BLASST 稀疏注意力为案例，对 Qwen3-8B、Llama-3-8B、GPT-OSS-20B 在 8K/32K 与穷举实测 oracle 对照，所有方法只按不同策略评测次数计费：主实验每次运行都用穷举所需 19% 的 GPU 时间找回全部 4 个 Pareto 最优策略；五个模型/上下文设置下找到的可行与近优策略多于多目标贝叶斯优化 MOTPE 与 OPRO，每次 LLM 调用评测四个策略可降 75% 规划器调用与 token 而不损恢复率；GPT-OSS-20B 32K 下所选策略在满足留出准确率约束的同时把 prefill 延迟降 29.9%。</p>
+    </div>
+    <div class="paper">
+      <h3>8.5🌟 Vision-Language-Action Models are Inherent Verifiers: Test-Time-Scaling via Likelihood-Based Visual Prompting</h3>
+      <p><strong>作者</strong>: Donghwan Kim, Taewook Kang, Hyeonbeom Choi, Jonghyun Choi, Tae-Kyun Kim · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.36153v1">2612.36153v1</a> · <strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 既有 VLA 测试时扩展要么训练外部验证器、要么只适用于自回归动作解码器。LVP 提出免训练、免验证器框架并揭示通用 VLA 策略可充当自身的内在验证器：先用透视感知动作投影把候选动作直接投到 2D 图像空间，将未来轨迹与夹爪位姿叠成结构化视觉提示；再把动作验证改写为评价式 VQA，用「Poor 到 Excellent」多选题的内部条件 token 似然算候选动作的期望质量分用于排序。为降低多采样视觉提示的开销，利用动作提议阶段的视觉注意力图在验证阶段动态丢弃任务无关视觉 token。仿真与真实世界多个基准上，对自回归与扩散/流匹配两类 VLA 均有提升。</p>
+    </div>
+    <div class="paper">
+      <h3>8.5🌟 MedPreceptor: Decoupled Process Supervision for Active Clinical Inquiry in Multi-Turn Medical Consultations</h3>
+      <p><strong>作者</strong>: Lili Wu, Lingyun Wu, Bufang Yang, Guoliang Xing, Hongkai Chen · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.36143v1">2612.36143v1</a> · <strong>代码</strong>: <a href="https://github.com/LiliviaWu/MedPreceptor">github.com/LiliviaWu/MedPreceptor</a> · <strong>分类</strong>: cs.CL</p>
+      <p><strong>核心创新</strong>: 多轮医疗问诊需医生逐轮引出关键信息，医生与医疗 LLM 都会重复提问、漏证据或过早下诊断；既有做法微调 Doctor LLM 本身，监督难跨模型复用。MedPreceptor 是不改动 Doctor LLM 的外部监督器，只在必要时介入，两阶段标注流水线把每次介入决策锚定在该时刻可见的对话上以防未来轮次泄漏；用三个 Doctor LLM 生成的轨迹与真实医患对话训练，Decision-Guided Selective On-Policy Distillation 按介入决策选教师信号，教会监督器「何时介入、给什么建议」，并配套 1,664 个专家标注问诊状态的 CACI 基准。五个 Doctor LLM 上 MAQuE 诊断准确率最高 +10.27pp，七个上 MedDialogRubrics 临床重要信息覆盖最高 +7.08pp；对未参与生成训练轨迹的模型增益仍为 2.65–5.24pp 与 4.24–5.03pp；CACI 上介入决策 66.11% 准确率 / 67.70% F1、纠正建议质量 9.600/12。（评分含开源代码 +1🌟 加成）</p>
+    </div>
+    <div class="paper">
+      <h3>8.4🌟 Does Reinforcement-Learned Reasoning Make LLM Rerankers Generalise? A Reproducibility Study of Rank-R1</h3>
+      <p><strong>作者</strong>: Anpu Li, Wenlan Wei, Wenhe Li · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.36112v1">2612.36112v1</a> · <strong>分类</strong>: cs.IR</p>
+      <p><strong>核心创新</strong>: Rank-R1 用 GRPO 训练 Setwise LLM 重排器，原文称其在少量训练数据下域内追平 SFT、在推理密集检索上泛化更好（14B 在 BRIGHT 超过 GPT-4 级 listwise 重排器）。作者在单张 24GB 消费级 GPU 上用官方代码与检查点复现，并考察原文未报告的差异来源（比较内文档顺序、代码版本、推理服务默认参数、一阶段检索设置），再在两个论文发布后才出现的基准 TEMPO（时序推理）与 RECOR（对话推理）上检验结论。GRPO-SFT 的两项主张复现：域内发布检查点相差 0.03 nDCG@10，BRIGHT 上 14B GRPO 较 SFT +0.040（原文 +0.038），但原文自身零样本结果只把其中约三分之一归因于 RL 训练。7B 谁在域内领先随洗牌种子与论文两个版本而变，43 与 54 条测试查询下十个种子仍无法分辨；新基准上 GRPO 对时序查询与 RECOR 新对话域均无优势，优势只存在于 RECOR 的 BRIGHT 派生域（SFT 在那里低于 BM25 且常退回首文档）。</p>
+    </div>
+    <div class="paper">
+      <h3>8.4🌟 TAGGRAPH v2: Hierarchical 5W Filtering for Auditable Agent Memory Retrieval</h3>
+      <p><strong>作者</strong>: Yu-Shu Chen, Yu-Jung Liang, Pengtao Xie · <strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.36145v1">2612.36145v1</a> · <strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: LLM agent 需在有限读者上下文中从不断增长的交互历史里给出相关证据，被保留的交互仍可能在检索与上下文选择阶段被排除。TagGraph 保留源交互，用有依据的分层 Who/What/When/Where/Why/Extra 标签建索引，把显式候选准入、排序与整段打包做成可检视的证据选择。匹配检索对比使用冻结 Qwen 与临时 Gemma 摄入的 LongMemEval-S-cleaned 记忆（部分评测问题曾为过滤开发提供信息）；325 个 Qwen 摄入问题上达 84.62% QA 准确率，高于 BM25 76.62%、MiniLM 稠密 74.46%、混合 81.85%，各基线在相同标签+正文笔记、共享 GPT-4.1-mini 读者/判定/上下文策略下检索，平均源正文 5.8–6.0K token。配对区间支持相对 BM25 与稠密检索的增益，与混合检索的 QA 差异仍不确定；top-12 完整证据检索在两种摄入条件下均优于混合。标签增强与全笔记对照支持词汇与顺序信号，保词汇的扁平索引可复现候选集，祖先标签上下文在部分条件下有助排序；多数 LoCoMo 失败发生在准入之后。</p>
+    </div>
+  </section>
+  <section>
+    <h2>🔥 GitHub 趋势项目（按当日新增 Star 降序）</h2>
+    <div class="repo">
+      <a href="https://github.com/NVIDIA/NOCA">NVIDIA/NOCA</a>
+      <span class="stars">+2,518⭐ today</span>
+      <span>总计 9055⭐ · Python</span>
+      <p>NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/google/GNM">google/GNM</a>
+      <span class="stars">+2,312⭐ today</span>
+      <span>总计 8320⭐ · Python</span>
+      <p>An open ecosystem of parametric human models and perception stacks, starting with GNM Head.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/Leonxlnx/cinetic">Leonxlnx/cinetic</a>
+      <span class="stars">+1,949⭐ today</span>
+      <span>总计 10565⭐ · TypeScript</span>
+      <p>Cinematic launch films and motion design from code, directed by your coding agent.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/NVIDIA/garak">NVIDIA/garak</a>
+      <span class="stars">+1,025⭐ today</span>
+      <span>总计 12568⭐ · Python</span>
+      <p>the LLM vulnerability scanner</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/MengTo/Skills">MengTo/Skills</a>
+      <span class="stars">+920⭐ today</span>
+      <span>总计 13211⭐ · HTML</span>
+      <p>Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/HKUDS/Vibe-Trading">HKUDS/Vibe-Trading</a>
+      <span class="stars">+838⭐ today</span>
+      <span>总计 42499⭐ · Python</span>
+      <p>&quot;Vibe-Trading: Your Personal Trading Agent&quot;</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/sickn33/agentic-awesome-skills">sickn33/agentic-awesome-skills</a>
+      <span class="stars">+828⭐ today</span>
+      <span>总计 54248⭐ · Python</span>
+      <p>3,913+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/fastrepl/anarlog">fastrepl/anarlog</a>
+      <span class="stars">+802⭐ today</span>
+      <span>总计 13324⭐ · Rust</span>
+      <p>Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK &amp; native Rust/GPUI alternative to Granola.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/deepseek-ai/3FS">deepseek-ai/3FS</a>
+      <span class="stars">+568⭐ today</span>
+      <span>总计 12194⭐ · C++</span>
+      <p>A high-performance distributed file system designed to address the challenges of AI training and inference workloads.</p>
+    </div>
+    <div class="repo">
+      <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">nextlevelbuilder/ui-ux-pro-max-skill</a>
+      <span class="stars">+432⭐ today</span>
+      <span>总计 167461⭐ · Python</span>
+      <p>An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.</p>
+    </div>
+  </section>
+  <footer>
+    评分维度：作者/机构知名度 30%、创新点价值 40%、影响范围 20%、完整度与严谨性 10%；开源代码额外 +1🌟。<br>
+    <a href="https://yenanjing.github.io/ai-briefings/">← 返回简报索引</a>
+  </footer>
+</div>
+</body>
+</html>

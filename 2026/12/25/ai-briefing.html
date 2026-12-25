@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Briefing - 2026-12-25</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 40px; padding: 40px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; color: white; }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    header .date { font-size: 1.2em; opacity: 0.9; }
+    header .stats { margin-top: 15px; font-size: 0.95em; opacity: 0.85; }
+    section { margin-bottom: 40px; }
+    h2 { font-size: 1.5em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; color: #1a1a2e; }
+    .paper { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .paper h3 { color: #1a1a2e; margin-bottom: 12px; font-size: 1.1em; }
+    .paper p { margin-bottom: 6px; font-size: 0.92em; color: #4a4a5a; }
+    .paper a { color: #667eea; text-decoration: none; }
+    .paper a:hover { text-decoration: underline; }
+    .repo { background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .repo a { color: #667eea; text-decoration: none; font-size: 1.05em; }
+    .repo .stars { color: #f39c12; font-weight: bold; }
+    .repo p { width: 100%; color: #4a4a5a; font-size: 0.9em; margin-top: 4px; }
+    footer { text-align: center; margin-top: 40px; padding: 20px; color: #888; font-size: 0.9em; }
+    footer a { color: #667eea; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🤖 AI Research Briefing</h1>
+      <div class="date">2026-12-25</div>
+      <div class="stats">12 篇论文 · 10 个 GitHub Trending 项目 · arXiv L2</div>
+    </header>
+
+    <section>
+      <h2>📝 论文精选</h2>
+
+    <div class="paper">
+      <h3>1🌟 MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula</h3>
+      <p><strong>作者</strong>: Yen-Jen Wang, Shuying Deng, Haozhe Jiang, S. Shankar Sastry, Haozhi Qi, Pieter Abbeel</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.39768">2612.39768</a></p>
+      <p><strong>分类</strong>: cs.RO, cs.AI</p>
+      <p><strong>核心创新</strong>: 把人形运动追踪的训练成本压到「15 分钟、一张消费级 GPU」，同时在 129,514 条 BONES-SEED 动作库上实现零失败追踪。两个瓶颈——失败片段随随机种子漂移导致全库物理评估太慢、世界模型在自接触附近退化污染梯度——用同一个世界模型同时解决：世界模型引导的课程筛选比物理仿真快 10 倍以上，配 Thompson 采样 + 携带状态重置 + 精确反射等变去打反复失败项；再用机器人碰撞几何构造的可靠区屏障，把想象更新挡在模型可信区域内。<strong>评分理由</strong>: Berkeley 具身智能阵容（Abbeel/Sastry/Qi）强背书；「全覆盖率 + 分钟级训练」把成本降两个数量级，方法有明显新意，9/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>2🌟 S1bylSense: Recursive Verifier Improvement with System 1 as Compute Investor</h3>
+      <p><strong>作者</strong>: Yifei Xu, Rakshanda Agarwal, Leonardo de Oliveira Nunes, Emre Kıcıman, Ranveer Chandra, Tusher Chakraborty</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.39510">2612.39510</a></p>
+      <p><strong>分类</strong>: cs.AI, cs.CL, cs.LG</p>
+      <p><strong>核心创新</strong>: 把「没有真值时如何造验证器」重构成一个算力投资问题，并给出理论结论：决定期望投资回报的是校准度与分辨度，而非单独的决策准确率。据此让单次前向的 System 1 模型不做 System 2 的替代品，而是当「算力投资人」——只在不确定提案上投入 S2 沙箱探索与验证器修订，再叠加迭代对抗探测暴露新失效模式，形成可复用的递归验证器改进闭环。<strong>评分理由</strong>: 微软研究院知名 agent/系统研究者（Kıcıman/Chandra）背书；把验证器自改进提升为有理论依据的算力分配问题，框架可迁移，8.5/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>3🌟 The Harness: One Agent Harness for Anything that Acts</h3>
+      <p><strong>作者</strong>: Sihan Xu, Zilin Wang, Hui Shen, Zhengjie Xu 等</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.39739">2612.39739</a></p>
+      <p><strong>分类</strong>: cs.AI, cs.CV</p>
+      <p><strong>核心创新</strong>: 主张「一个 harness 适配任意具身」。每次决策固定按「代码 → 学习到的策略 → 语言模型」排序：模型写程序去感知、行动并自检；程序把学习到的动作模型当有界技能调用；agent 写的守卫在每步本地反应而不必回询大模型；再由固定 shield 校验每条命令。Max 配置下在 RoboDojo 全部 34 个非 Open 任务拿到 72.12 分（64.58% 成功率）。<strong>评分理由</strong>: 把今年「harness 即第二策略」推到「单一 harness 跨具身统一」，代码优先 + 本地守卫 + 固定 shield 兼顾通用性与安全/延迟，8.5/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>4🌟 Blink: Efficient Egocentric Video Labeling for Robot Foundation Models</h3>
+      <p><strong>作者</strong>: Runyu Lu, Shenggui Li, Ang Chen, Mosharaf Chowdhury</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.40092">2612.40092</a></p>
+      <p><strong>分类</strong>: cs.RO, cs.CV, cs.LG</p>
+      <p><strong>核心创新</strong>: 面向百万小时级自我中心视频标注瓶颈：现有管线对每帧跑视觉 SLAM 求头部位姿，占端到端时间 74–85%。Blink 用 CPU 上的编解码器运动向量 + 像素追踪跟头部，只在预先挑选的稀疏锚帧上跑 GPU SLAM。<strong>评分理由</strong>: Mosharaf Chowdhury（UMich）知名系统学者背书；抓住「SLAM 为任意视频设计 vs 操作视频其实很窄」的错配做优化，对机器人基础模型数据基建有直接工程价值，8.2/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>5🌟 ResearchTree: Measuring the Research Horizon of Language Models</h3>
+      <p><strong>作者</strong>: Zechen Zhang, Yikun Ding, Junkai Wang, Junyuan Hong 等</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.39702">2612.39702</a></p>
+      <p><strong>分类</strong>: cs.AI, cs.LG</p>
+      <p><strong>核心创新</strong>: 把一篇论文拆成自包含问题树，让被测模型独立作答、judge 对照论文推导打分，定义 research horizon（期望得分降到一半的问题规模）与 decomposition deficit。40 篇理论论文、10 个模型实测：最强模型几乎能解每个原子步，却复原不了整篇论文，horizon 从不足 1 步到约 30 步、跨领域差数倍。<strong>评分理由</strong>: 把「研究能力」操作化成可测量，揭示「会做原子步 ≠ 能重构整篇」的关键落差，方法论贡献实在，8.2/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>6🌟 Beyond Consensus: Anchoring Self-Evolving Reasoning in Code Execution</h3>
+      <p><strong>作者</strong>: Qiyuan Chen, Yuze Zhao, Jiahe Chen, Yingda Chen, Jian Wu</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.40227">2612.40227</a></p>
+      <p><strong>分类</strong>: cs.CL, cs.AI</p>
+      <p><strong>核心创新</strong>: 自进化推理靠 Solver 多数投票造伪标签，在难的边界题上把「共享的错误」当训练信号。ACE 把自进化锚定在确定性代码执行上：冻结 Coder 为每道生成题写程序，这一个 artifact 零额外成本用在三处——执行共识造已验证真值、特权步重加权引导推理、代码嵌入促进课程多样性。四 backbone 上 7 数学 + 3 通用推理基准最高平均准确率且多轮不塌陷。<strong>评分理由</strong>: 问题定位准、设计干净零额外成本、实验覆盖到位，8/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>7🌟 TraceCraft: Synthesizing and Verifying Agent Trajectories in Executable Environments</h3>
+      <p><strong>作者</strong>: Xingshan Zeng, Haiwei Xue, Jinbin Fu, Dingsheng Li 等</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.40269">2612.40269</a></p>
+      <p><strong>分类</strong>: cs.AI, cs.CL</p>
+      <p><strong>核心创新</strong>: 工具使用 agent 训练数据要既贴近真实用户行为、动作可执行、结果可验证，而「最终成功」不能证明中间步骤正确。TraceCraft 在可执行环境里合成并验证多轮轨迹，质控叠加规则检查、模型评估、由策略与观测派生的不变量。四个环境源上保留 8k+ 轨迹、9 万+ 可训练 assistant 轮次。<strong>评分理由</strong>: 把「中间步骤正确性」从「最终成功」独立出来验证，是 agent 合成数据普遍缺失的一环，规模与三层质控体现完整度，8/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>8🌟 LiveDraft: Speculative Revision for Streaming Vision-Language Inference</h3>
+      <p><strong>作者</strong>: Pengan Chen, Kaisheng Zheng, Liang Hong, Lixia Yi 等</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.40183">2612.40183</a></p>
+      <p><strong>代码</strong>: <a href="https://github.com/cpa2001/LiveDraft">github.com/cpa2001/LiveDraft</a></p>
+      <p><strong>分类</strong>: cs.CL, cs.AI, cs.CV</p>
+      <p><strong>核心创新</strong>: 流式 VLM 的「触发后解码」每次更新都从头完整串行解码。LiveDraft 把流式推理重构成「投机修订」：把当前输出当可修订的 live 草稿，用一次并行前向对照新观测验证，只有新证据反驳时才重生成。三个 VLM backbone 上拿到 2.7–4.4× 加速。<strong>评分理由</strong>: training-free 即插即用、加速比实在、开源可复现（+1 加分），工程落地价值明确，8/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>9🌟 Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence</h3>
+      <p><strong>作者</strong>: Venus Team, Weizhi Chen, Sunhao Dai, Yong Deng 等</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.39625">2612.39625</a></p>
+      <p><strong>分类</strong>: cs.AI, cs.CL</p>
+      <p><strong>核心创新</strong>: 在紧凑 MoE 规模（125BA6B / 35BA3B）同时推高「能力-安全」前沿，避免安全对齐的过度拒答「安全税」。能力构建用三引擎递归自改进循环；安全侧在同一批可执行环境对意图/证据/权限做反事实控制，再经三阶段后训练固化。<strong>评分理由</strong>: 把「能力与安全协同训练而非事后贴补」作为目标，反事实控制 + 轮级损失掩码有新意，全流程工程完整，7.8/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>10🌟 MemAnchor: Memory-Anchored Denoising for Video World Models</h3>
+      <p><strong>作者</strong>: Yunyi Chen, Yiyan Xu, Xingrui Wang, Jiahao Wang, Hansheng Zeng, Alan Yuille, Yu-Cheng Chou</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.40151">2612.40151</a></p>
+      <p><strong>分类</strong>: cs.CV, cs.AI</p>
+      <p><strong>核心创新</strong>: 交互式视频世界模型长程 rollout 后重访已见区域仍会视觉漂移。MemAnchor 把重投影历史当作目标视角的一次部分观测：用深度与位姿把源帧重投影成目标对齐的潜在记忆画布，用 3D 点库 patch 级记忆填补缺失区，按当前去噪等级加噪混进潜变量，并用退火调度在早期把锚定强度降到零。<strong>评分理由</strong>: Alan Yuille（JHU）权威背书；把「重访漂移」归因为「历史只被当条件而非观测」，方法干净，但实验广度相对聚焦，7.6/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>11🌟 Improving Attacks on Agents with Adversarial Decision support</h3>
+      <p><strong>作者</strong>: Roman Belaire, Ramayya Krishnan</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.40277">2612.40277</a></p>
+      <p><strong>分类</strong>: cs.AI, cs.LG</p>
+      <p><strong>核心创新</strong>: 红队评估 LLM agent 时要把对抗提示与环境信息协调构造提示注入。ADSH 提供可复用、可学习的抽象：把每次攻击约束成「固定工具集上的一系列决策」，在主流提示注入基准上对前沿推理模型（GPT-6-Luna、Gemini 等）显著提升攻击成功率。<strong>评分理由</strong>: Ramayya Krishnan（CMU）知名学者背书；把提示注入从自由生成升级为结构化可学习决策，但属攻击工具、影响面偏安全子领域，7.5/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>12🌟 Accuracy Is Stable, Answers Are Not: Characterizing and Harnessing LLM Answer (In)stability</h3>
+      <p><strong>作者</strong>: Leon Swazinna, Elisabeth Kirsten, Bruno Demattos Nogueira, Asja Fischer, Muhammad Bilal Zafar</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.39664">2612.39664</a></p>
+      <p><strong>分类</strong>: cs.CL, cs.AI</p>
+      <p><strong>核心创新</strong>: 非贪心解码下同一问题会返回不同答案。跨 6 模型、5 基准实测发现准确率与稳定性严重脱钩：常用温度内准确率几乎持平，而答案不一致的 prompt 占比平均上升 48 个百分点；不稳定性集中在低准确率 prompt 且可用生成前特征预测，进而做选择性自一致性。<strong>评分理由</strong>: 「准确率稳、答案不稳」对评测实践是有价值的提醒，分析扎实但属经验刻画、理论增量有限，7.4/10。</p>
+    </div>
+    </section>
+
+    <section>
+      <h2>🔥 GitHub Trending <span style="font-size:0.7em;color:#888">(按当日新增 Star)</span></h2>
+
+    <div class="repo"><span class="stars">🔥 +3,035 (⭐211,068)</span><a href="https://github.com/stablyai/orca">stablyai/orca</a><span>TypeScript</span><p>用自己的订阅（Claude Code/Grok/Codex 等）跑一支 bot 舰队，支持桌面/移动/远程运行时</p></div>
+    <div class="repo"><span class="stars">🔥 +1,669 (⭐12,381)</span><a href="https://github.com/NVIDIA/NOCA">NVIDIA/NOCA</a><span>Python</span><p>NVIDIA 开源计算机使用 agent（computer-use）+ CLI，覆盖桌面/浏览器/终端的隔离机工作流</p></div>
+    <div class="repo"><span class="stars">🔥 +1,251 (⭐170,191)</span><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">nextlevelbuilder/ui-ux-pro-max-skill</a><span>Python</span><p>为跨平台专业 UI/UX 构建提供设计智能的 AI skill</p></div>
+    <div class="repo"><span class="stars">🔥 +1,051 (⭐111,094)</span><a href="https://github.com/pingdotgg/t3code">pingdotgg/t3code</a><span>TypeScript</span><p>从任意电脑或手机控制 Claude Code / Codex 等编码 agent</p></div>
+    <div class="repo"><span class="stars">🔥 +986 (⭐10,140)</span><a href="https://github.com/kalil0321/reverse-api-engineer">kalil0321/reverse-api-engineer</a><span>Python</span><p>把任意网站逆向成带类型的 API 客户端，兼容 Claude Code/Codex/Cursor/OpenCode</p></div>
+    <div class="repo"><span class="stars">🔥 +560 (⭐9,462)</span><a href="https://github.com/google-gemini/demolab">google-gemini/demolab</a><span>JavaScript</span><p>构建与复现 Gemini 模型 demo 的 skills、prompts 与脚本</p></div>
+    <div class="repo"><span class="stars">🔥 +450 (⭐101,985)</span><a href="https://github.com/hacksider/Deep-Live-Cam">hacksider/Deep-Live-Cam</a><span>Python</span><p>单图实时换脸与一键视频 deepfake</p></div>
+    <div class="repo"><span class="stars">🔥 +444 (⭐60,887)</span><a href="https://github.com/alibaba/open-code-review">alibaba/open-code-review</a><span>Go</span><p>阿里巴巴规模验证的代码审查工具：确定性流水线 + LLM agent，行级精准评论</p></div>
+    <div class="repo"><span class="stars">🔥 +435 (⭐8,408)</span><a href="https://github.com/anthropics/sandbox-runtime">anthropics/sandbox-runtime</a><span>TypeScript</span><p>在 OS 层对任意进程强制文件系统/网络限制的轻量沙箱，无需容器</p></div>
+    <div class="repo"><span class="stars">🔥 +422 (⭐129,433)</span><a href="https://github.com/earendil-works/pi">earendil-works/pi</a><span>TypeScript</span><p>AI agent 工具包：统一 LLM API、agent loop、TUI、编码 agent CLI</p></div>
+    </section>
+
+    <footer>
+      <p>生成时间 2026-12-25 ·
+        <a href="https://yenanjing.github.io/ai-briefings/">← 返回全部简报</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

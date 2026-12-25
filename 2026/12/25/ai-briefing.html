@@ -43,7 +43,7 @@
       <p><strong>作者</strong>: Yen-Jen Wang, Shuying Deng, Haozhe Jiang, S. Shankar Sastry, Haozhi Qi, Pieter Abbeel</p>
       <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.39768">2612.39768</a></p>
       <p><strong>分类</strong>: cs.RO, cs.AI</p>
-      <p><strong>核心创新</strong>: 把人形运动追踪的训练成本压到「15 分钟、一张消费级 GPU」，同时在 129,514 条 BONES-SEED 动作库上实现零失败追踪。两个瓶颈——失败片段随随机种子漂移导致全库物理评估太慢、世界模型在自接触附近退化污染梯度——用同一个世界模型同时解决：世界模型引导的课程筛选比物理仿真快 10 倍以上，配 Thompson 采样 + 携带状态重置 + 精确反射等变去打反复失败项；再用机器人碰撞几何构造的可靠区屏障，把想象更新挡在模型可信区域内。<strong>评分理由</strong>: Berkeley 具身智能阵容（Abbeel/Sastry/Qi）强背书；「全覆盖率 + 分钟级训练」把成本降两个数量级，方法有明显新意，9/10。</p>
+      <p><strong>核心创新</strong>: 把人形运动追踪的训练成本压到「15 分钟、一张消费级 GPU」，同时在 129,514 条 BONES-SEED 动作库上实现零失败追踪。两个瓶颈——失败片段随随机种子漂移导致全库物理评估太慢、世界模型在自接触附近退化污染梯度——用同一个世界模型同时解决：世界模型引导的课程筛选比物理仿真快 10 倍以上，配 Thompson 采样 + 携带状态重置 + 精确反射等变去打反复失败项；再用机器人碰撞几何构造的可靠区屏障，把想象更新挡在模型可信区域内。<strong>评分理由</strong>: 署名含知名学者 Pieter Abbeel、S. Shankar Sastry、Haozhi Qi，维度一背书强；「全覆盖率 + 分钟级训练」把成本降两个数量级，方法有明显新意，9/10。</p>
     </div>
 
     <div class="paper">
@@ -51,7 +51,7 @@
       <p><strong>作者</strong>: Yifei Xu, Rakshanda Agarwal, Leonardo de Oliveira Nunes, Emre Kıcıman, Ranveer Chandra, Tusher Chakraborty</p>
       <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.39510">2612.39510</a></p>
       <p><strong>分类</strong>: cs.AI, cs.CL, cs.LG</p>
-      <p><strong>核心创新</strong>: 把「没有真值时如何造验证器」重构成一个算力投资问题，并给出理论结论：决定期望投资回报的是校准度与分辨度，而非单独的决策准确率。据此让单次前向的 System 1 模型不做 System 2 的替代品，而是当「算力投资人」——只在不确定提案上投入 S2 沙箱探索与验证器修订，再叠加迭代对抗探测暴露新失效模式，形成可复用的递归验证器改进闭环。<strong>评分理由</strong>: 微软研究院知名 agent/系统研究者（Kıcıman/Chandra）背书；把验证器自改进提升为有理论依据的算力分配问题，框架可迁移，8.5/10。</p>
+      <p><strong>核心创新</strong>: 把「没有真值时如何造验证器」重构成一个算力投资问题，并给出理论结论：决定期望投资回报的是校准度与分辨度，而非单独的决策准确率。据此让单次前向的 System 1 模型不做 System 2 的替代品，而是当「算力投资人」——只在不确定提案上投入 S2 沙箱探索与验证器修订，再叠加迭代对抗探测暴露新失效模式，形成可复用的递归验证器改进闭环。<strong>评分理由</strong>: 署名含知名研究者 Emre Kıcıman、Ranveer Chandra；把验证器自改进提升为有理论依据的算力分配问题，框架可迁移，8.5/10。</p>
     </div>
 
     <div class="paper">
@@ -67,7 +67,7 @@
       <p><strong>作者</strong>: Runyu Lu, Shenggui Li, Ang Chen, Mosharaf Chowdhury</p>
       <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.40092">2612.40092</a></p>
       <p><strong>分类</strong>: cs.RO, cs.CV, cs.LG</p>
-      <p><strong>核心创新</strong>: 面向百万小时级自我中心视频标注瓶颈：现有管线对每帧跑视觉 SLAM 求头部位姿，占端到端时间 74–85%。Blink 用 CPU 上的编解码器运动向量 + 像素追踪跟头部，只在预先挑选的稀疏锚帧上跑 GPU SLAM。<strong>评分理由</strong>: Mosharaf Chowdhury（UMich）知名系统学者背书；抓住「SLAM 为任意视频设计 vs 操作视频其实很窄」的错配做优化，对机器人基础模型数据基建有直接工程价值，8.2/10。</p>
+      <p><strong>核心创新</strong>: 面向百万小时级自我中心视频标注瓶颈：现有管线对每帧跑视觉 SLAM 求头部位姿，占端到端时间 74–85%。Blink 用 CPU 上的编解码器运动向量 + 像素追踪跟头部，只在预先挑选的稀疏锚帧上跑 GPU SLAM。<strong>评分理由</strong>: 署名含知名系统学者 Mosharaf Chowdhury；抓住「SLAM 为任意视频设计 vs 操作视频其实很窄」的错配做优化，对机器人基础模型数据基建有直接工程价值，8.2/10。</p>
     </div>
 
     <div class="paper">
@@ -116,7 +116,7 @@
       <p><strong>作者</strong>: Yunyi Chen, Yiyan Xu, Xingrui Wang, Jiahao Wang, Hansheng Zeng, Alan Yuille, Yu-Cheng Chou</p>
       <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.40151">2612.40151</a></p>
       <p><strong>分类</strong>: cs.CV, cs.AI</p>
-      <p><strong>核心创新</strong>: 交互式视频世界模型长程 rollout 后重访已见区域仍会视觉漂移。MemAnchor 把重投影历史当作目标视角的一次部分观测：用深度与位姿把源帧重投影成目标对齐的潜在记忆画布，用 3D 点库 patch 级记忆填补缺失区，按当前去噪等级加噪混进潜变量，并用退火调度在早期把锚定强度降到零。<strong>评分理由</strong>: Alan Yuille（JHU）权威背书；把「重访漂移」归因为「历史只被当条件而非观测」，方法干净，但实验广度相对聚焦，7.6/10。</p>
+      <p><strong>核心创新</strong>: 交互式视频世界模型长程 rollout 后重访已见区域仍会视觉漂移。MemAnchor 把重投影历史当作目标视角的一次部分观测：用深度与位姿把源帧重投影成目标对齐的潜在记忆画布，用 3D 点库 patch 级记忆填补缺失区，按当前去噪等级加噪混进潜变量，并用退火调度在早期把锚定强度降到零。<strong>评分理由</strong>: 署名含知名学者 Alan Yuille；把「重访漂移」归因为「历史只被当条件而非观测」，方法干净，但实验广度相对聚焦，7.6/10。</p>
     </div>
 
     <div class="paper">
@@ -124,7 +124,7 @@
       <p><strong>作者</strong>: Roman Belaire, Ramayya Krishnan</p>
       <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.40277">2612.40277</a></p>
       <p><strong>分类</strong>: cs.AI, cs.LG</p>
-      <p><strong>核心创新</strong>: 红队评估 LLM agent 时要把对抗提示与环境信息协调构造提示注入。ADSH 提供可复用、可学习的抽象：把每次攻击约束成「固定工具集上的一系列决策」，在主流提示注入基准上对前沿推理模型（GPT-6-Luna、Gemini 等）显著提升攻击成功率。<strong>评分理由</strong>: Ramayya Krishnan（CMU）知名学者背书；把提示注入从自由生成升级为结构化可学习决策，但属攻击工具、影响面偏安全子领域，7.5/10。</p>
+      <p><strong>核心创新</strong>: 红队评估 LLM agent 时要把对抗提示与环境信息协调构造提示注入。ADSH 提供可复用、可学习的抽象：把每次攻击约束成「固定工具集上的一系列决策」，在主流提示注入基准上对前沿推理模型（GPT-6-Luna、Gemini 等）显著提升攻击成功率。<strong>评分理由</strong>: 署名含知名学者 Ramayya Krishnan；把提示注入从自由生成升级为结构化可学习决策，但属攻击工具、影响面偏安全子领域，7.5/10。</p>
     </div>
 
     <div class="paper">

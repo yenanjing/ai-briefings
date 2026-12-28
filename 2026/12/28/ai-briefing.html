@@ -58,7 +58,7 @@
 
     <div class="paper">
       <h3>3🌟 RSIBench: Can AI Agents Improve Their Own Harnesses?</h3>
-      <p><strong>作者</strong>: Yuxuan Zhang, Wenhu Chen, Kelsey R. Allen, Jiajun Wu, Dongfu Jiang 等（大型合作组）</p>
+      <p><strong>作者</strong>: Yuxuan Zhang, Haoxiang Cao, Weicheng Gu, Weichu Xie 等（大型合作组，含 Wenhu Chen、Jiajun Wu、Kelsey R. Allen）</p>
       <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41450">2612.41450</a></p>
       <p><strong>分类</strong>: cs.CL</p>
       <p><strong>核心创新</strong>: 首个专门测「agent 能否改进自身 harness」的基准：每轮 agent 用任务轨迹修订开源 Pi harness（模型权重固定），若修订在训练任务上提升则替换当前 harness。关键差异是在 held-out 任务上评估最终 harness，定义 RSI lift。7 个模型、100 任务实测：Claude Opus 5 全 held-out +8.33pp，而 GPT-5.5 总体仅 +0.55pp 且在 held-out 上反丢 8.33pp，揭示跨域迁移的脆弱性。<strong>评分理由</strong>: 署名含 Wenhu Chen、Kelsey Allen、Jiajun Wu 等知名学者的大型合作组；把 RSI 的 harness 自改进落到可复现实证测试床，首次强调 held-out 评估的必要性，8.8/10。</p>
@@ -66,7 +66,7 @@
 
     <div class="paper">
       <h3>4🌟 RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents</h3>
-      <p><strong>作者</strong>: Zhexuan Xu, Yuchen Yan, Quanlu Zhang, Yu Wang 等（大型合作组）</p>
+      <p><strong>作者</strong>: Zhexuan Xu, Yuchen Yan, Zuojun Li, Ke Cheng 等（大型合作组，含 Quanlu Zhang、Yu Wang）</p>
       <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41437">2612.41437</a></p>
       <p><strong>分类</strong>: cs.RO</p>
       <p><strong>核心创新</strong>: 用纯在线 RL（无教师示范）跨 7 个仿真器、5 个物理引擎、10 种机器人本体训练通用机器人使用 agent（Qwen3.8-27B 底座）。提出 RUA-Harness、RUA-Infra、DAGPO。核心发现：仿真器多样性改变物理泛化随经验的 scaling 方式——固定更新预算下更多仿真器提升样本效率，交互规模扩大时固定域训练趋平而前沿采样持续增益。LIBERO 平均 80.0%（+60.1pp），零样本迁移到 4 个真实机器人平台，配对试验比肩 GPT-6 Astra 且端到端快 3.1×。<strong>评分理由</strong>: 大型合作组、系统规模大；「仿真器多样性重塑 scaling」是有普适价值的结论，真实机器人零样本迁移硬核，8.6/10。</p>
@@ -74,7 +74,7 @@
 
     <div class="paper">
       <h3>5🌟 One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction</h3>
-      <p><strong>作者</strong>: Yiran Guan, Dingkang Liang, Xiang Bai, Jian Luan 等</p>
+      <p><strong>作者</strong>: Yiran Guan, Cheng Wang, Yuhan Liu, Pei Fu 等（含 Jian Luan、Dingkang Liang、Xiang Bai）</p>
       <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41456">2612.41456</a></p>
       <p><strong>分类</strong>: cs.CV</p>
       <p><strong>核心创新</strong>: 提出原生 MLLM「Uspace」，在单次因果 pass 中统一流式空间推理与 3D 重建：预测头直接从 MLLM 隐状态解码逐帧稠密深度与相机位姿，无需外部 3D 模块。提出 StreamLink 在视觉编码器加入早期时序建模、在 token 进入 LLM 前把当前帧与历史帧链接。Uspace-4B 在 Co3Dv2 位姿上比肩 CUT3R、KITTI 视频深度反超，同权重 VSI-Bench 74.2，单帧约 33ms。<strong>评分理由</strong>: 署名含 Xiang Bai、Jian Luan 等知名学者；把长期分离的 3D 重建与空间推理合并进单一 MLLM，StreamLink 设计有新意，8.5/10。</p>
@@ -82,7 +82,7 @@
 
     <div class="paper">
       <h3>6🌟 WAM Beats VLA on Most Tasks in a Controlled Comparison</h3>
-      <p><strong>作者</strong>: Ying Wu, Weijia Wu, Weihao Yu 等</p>
+      <p><strong>作者</strong>: Ying Wu, Boxuan Dong, Heshuai Li, Xuanchen Liu 等（含 Weijia Wu、Weihao Yu）</p>
       <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41454">2612.41454</a></p>
       <p><strong>代码</strong>: <a href="https://github.com/iPPLab/WAM-vs-VLA">github.com/iPPLab/WAM-vs-VLA</a></p>
       <p><strong>分类</strong>: cs.RO</p>
@@ -91,7 +91,7 @@
 
     <div class="paper">
       <h3>7🌟 At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases</h3>
-      <p><strong>作者</strong>: Mika Littor, Eric Horvitz, Tom Hope 等</p>
+      <p><strong>作者</strong>: Mika Littor, Aakanksha Naik, Eric Horvitz, Tom Hope</p>
       <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41423">2612.41423</a></p>
       <p><strong>分类</strong>: cs.CL</p>
       <p><strong>核心创新</strong>: 构建 EdgeCase-EHR 知识库，把临床病例报告重构为带结局与作者洞见的真实单次住院 EHR 记录，并提出「洞见生成」这一单病例发现任务。开发 Case2EHR 流水线用已验证修正限制时序泄露。15 个 LLM 实测：GPT-6.3 Astra 在脓毒症/急性器官衰竭上精确率仅 16.7–20.4%，模型普遍漏掉作者洞见尤其是机制与研究问题层面。<strong>评分理由</strong>: 署名含 Eric Horvitz、Tom Hope；把「医学异常洞见生成」操作化为新任务并揭示前沿模型在机制层洞见上的硬缺口，数据构建严谨，8.2/10。</p>
@@ -115,7 +115,7 @@
 
     <div class="paper">
       <h3>10🌟 ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies</h3>
-      <p><strong>作者</strong>: Sooyoung Kim, Ankit Goyal 等</p>
+      <p><strong>作者</strong>: Sooyoung Kim, Nicolas Dickenmann, Sai Haneesh Allu, Daniel Wu 等（含 Jack Xu、Ankit Goyal）</p>
       <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41434">2612.41434</a></p>
       <p><strong>分类</strong>: cs.RO</p>
       <p><strong>核心创新</strong>: 把 LLM agentic 策略从平行夹爪推进到双手灵巧操作：一次性准备阶段自己编写并测试感知/运动规划/抓取代码；任务中为 Proception 1 机器人的全部 57 关节逐秒规划。配套 RoboLab-Dex 基准，ProDigi 解 110/120（91.7%）、修正后 94.2%，超此前单臂平行夹爪最佳 89.2%；真实机器人 5 任务 15 试零样本成功 12。<strong>评分理由</strong>: 把 agentic 策略推广到高自由度灵巧手是明确的能力边界推进，RoboLab-Dex 基准与消融体现完整度，8.0/10。</p>
@@ -123,7 +123,7 @@
 
     <div class="paper">
       <h3>11🌟 Motion World Models for Robot Control</h3>
-      <p><strong>作者</strong>: Xiang Li, Michael S. Ryoo 等</p>
+      <p><strong>作者</strong>: Xiang Li, Yichi Zhang, Kanchana Ranasinghe, Ryan Burgert, Michael S. Ryoo</p>
       <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41448">2612.41448</a></p>
       <p><strong>代码</strong>: <a href="https://lostxine.github.io/MWMs/">lostxine.github.io/MWMs</a></p>
       <p><strong>分类</strong>: cs.RO</p>
@@ -132,7 +132,7 @@
 
     <div class="paper">
       <h3>12🌟 StreamFork: Ultra-Fast Parallel Streaming Video Reasoning</h3>
-      <p><strong>作者</strong>: You Qin, Roger Zimmermann, Hao Fei 等</p>
+      <p><strong>作者</strong>: You Qin, Bobo Li, Roger Zimmermann, Hao Fei</p>
       <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41453">2612.41453</a></p>
       <p><strong>分类</strong>: cs.CV</p>
       <p><strong>核心创新</strong>: 流式视频助手成本被「等待」主导。StreamFork 用双系统：轻量监视器不解码即给每个决策打分、仅必要时唤起冻结响应器；每次更新只编码一次进有界缓存被所有请求共享，AV-Fork Attention 为每个请求给一条与独立 pass 精确等算术的私有分支。4B 监视器下调用减少 41.4–99.4%，服务时间降 3.53×，16 并发下监视快 8.36×。<strong>评分理由</strong>: 署名含 Roger Zimmermann；把流式推理的等待成本与并发重复编码两个真实瓶颈一起解决，精确等算术的并行分支设计干净，7.8/10。</p>

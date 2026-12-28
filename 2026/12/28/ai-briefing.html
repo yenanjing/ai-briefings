@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Briefing - 2026-12-28</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 40px; padding: 40px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; color: white; }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    header .date { font-size: 1.2em; opacity: 0.9; }
+    header .stats { margin-top: 15px; font-size: 0.95em; opacity: 0.85; }
+    section { margin-bottom: 40px; }
+    h2 { font-size: 1.5em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; color: #1a1a2e; }
+    .paper { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .paper h3 { color: #1a1a2e; margin-bottom: 12px; font-size: 1.1em; }
+    .paper p { margin-bottom: 6px; font-size: 0.92em; color: #4a4a5a; }
+    .paper a { color: #667eea; text-decoration: none; }
+    .paper a:hover { text-decoration: underline; }
+    .repo { background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .repo a { color: #667eea; text-decoration: none; font-size: 1.05em; }
+    .repo .stars { color: #f39c12; font-weight: bold; }
+    .repo p { width: 100%; color: #4a4a5a; font-size: 0.9em; margin-top: 4px; }
+    footer { text-align: center; margin-top: 40px; padding: 20px; color: #888; font-size: 0.9em; }
+    footer a { color: #667eea; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🤖 AI Research Briefing</h1>
+      <div class="date">2026-12-28</div>
+      <div class="stats">12 篇论文 · 10 个 GitHub Trending 项目 · arXiv L1</div>
+    </header>
+
+    <section>
+      <h2>📝 论文精选</h2>
+
+    <div class="paper">
+      <h3>1🌟 Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning</h3>
+      <p><strong>机构</strong>: MBZUAI（ORYX 组）</p>
+      <p><strong>作者</strong>: Abdelrahman Elsayed, Ahmed Heakl, Abdelrahman Shaker, Fahad Khan, Salman Khan</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41432">2612.41432</a></p>
+      <p><strong>代码</strong>: <a href="https://github.com/mbzuai-oryx/LoopedWSP">github.com/mbzuai-oryx/LoopedWSP</a></p>
+      <p><strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: 把「LLM 执行算法」重构成「LLM 写算法」：让 LLM 把算法的单步写入一个 transformer block 的权重，循环复用该 block 直至收敛。Maze-Hard 上仅 20K 权重的「写出的 transformer」解 100% 测试迷宫，而同架构梯度下降解 0%，即便放大 16 倍、用更多算力训练仍为 0%。因循环重复单一确定性步，写出权重可外推到远超验证规模的 100,000×100,000 迷宫；同配方覆盖另外 8 个基准，每个仅花 1–37 美元 token 即达 100%。<strong>评分理由</strong>: GitHub org 明确指向 MBZUAI ORYX 组（Salman Khan 团队），维度一可核实；把「推理 vs 执行」错配转化为「权重空间编程」新范式，0% vs 100% 对照与跨规模外推极具冲击力，开源可复现，9/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>2🌟 Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure</h3>
+      <p><strong>作者</strong>: Guanlin Mo, Kangke Cheng, Hu Ding</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41435">2612.41435</a></p>
+      <p><strong>分类</strong>: cs.AI</p>
+      <p><strong>核心创新</strong>: 针对「单 agent 会话内判断退化、工作随会话终结」的根本限制，提出跨会话持续研究的多 agent 系统：用普通程序维护一棵「论断树」，让研究从一个 agent 延续到下一个、从一个 campaign 延续到下一个。系统确定了平面 Delaunay 三角剖分最坏 stretch factor——一个悬置近 40 年的问题，证明其精确值恰为 1.5934986...，给出两条独立证明并用区间算术验证数值步骤；还能从一个主题段落自主提出研究方向并评估其新颖性/可行性。<strong>评分理由</strong>: 把 RSI 从「单会话」推到「跨代际持续研究」，并实际闭合一个开放 40 年的数学问题，是 AI 做研究能力的硬核实证，8.8/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>3🌟 RSIBench: Can AI Agents Improve Their Own Harnesses?</h3>
+      <p><strong>作者</strong>: Yuxuan Zhang, Wenhu Chen, Kelsey R. Allen, Jiajun Wu, Dongfu Jiang 等（大型合作组）</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41450">2612.41450</a></p>
+      <p><strong>分类</strong>: cs.CL</p>
+      <p><strong>核心创新</strong>: 首个专门测「agent 能否改进自身 harness」的基准：每轮 agent 用任务轨迹修订开源 Pi harness（模型权重固定），若修订在训练任务上提升则替换当前 harness。关键差异是在 held-out 任务上评估最终 harness，定义 RSI lift。7 个模型、100 任务实测：Claude Opus 5 全 held-out +8.33pp，而 GPT-5.5 总体仅 +0.55pp 且在 held-out 上反丢 8.33pp，揭示跨域迁移的脆弱性。<strong>评分理由</strong>: 署名含 Wenhu Chen、Kelsey Allen、Jiajun Wu 等知名学者的大型合作组；把 RSI 的 harness 自改进落到可复现实证测试床，首次强调 held-out 评估的必要性，8.8/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>4🌟 RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents</h3>
+      <p><strong>作者</strong>: Zhexuan Xu, Yuchen Yan, Quanlu Zhang, Yu Wang 等（大型合作组）</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41437">2612.41437</a></p>
+      <p><strong>分类</strong>: cs.RO</p>
+      <p><strong>核心创新</strong>: 用纯在线 RL（无教师示范）跨 7 个仿真器、5 个物理引擎、10 种机器人本体训练通用机器人使用 agent（Qwen3.8-27B 底座）。提出 RUA-Harness、RUA-Infra、DAGPO。核心发现：仿真器多样性改变物理泛化随经验的 scaling 方式——固定更新预算下更多仿真器提升样本效率，交互规模扩大时固定域训练趋平而前沿采样持续增益。LIBERO 平均 80.0%（+60.1pp），零样本迁移到 4 个真实机器人平台，配对试验比肩 GPT-6 Astra 且端到端快 3.1×。<strong>评分理由</strong>: 大型合作组、系统规模大；「仿真器多样性重塑 scaling」是有普适价值的结论，真实机器人零样本迁移硬核，8.6/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>5🌟 One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction</h3>
+      <p><strong>作者</strong>: Yiran Guan, Dingkang Liang, Xiang Bai, Jian Luan 等</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41456">2612.41456</a></p>
+      <p><strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 提出原生 MLLM「Uspace」，在单次因果 pass 中统一流式空间推理与 3D 重建：预测头直接从 MLLM 隐状态解码逐帧稠密深度与相机位姿，无需外部 3D 模块。提出 StreamLink 在视觉编码器加入早期时序建模、在 token 进入 LLM 前把当前帧与历史帧链接。Uspace-4B 在 Co3Dv2 位姿上比肩 CUT3R、KITTI 视频深度反超，同权重 VSI-Bench 74.2，单帧约 33ms。<strong>评分理由</strong>: 署名含 Xiang Bai、Jian Luan 等知名学者；把长期分离的 3D 重建与空间推理合并进单一 MLLM，StreamLink 设计有新意，8.5/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>6🌟 WAM Beats VLA on Most Tasks in a Controlled Comparison</h3>
+      <p><strong>作者</strong>: Ying Wu, Weijia Wu, Weihao Yu 等</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41454">2612.41454</a></p>
+      <p><strong>代码</strong>: <a href="https://github.com/iPPLab/WAM-vs-VLA">github.com/iPPLab/WAM-vs-VLA</a></p>
+      <p><strong>分类</strong>: cs.RO</p>
+      <p><strong>核心创新</strong>: 首次对 VLA 与世界动作模型（WAM）做受控比较：用规模相当的两个预训练底座（Qwen3-VL-8B vs Wan2.2-TI2V-5B），各自配完全相同设计的 638M flow-matching 动作专家、相同演示数据与训练日程。结果 W-WAM 在 114 任务中赢 62、三基准总成功率全面领先，扰动下优势从 1.05pp 扩大到 9.08pp；关键归因是视频监督——去掉它 W-WAM 在全部六个设置反输。<strong>评分理由</strong>: 用干净受控实验回答「WAM vs VLA 谁强」这一路线之争，并把优势精确定位到视频监督这一单一因素，方法论严谨、开源可复现，8.5/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>7🌟 At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases</h3>
+      <p><strong>作者</strong>: Mika Littor, Eric Horvitz, Tom Hope 等</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41423">2612.41423</a></p>
+      <p><strong>分类</strong>: cs.CL</p>
+      <p><strong>核心创新</strong>: 构建 EdgeCase-EHR 知识库，把临床病例报告重构为带结局与作者洞见的真实单次住院 EHR 记录，并提出「洞见生成」这一单病例发现任务。开发 Case2EHR 流水线用已验证修正限制时序泄露。15 个 LLM 实测：GPT-6.3 Astra 在脓毒症/急性器官衰竭上精确率仅 16.7–20.4%，模型普遍漏掉作者洞见尤其是机制与研究问题层面。<strong>评分理由</strong>: 署名含 Eric Horvitz、Tom Hope；把「医学异常洞见生成」操作化为新任务并揭示前沿模型在机制层洞见上的硬缺口，数据构建严谨，8.2/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>8🌟 Auditing LLM-as-a-Judge Biases in Decision Models</h3>
+      <p><strong>作者</strong>: Wanqiong Deng, Zixiang Xu, Yue Zhao</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41429">2612.41429</a></p>
+      <p><strong>分类</strong>: cs.CL</p>
+      <p><strong>核心创新</strong>: 针对「System One 决策模型」（直接返回各选项概率、过阈值即行动的 LLM judge），系统审计 20 个模型、7 类偏差，并把 19 个开源权重模型与其骨干对比。发现：决策模型偏好首个开放式答案、服从权威陈述、偏爱自己骨干的答案——金融问题上权威背书错误选项会把准确率从 79% 拉到 53%；同骨干不同模型差异大需逐个审计。<strong>评分理由</strong>: 署名含 Yue Zhao；把 judge 偏差审计扩展到决策模型并量化「权威线索→决策翻转」的现实风险，对 LLM-as-judge 落地有直接警示价值，8.2/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>9🌟 Learning to Trade Efficiently with Financial World Models</h3>
+      <p><strong>作者</strong>: Humzah Merchant, Bradford Levy, Randall Balestriero</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41421">2612.41421</a></p>
+      <p><strong>分类</strong>: cs.LG</p>
+      <p><strong>核心创新</strong>: 在固定算力预算下追问「学预测世界能否胜过直接学在世界里行动」。推导出任务无关预测学习与任务特定策略学习之间的最优算力分配，证明这种分离即便不提升任务目标信噪比也具算力优势。提出 LeJEPA-WM 金融世界模型，自回归预测预训练冻结的市场表征，再训练轻量策略头最大化扣除交易成本的组合 Sharpe；十年回测下以远小于对手的训练算力取得更高的样本外 Sharpe。<strong>评分理由</strong>: 署名含 Randall Balestriero；把「世界模型 vs 直接策略」路线之争落到有理论依据的算力分配问题，低信噪比真实金融场景验证，8.2/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>10🌟 ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies</h3>
+      <p><strong>作者</strong>: Sooyoung Kim, Ankit Goyal 等</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41434">2612.41434</a></p>
+      <p><strong>分类</strong>: cs.RO</p>
+      <p><strong>核心创新</strong>: 把 LLM agentic 策略从平行夹爪推进到双手灵巧操作：一次性准备阶段自己编写并测试感知/运动规划/抓取代码；任务中为 Proception 1 机器人的全部 57 关节逐秒规划。配套 RoboLab-Dex 基准，ProDigi 解 110/120（91.7%）、修正后 94.2%，超此前单臂平行夹爪最佳 89.2%；真实机器人 5 任务 15 试零样本成功 12。<strong>评分理由</strong>: 把 agentic 策略推广到高自由度灵巧手是明确的能力边界推进，RoboLab-Dex 基准与消融体现完整度，8.0/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>11🌟 Motion World Models for Robot Control</h3>
+      <p><strong>作者</strong>: Xiang Li, Michael S. Ryoo 等</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41448">2612.41448</a></p>
+      <p><strong>代码</strong>: <a href="https://lostxine.github.io/MWMs/">lostxine.github.io/MWMs</a></p>
+      <p><strong>分类</strong>: cs.RO</p>
+      <p><strong>核心创新</strong>: 提出语言条件机器人控制框架 MWMs，在仅 RGB 视觉条件下联合预测未来 RGB 帧、稠密像素运动与相对深度：把预训练 image-text-to-video 扩散模型改造成「Motion Dreamer」，预测的运动与几何让未来场景变化显式化，再由 transformer Action Expert 一次前向映射到动作块。联合运动+深度预测还反哺提升 RGB 预测质量，多基准超过纯 RGB 世界模型。<strong>评分理由</strong>: 署名含 Michael S. Ryoo；把显式运动通道引入世界模型以增强控制线索，利用预训练扩散、少数据适配，开源可复现，8.0/10。</p>
+    </div>
+
+    <div class="paper">
+      <h3>12🌟 StreamFork: Ultra-Fast Parallel Streaming Video Reasoning</h3>
+      <p><strong>作者</strong>: You Qin, Roger Zimmermann, Hao Fei 等</p>
+      <p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41453">2612.41453</a></p>
+      <p><strong>分类</strong>: cs.CV</p>
+      <p><strong>核心创新</strong>: 流式视频助手成本被「等待」主导。StreamFork 用双系统：轻量监视器不解码即给每个决策打分、仅必要时唤起冻结响应器；每次更新只编码一次进有界缓存被所有请求共享，AV-Fork Attention 为每个请求给一条与独立 pass 精确等算术的私有分支。4B 监视器下调用减少 41.4–99.4%，服务时间降 3.53×，16 并发下监视快 8.36×。<strong>评分理由</strong>: 署名含 Roger Zimmermann；把流式推理的等待成本与并发重复编码两个真实瓶颈一起解决，精确等算术的并行分支设计干净，7.8/10。</p>
+    </div>
+    </section>
+
+    <section>
+      <h2>🔥 GitHub Trending <span style="font-size:0.7em;color:#888">(按当日新增 Star)</span></h2>
+
+    <div class="repo"><span class="stars">🔥 +1,913 (⭐126,872)</span><a href="https://github.com/Panniantong/Agent-Reach">Panniantong/Agent-Reach</a><span>Python</span><p>给 AI agent「看整个互联网」的眼睛：一个 CLI 读/搜 Twitter/Reddit/YouTube/GitHub/B站/小红书，零 API 费</p></div>
+    <div class="repo"><span class="stars">🔥 +1,579 (⭐21,170)</span><a href="https://github.com/Thysrael/Horizon">Thysrael/Horizon</a><span>Python</span><p>用 AI 构建你专属的新闻雷达，生成中英每日简报</p></div>
+    <div class="repo"><span class="stars">🔥 +1,529 (⭐14,659)</span><a href="https://github.com/HeyPuter/everything">HeyPuter/everything</a><span>JavaScript</span><p>从零重建并开源世界上的软件</p></div>
+    <div class="repo"><span class="stars">🔥 +963 (⭐87,276)</span><a href="https://github.com/opendatalab/MinerU">opendatalab/MinerU</a><span>Python</span><p>把 PDF/Office 等复杂文档转成 LLM-ready 的 markdown/JSON，供 Agentic 工作流使用</p></div>
+    <div class="repo"><span class="stars">🔥 +770 (⭐9,133)</span><a href="https://github.com/0x0funky/agent-sprite-forge">0x0funky/agent-sprite-forge</a><span>Python</span><p>把请求变成 2D 游戏美术的 agent skills：角色/动作/地图乃至可在浏览器游玩的整款游戏</p></div>
+    <div class="repo"><span class="stars">🔥 +675 (⭐8,120)</span><a href="https://github.com/sergebulaev/linkedin-skills">sergebulaev/linkedin-skills</a><span>Python</span><p>12 个 Claude Code/Codex skill，写拟人 LinkedIn 帖子、评论、信息流分析</p></div>
+    <div class="repo"><span class="stars">🔥 +649 (⭐16,001)</span><a href="https://github.com/google/or-tools">google/or-tools</a><span>C++</span><p>Google 运筹学/优化工具集（AI 求解器基础设施）</p></div>
+    <div class="repo"><span class="stars">🔥 +504 (⭐11,344)</span><a href="https://github.com/google-gemini/demolab">google-gemini/demolab</a><span>JavaScript</span><p>构建与复现 Gemini 模型 demo 的 skills、prompts 与脚本</p></div>
+    <div class="repo"><span class="stars">🔥 +230 (⭐8,118)</span><a href="https://github.com/NVIDIA/warp">NVIDIA/warp</a><span>Python</span><p>NVIDIA GPU 加速的仿真/机器人/机器学习 Python 框架</p></div>
+    <div class="repo"><span class="stars">🔥 +227 (⭐1,208)</span><a href="https://github.com/yushui2022/Moltskin-Browser">yushui2022/Moltskin-Browser</a><span>Python</span><p>基于补丁 Chromium 的开源反检测指纹浏览器，为 AI agent 提供隔离环境</p></div>
+    </section>
+
+    <footer>
+      <p>生成时间 2026-12-28 ·
+        <a href="https://yenanjing.github.io/ai-briefings/">← 返回全部简报</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

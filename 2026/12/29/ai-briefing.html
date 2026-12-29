@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Briefing - 2026-12-29</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 40px; padding: 40px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; color: white; }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    header .date { font-size: 1.2em; opacity: 0.9; }
+    header .stats { margin-top: 15px; font-size: 0.95em; opacity: 0.85; }
+    section { margin-bottom: 40px; }
+    h2 { font-size: 1.5em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; color: #1a1a2e; }
+    .paper { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .paper h3 { color: #1a1a2e; margin-bottom: 12px; font-size: 1.1em; }
+    .paper p { margin-bottom: 6px; font-size: 0.92em; color: #4a4a5a; }
+    .paper a { color: #667eea; text-decoration: none; }
+    .paper a:hover { text-decoration: underline; }
+    .repo { background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .repo a { color: #667eea; text-decoration: none; font-size: 1.05em; }
+    .repo .stars { color: #f39c12; font-weight: bold; }
+    .repo p { width: 100%; color: #4a4a5a; font-size: 0.9em; margin-top: 4px; }
+    footer { text-align: center; margin-top: 40px; padding: 20px; color: #888; font-size: 0.9em; }
+    footer a { color: #667eea; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🤖 AI Research Briefing</h1>
+      <div class="date">2026-12-29</div>
+      <div class="stats">12 篇论文 · 10 个 GitHub Trending 项目 · arXiv L1</div>
+    </header>
+
+    <section>
+      <h2>📝 论文精选</h2>
+<div class="paper">
+<h3>1🌟 Real-Time Computer Use Agents with Asymmetric Self-Play</h3>
+<p><strong>作者</strong>: Rongjie Huang, Ao Qu, Kaichen Zhou, Paul Pu Liang</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41976">2612.41976</a></p>
+<p><strong>分类</strong>: cs.AI</p>
+<p><strong>核心创新</strong>: 针对 CUA 推理延迟使其无法应对「agent 还在推理时环境已变化」的实时交互环境这一根本限制，提出非对称 executor-supervisor 架构 SpeedCUA：4B executor 执行 GUI 与编码动作，27B supervisor 提供规划、纠错引导、复核任务完成并在异常时接管，用非对称自博弈训练实时计算机使用能力。</p>
+<p><strong>评分理由</strong>: 署名含 Paul Pu Liang（知名多模态/具身学者）；把 CUA 从「回合制」推向「实时」，非对称自博弈 + 快慢接管设计直击延迟这一被忽视的真实瓶颈，8.8/10。</p>
+</div>
+<div class="paper">
+<h3>2🌟 Beyond Global Thresholds: Token-Level Calibrated Adaptive Parallel Decoding for Diffusion Language Models</h3>
+<p><strong>作者</strong>: Mingyu Cao, Liang He, Lingfei Qian, Yan Wang, Da Li, Xilu Wang et al.</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41959">2612.41959</a></p>
+<p><strong>代码</strong>: <a href="https://github.com/duterscmy/TELL">github.com/duterscmy/TELL</a></p>
+<p><strong>分类</strong>: cs.CL</p>
+<p><strong>核心创新</strong>: 扩散语言模型可并行生成多 token 但因去噪步数多而实际偏慢。现有方法用固定置信度阈值决定哪些 token 可并行解码，隐含假设置信度在不同 token 间含义一致。本文揭示在相近置信度下不同 token 的最终一致率差异显著，据此提出 token 级校准的自适应并行解码 TELL。</p>
+<p><strong>评分理由</strong>: ICLR 2027 接收、开源可复现；定位到「固定阈值把置信度当同质」这一具体失效点并给出 token 级校准，是对扩散 LM 推理加速的精细化推进，8.4/10。</p>
+</div>
+<div class="paper">
+<h3>3🌟 Don't Wait for the Brain: Latency-Aware Plan Prefetching and Re-grounding for Hierarchical VLA Agents</h3>
+<p><strong>作者</strong>: Junyan Liu, Cheng Peng, Song Hu, Kun Zou, Peijie Huang, Bowen Zhang et al.</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41960">2612.41960</a></p>
+<p><strong>代码</strong>: <a href="https://github.com/liuforge/dont-wait-for-the-brain">github.com/liuforge/dont-wait-for-the-brain</a></p>
+<p><strong>分类</strong>: cs.RO</p>
+<p><strong>核心创新</strong>: 分层机器人 agent 用慢的 VLM 规划器配快的 VLA 策略：等每次规划会让规划器延迟倍增完成时间，提前规划则缓存计划携带陈旧坐标与规划器尚未知晓的前瞻。提出无需重训练规划器或 VLA 的调度器：提前请求规划、依据规划器前瞻精度/剩余时间/延迟决定提前量，并在采用时把缓存子目标在当前图像上重新落地。</p>
+<p><strong>评分理由</strong>: 开源可复现；把「规划延迟 vs 计划陈旧」这一分层 VLA 的真实权衡形式化为可调度的 prefetch+re-ground 问题，无需重训练即插即用，8.3/10。</p>
+</div>
+<div class="paper">
+<h3>4🌟 Causality Lives Between Steps: What Autoregressive Video Diffusion Needs from Its Past</h3>
+<p><strong>作者</strong>: Zekun Zhang, Yixiang Cai, Zhenyi Deng, Tianle Liu, Tianxiang Wang, Zhengyang Huang et al.</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41961">2612.41961</a></p>
+<p><strong>代码</strong>: <a href="https://github.com/MelonGroup-MM/StepRelay">github.com/MelonGroup-MM/StepRelay</a></p>
+<p><strong>分类</strong>: cs.CV</p>
+<p><strong>核心创新</strong>: 自回归视频扩散通常要求每个视频块完全去噪后才能生成下一块，限制实时应用效率。重叠相邻块是自然解法但朴素重叠会引入明显时序接缝。本文证明自回归视频扩散的因果约束比通常假设更细粒度：不同去噪步需要来自前一块的不同层级信息，使早期步可用粗预测先行推进。</p>
+<p><strong>评分理由</strong>: 开源可复现；把「块间因果」从粗粒度整块依赖细化为步级信息需求，为实时流式视频扩散的去噪重叠提供理论依据，8.2/10。</p>
+</div>
+<div class="paper">
+<h3>5🌟 Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents</h3>
+<p><strong>作者</strong>: Jyoti Leeka</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41935">2612.41935</a></p>
+<p><strong>分类</strong>: cs.DB</p>
+<p><strong>核心创新</strong>: 面向工具使用 agent 的共享记忆、发现匹配与验证层：存储有界主题记忆、已验证查询经验、按因果索引的计划与发现、commit 与测试覆盖及来源。对候选发现返回「已存在/新/需人工复核」，同时当前证据、原生去重搜索与人工复核仍保持权威。每次复用与被阻止的决策都与 Engram 自身的检索、重读与上下文携带成本一起记录。在 SQL Server 工程 agent 部署上评估。</p>
+<p><strong>评分理由</strong>: 把 agent 记忆从「存取」升级为「带验证与成本核算的复用」，并在真实工业（SQL Server 工程）agent 上落地，是对 agent 记忆基建的务实推进，8.2/10。</p>
+</div>
+<div class="paper">
+<h3>6🌟 AutoSE: A Local-First Software Engineering Agent for Small Open-Weight Models</h3>
+<p><strong>作者</strong>: Aviral Gupta, Arihant Tripathy, Ch Pavan Harshit, Aneesh Sambu, Karthik Vaidhyanathan</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41927">2612.41927</a></p>
+<p><strong>分类</strong>: cs.SE</p>
+<p><strong>核心创新</strong>: 现有 LLM 编码 agent 围绕大型托管模型设计，无法共享专有代码或负担不起前沿推理的开发者只能依赖本地小开源模型，而这违反了现有 agent 的诸多假设：本地运行时上下文窗口远小于模型支持并静默丢弃最旧消息、小模型产生畸形工具调用、模型自称任务完成常常有误。提出开源本地优先软件工程 agent AutoSE。</p>
+<p><strong>评分理由</strong>: ICSE 2027 Tools &amp; Demos 接收；直面「本地小模型 + 小上下文 + 静默丢消息」这一被主流 agent 忽视的真实部署约束，隐私与成本场景价值明确，8.1/10。</p>
+</div>
+<div class="paper">
+<h3>7🌟 ImiAgent: Geometry-Grounded Agentic Imitation for Robotic Manipulation</h3>
+<p><strong>作者</strong>: Hung Mai, Hanh Nguyen, Tuan Do, Bin Zhu</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41945">2612.41945</a></p>
+<p><strong>分类</strong>: cs.RO</p>
+<p><strong>核心创新</strong>: 参考示范蕴含丰富的交互约束，但现有机器人 agent 难以将其转化为精确动作，或采取只满足任务成功却不忠实模仿的捷径。提出几何锚定的 agentic 模仿框架 ImiAgent，通过几何工具把示范中的关系迁移到当前场景，并通过练习与自 harness 精炼学习「如何模仿」。在四个 RoboDojo 任务上，GPT-6 Sol 驱动的 ImiAgent 超越 GPT-6 Astra 驱动的 agent 系统同时保持示范保真。</p>
+<p><strong>评分理由</strong>: 把「模仿」从结果对齐拉回到几何关系保真，用自 harness 精炼学习模仿方式，直击 agent 走捷径这一失效模式，8.0/10。</p>
+</div>
+<div class="paper">
+<h3>8🌟 ReFrame: Elastic Expert-KV Memory Sharing for Mixture-of-Experts Serving</h3>
+<p><strong>作者</strong>: Bo Liu, Zhaozong Wang, Yu Zhang, Pengfei Gao, Yupeng Wei, Yongping Zhang</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41967">2612.41967</a></p>
+<p><strong>分类</strong>: cs.AI</p>
+<p><strong>核心创新</strong>: 在 GPU 显存受限的大型 MoE 服务系统中，专家权重与 KV 状态争夺容量，而多数现有系统在二者间静态切分显存。由于每个 token 只激活部分驻留专家，大量专家显存处于闲置。静态切分使这部分闲置显存无法被 KV cache 利用，导致请求等待 KV 容量、降低整体显存效率。提出服务运行时 ReFrame 在专家与 KV 间动态共享显存。</p>
+<p><strong>评分理由</strong>: 瞄准 MoE 服务中「专家显存闲置 vs KV 不够用」这一具体错配，动态共享是清晰的系统层改进，8.0/10。</p>
+</div>
+<div class="paper">
+<h3>9🌟 CacheWhisper: Efficient Latent Communication for Multi-LLM Collaboration via Cache Sketch Sharing</h3>
+<p><strong>作者</strong>: Yibin Wang, Hongcheng Li, Xiaoyan Gu, Rong Yin, Yanwei Liu, Weiping Wang</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41954">2612.41954</a></p>
+<p><strong>分类</strong>: cs.AI</p>
+<p><strong>核心创新</strong>: 多 LLM 协作依赖文本通信，存在解码延迟、语义损失与上下文开销增长。近期 cache 级潜在协作通过共享 KV cache 作为模型间通信接口实现更丰富的语义迁移，但需传输随上下文长度与模型架构扩展的大型分层 cache 状态，开销巨大。提出 CacheWhisper 通过共享紧凑 cache sketch 实现高效潜在通信。</p>
+<p><strong>评分理由</strong>: 把多 LLM 潜在通信的瓶颈从「传整条 KV」降到「传 sketch」，是对 cache 级协作范式的实用压缩，7.9/10。</p>
+</div>
+<div class="paper">
+<h3>10🌟 Don't Lose the Reference: Preserving Visual Grounding under Token Compression</h3>
+<p><strong>作者</strong>: Erqi Fang, Xiaoyu Zhang, Hongming Liang, Jiaqi Liu, Junzhi Liu, Xuhang Chen et al.</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41930">2612.41930</a></p>
+<p><strong>分类</strong>: cs.CV</p>
+<p><strong>核心创新</strong>: 免训练视觉 token 压缩在 VQA 上能保留 VLM 大部分精度，但在视觉定位上损失远大。本文把这一缺口追溯到 box 的预测方式：box 是目标相对图像原点的位置，在旋转位置编码下原点恰好通过三条通道到达预测——其他视觉 token 的位置 id、图像周边 token 的位置 id、视觉特征；而压缩只能移除其中第一条。据此设计原点归因探针。</p>
+<p><strong>评分理由</strong>: 用「原点经三条通道到达预测」这一精确机理定位压缩为何只伤定位不伤 VQA，机理清晰、诊断工具具体，7.9/10。</p>
+</div>
+<div class="paper">
+<h3>11🌟 Hierarchical Causal Distillation: Selecting Sufficient Causal Supervision</h3>
+<p><strong>作者</strong>: Jacqueline C. K. Lam, Victor O. K. Li, Yang Han, Tingyu Mo, Jon Crowcroft</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41933">2612.41933</a></p>
+<p><strong>分类</strong>: cs.LG</p>
+<p><strong>核心创新</strong>: 蒸馏 LLM 需选择让更小学生保留教师计算的哪些方面：学生可匹配教师答案却在中间值变化时做出不同响应。提出分层因果蒸馏 HCD 选择能保留教师响应的监督，在不同答案、推理程序、其电路与内部状态的监督组合上训练学生，所有候选面对相同干预要求，并在满足要求者中用统一因果最小描述长度进行选择。</p>
+<p><strong>评分理由</strong>: 署名含 Jon Crowcroft；把蒸馏监督选择形式化为「在干预要求下选充分因果监督」，因果视角有新意，7.8/10。</p>
+</div>
+<div class="paper">
+<h3>12🌟 How Programmable Is a Neural Network? A Theory of Sparse Weight Editing</h3>
+<p><strong>作者</strong>: Zixi Wang, Houru Jiang</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41978">2612.41978</a></p>
+<p><strong>分类</strong>: cs.LG</p>
+<p><strong>核心创新</strong>: 两个网络可做出完全相同的预测，却在「单次权重改动能达成什么」上截然不同。比较重参数化前后最优的 k 次写入，在固定更新规模与受保护行为允许变化量的条件下：增益取决于这些写入能共同触及多少原始权重。给出 grouped-query attention 的紧界，并用正定特征 Gram 矩阵求解单权重向量的逆问题。附 Lean 4 形式化。</p>
+<p><strong>评分理由</strong>: 把「预测等价但可编辑性不同」这一现象理论化为稀疏权重编辑的可编程性界，含 Lean 4 形式化严谨，7.7/10。</p>
+</div>
+
+    </section>
+
+    <section>
+      <h2>🔥 GitHub Trending <span style="font-size:0.7em;color:#888">(按当日新增 Star)</span></h2>
+<div class="repo"><span class="stars">🔥 +2,232 (⭐128,817)</span><a href="https://github.com/Panniantong/Agent-Reach">Panniantong/Agent-Reach</a><span>Python</span><p>给 AI agent「看整个互联网」的眼睛：一个 CLI 读/搜 Twitter/Reddit/YouTube/GitHub/B站/小红书，零 API 费</p></div>
+<div class="repo"><span class="stars">🔥 +1,853 (⭐22,794)</span><a href="https://github.com/Thysrael/Horizon">Thysrael/Horizon</a><span>Python</span><p>用 AI 构建你专属的新闻雷达，降噪增信，生成每日简报</p></div>
+<div class="repo"><span class="stars">🔥 +1,546 (⭐28,447)</span><a href="https://github.com/BitterSecurity/Decepticon">BitterSecurity/Decepticon</a><span>Python</span><p>面向红队的自主渗透测试/攻击 Agent</p></div>
+<div class="repo"><span class="stars">🔥 +1,492 (⭐11,057)</span><a href="https://github.com/0x0funky/agent-sprite-forge">0x0funky/agent-sprite-forge</a><span>Python</span><p>把请求变成 2D 游戏美术的 agent skills：角色/动作/地图乃至可在浏览器游玩的整款游戏</p></div>
+<div class="repo"><span class="stars">🔥 +1,071 (⭐88,445)</span><a href="https://github.com/opendatalab/MinerU">opendatalab/MinerU</a><span>Python</span><p>把 PDF/Office 等复杂文档转成 LLM-ready 的 markdown/JSON，供 Agentic 工作流使用</p></div>
+<div class="repo"><span class="stars">🔥 +920 (⭐2,685)</span><a href="https://github.com/lusor-ai/lusor">lusor-ai/lusor</a><span>TypeScript</span><p>把 agent 带到移动端：在云端规模化部署真实 iPhone/Android 设备</p></div>
+<div class="repo"><span class="stars">🔥 +910 (⭐9,008)</span><a href="https://github.com/sergebulaev/linkedin-skills">sergebulaev/linkedin-skills</a><span>Python</span><p>12 个 Claude Code/Codex skill，写拟人 LinkedIn 帖子、评论、信息流分析</p></div>
+<div class="repo"><span class="stars">🔥 +841 (⭐3,854)</span><a href="https://github.com/thisnick/agent-wechat">thisnick/agent-wechat</a><span>Rust</span><p>开源微信客户端替代品，支持桌面/CLI/API/AI agent（OpenClaw）</p></div>
+<div class="repo"><span class="stars">🔥 +680 (⭐8,750)</span><a href="https://github.com/NVIDIA/warp">NVIDIA/warp</a><span>Python</span><p>NVIDIA GPU 加速的仿真/机器人/机器学习 Python 框架</p></div>
+<div class="repo"><span class="stars">🔥 +605 (⭐16,607)</span><a href="https://github.com/google/or-tools">google/or-tools</a><span>C++</span><p>Google 运筹学/优化工具集（AI 求解器基础设施）</p></div>
+
+    </section>
+
+    <footer>
+      <p>生成时间 2026-12-29 ·
+        <a href="https://yenanjing.github.io/ai-briefings/">← 返回全部简报</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

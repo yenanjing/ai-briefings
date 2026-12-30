@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Briefing - 2026-12-30</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 40px; padding: 40px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; color: white; }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    header .date { font-size: 1.2em; opacity: 0.9; }
+    header .stats { margin-top: 15px; font-size: 0.95em; opacity: 0.85; }
+    section { margin-bottom: 40px; }
+    h2 { font-size: 1.5em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; color: #1a1a2e; }
+    .paper { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .paper h3 { color: #1a1a2e; margin-bottom: 12px; font-size: 1.1em; }
+    .paper p { margin-bottom: 6px; font-size: 0.92em; color: #4a4a5a; }
+    .paper a { color: #667eea; text-decoration: none; }
+    .paper a:hover { text-decoration: underline; }
+    .repo { background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .repo a { color: #667eea; text-decoration: none; font-size: 1.05em; }
+    .repo .stars { color: #f39c12; font-weight: bold; }
+    .repo p { width: 100%; color: #4a4a5a; font-size: 0.9em; margin-top: 4px; }
+    footer { text-align: center; margin-top: 40px; padding: 20px; color: #888; font-size: 0.9em; }
+    footer a { color: #667eea; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🤖 AI Research Briefing</h1>
+      <div class="date">2026-12-30</div>
+      <div class="stats">12 篇论文 · 10 个 GitHub Trending 项目 · arXiv L1</div>
+    </header>
+
+    <section>
+      <h2>📝 论文精选</h2>
+<div class="paper">
+<h3>9.0🌟 Scaling General Architectures and Optimizers with Automatic Parameterization</h3>
+<p><strong>作者</strong>: Shikai Qiu, Martin Marek, Zixi Chen, Andres Potapczynski, Andrew Gordon Wilson</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46437">2612.46437</a></p>
+<p><strong>分类</strong>: cs.LG</p>
+<p><strong>核心创新</strong>: 网络超参（初始化、学习率等）应如何随宽度、深度、上下文长度、batch size 缩放？现有答案各自针对特定架构/优化器/缩放轴推导（μP 对宽度、Depth-μP/CompleteP 对深度、SDE 对 batch）。本文提出单一原则「训练程序在规模增大时趋近仍是同一程序的极限」，要求最大平衡（maximal balance，非线性指令输入的任何贡献都不趋于可忽略），据此发展自动参数化 AutoP，把原则转为对所有超参指数的不等式并自动求解。它复现 μP、深度缩放与 SDE batch 规则，并为原本无公认缩放规则的情形找到新规则，自动对 HuggingFace Transformers 全部 35 个 Flax 模型族各求出唯一缩放规则，最优学习率可跨宽度与 17 个优化器迁移。</p>
+<p><strong>评分理由</strong>: 署名含 Andrew Gordon Wilson（知名贝叶斯深度学习/参数化学者）；把「像自动微分取代手工求导一样取代手工推导缩放规则」作为目标，统一框架 + 全模型族自动求解，理论与实用价值俱佳，9.0/10。</p>
+</div>
+<div class="paper">
+<h3>8.9🌟 Delete-to-Deceive: Weaponizing Prompt Injection Sanitizers in LLM Agents</h3>
+<p><strong>作者</strong>: Weixian Deng, Zhiwei Xu, Xiaolin Peng, Tian Qiu, Jiabao Gao, Zirui Li et al.</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46389">2612.46389</a></p>
+<p><strong>分类</strong>: cs.CR</p>
+<p><strong>核心创新</strong>: detect-then-remove 防御通过从不可信工具输出中剥离可疑片段来保护 LLM agent 免受间接提示注入，但这些片段也可能包含任务必需的事实。本文揭示这种重叠使「清洗」变成攻击者可控的删除原语：自适应攻击者在无法直接篡改的值旁放置温和触发器，当 sanitizer 把两者一并删除时，agent 要么采用被动替代值（完整性破坏）要么中止任务（可用性失败）。形式化为 removal hijacking 并开发免梯度自动化管线 D2D，跨 5 个 agent、7 种防御、4 套 AgentDojo，140 个设置中至少一半在开启防御后错误动作率或任务未完成率上升 ≥72pp；更严的检测反而让 removal hijacking 更有效（旅行任务注入降到 0% 但目录任务劫持升到 100%）。</p>
+<p><strong>评分理由</strong>: 攻击面视角新颖：不绕过防御而是把防御本身武器化，揭示「更严检测更危险」的反直觉结论，实验矩阵完整、机理（替代值存活 + 写风险双轴）清晰，8.9/10。</p>
+</div>
+<div class="paper">
+<h3>8.8🌟 Continual Self-Improvement for Personal Agents</h3>
+<p><strong>机构</strong>: 阿里巴巴（ModelScope 魔搭社区）</p>
+<p><strong>作者</strong>: Junming Liu, Zhicheng Zhang, Gongsheng Li, Yuze Zhao, Yingda Chen</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46397">2612.46397</a></p>
+<p><strong>代码</strong>: <a href="https://github.com/modelscope/twinkle">github.com/modelscope/twinkle</a></p>
+<p><strong>分类</strong>: cs.AI</p>
+<p><strong>核心创新</strong>: RLVR 已解锁 LLM 强推理与工具使用，但把递归自改进（RSI）带到个人 agent 仍受限于「在不高侵蚀通用能力前提下编写用户特定任务与验证器」的成本。提出开源的 data-free agentic RSI 框架：单一共享策略在隔离、带工具的可执行环境中同时充当提议者与求解者。为防止自主探索坍缩到熟悉主题（知识偏好），引入基于知识树的覆盖导向课程初始化、局部嵌入空间种子采样与用户上下文，并配实验性参数化记忆模块 Memory Pendant（经学习的 token 级路由耦合）。无需人工整理的问题集，自进化 Qwen3 三个规模在十个推理/知识/编码基准均值均提升，4B 全部十项提升、平均 +1.73pp；跨 100 用户各自历史微调平均配对增益 +3.33pp。</p>
+<p><strong>评分理由</strong>: 从 GitHub org modelscope 核实为阿里巴巴 ModelScope 魔搭社区，开源可复现；直面个人 agent RSI 的「任务/验证器编写成本 + 知识偏好坍缩」两大真实障碍，data-free + 覆盖导向课程设计扎实，8.8/10。</p>
+</div>
+<div class="paper">
+<h3>8.5🌟 Recursive Self-Improvement for Chip Design: From AI-Assisted EDA Toward the Compute Flywheel</h3>
+<p><strong>作者</strong>: Biao Shi, Zhongxin Huang, Xing Zhang, Ke Sun, Chao Gao, Fengshuo Bai et al.</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46393">2612.46393</a></p>
+<p><strong>分类</strong>: cs.AI</p>
+<p><strong>核心创新</strong>: AI 扩展需要更强更节能的芯片，而先进节点下硬件复杂度、全流程验证与昂贵不可逆的 tape-out 挤压工程能力，推动从 AI 辅助 EDA 走向递归自改进（RSI）——设计 agent 能修改支配其从反馈中学习的机制。本综述区分进化/自改进/递归，从自复制自动机追溯到改写自身代码的 agent，按元级改进过程是否自身进化形式化弱/强 RSI，提出芯片设计自动化六级（L0-L5，L5 可改策略/工作流/工具/代码/记忆并跨任务保留），比较八个应用域识别利于 RSI 的四个环境因素，并映射学术与工业系统：一阶环（精炼设计产物）已较成熟、弱二阶环正在出现、强二阶 RSI 仍是需更强模型与受保护验证边界的开放目标。</p>
+<p><strong>评分理由</strong>: 把 RSI 这一前沿概念严谨地落到芯片设计这一有客观可复现工程反馈的物理域，六级分层 + 四环境因素框架清晰，「compute flywheel」愿景有说服力，综述完成度高，8.5/10。</p>
+</div>
+<div class="paper">
+<h3>8.4🌟 RelaySpec: Adapting Frozen Speculative Drafters With Linear Maps</h3>
+<p><strong>作者</strong>: Aryama V Murthy, Yashas Kotre, Mukund Hebbar, Maneesh Kumar Singh, Priyesh Shukla</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46444">2612.46444</a></p>
+<p><strong>分类</strong>: cs.LG</p>
+<p><strong>核心创新</strong>: 投机解码用轻量 drafter 提议 token、目标模型并行验证来加速推理。高性能 drafter 常条件于目标模型的中间特征，但这种耦合使目标更换时 drafter 难以复用——LoRA 会平移这些特征、更换目标甚至改变其维度。提出 RelaySpec：保持 drafter transformer 冻结，学习新目标特征的线性变换来适配。Qwen3-4B drafter 迁到 8B 达原生吞吐 94-100%，反向 88-97%；混数据一次拟合在 Spec-Bench 达 99.4%，跨族 Qwen3-4B→Llama3.1-8B 比自回归快 1.83×；vLLM 中一个冻结 drafter 同时服务三个目标达 2.91-3.83×；用数千条目标轨迹替代从头训 DFlash 所需约 80 万样本。</p>
+<p><strong>评分理由</strong>: 瞄准「drafter 与目标耦合导致无法复用」这一具体工程痛点，冻结 drafter + 线性映射的解法轻量且在 vLLM 真实服务中验证，替代重训的性价比清晰，8.4/10。</p>
+</div>
+<div class="paper">
+<h3>8.4🌟 VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout</h3>
+<p><strong>作者</strong>: Kuang Wang, Yunxin Li, Zhaokai Sun, Zhenyu Liu, Yitian Rong, Longteng Zhao et al.</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46430">2612.46430</a></p>
+<p><strong>分类</strong>: cs.CV</p>
+<p><strong>核心创新</strong>: 多模态助手正走向全双工、全息交互（同时看/听/说），但捕捉持续语音与演化视觉场景间连续对齐的大规模开源数据集仍稀缺。提出 VisualFD 框架从真实视频合成音视频全双工对话：从 170 万源视频筛选适合持续交互者，用 62 万用户人设构建角色分层视觉上下文，Streaming Causal Vision-Speech Rollout 把上下文与合成语音时序结合使对话与视频展开同步。产出 VisualFD-27k：2.73 万小时、近 60 万对话、基于 30 万真实视频、中英均衡；80.8% 对话含视觉事件打断/话中自改，95.5% 打断有视觉锚定。微调 MiniCPM-o 4.5 后意图跟踪 70%→81%、实时自改成功率 8.16%→15.31%，并在四个流式视频基准跨任务泛化（OVO-Bench +16.89%）。</p>
+<p><strong>评分理由</strong>: 补齐「全双工音视频对话」这一大规模开源数据空白，27k 小时规模 + 流式因果 rollout 的构造方法 + 配套基准，数据与评测双重贡献，8.4/10。</p>
+</div>
+<div class="paper">
+<h3>8.3🌟 Steering or Storing? Hijacking Latent Thoughts to Test How We Interpret Them</h3>
+<p><strong>作者</strong>: Matan Ashuach, Stefano Recanatesi</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46372">2612.46372</a></p>
+<p><strong>分类</strong>: cs.CL</p>
+<p><strong>核心创新</strong>: 可解释性方法找到被信任用于解释、监控、编辑模型的隐状态子空间。领先的分布式对齐搜索（DAS）用同一操作来发现并检验子空间：在输入间交换其内容并检查答案是否如期改变。但一个只「操控」答案的子空间，可以和一个真正「存储」我们读入的中间值的子空间一样通过该检验。本文把控制与取值分开检验：控制用对抗攻击（寻求产生指定答案的最小编辑、从不接触子空间），取值把子空间内容搬入无关问题看模型是否用它计算。在三个隐状态推理的小模型上，攻击把 1.8-3.6 倍的编辑放进 DAS 子空间且所需编辑更小，故其控制是真实的；但取值仅在 GPT-2 Coconut 常能延续，另两个模型很少——两个从不相见的程序竟会对一个很少承载所读值的子空间达成一致。</p>
+<p><strong>评分理由</strong>: 直击可解释性方法学的要害：通过「检验通过 ≠ 真的存储该值」区分 control 与 value，对 DAS 等主流方法的解释力提出严肃质疑，概念清晰、实验针对性强，8.3/10。</p>
+</div>
+<div class="paper">
+<h3>8.2🌟 The NSGA-II Struggles to Approximate Pareto Fronts Beyond Two Objectives</h3>
+<p><strong>作者</strong>: Jialin Tu, Weijie Zheng, Benjamin Doerr</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46421">2612.46421</a></p>
+<p><strong>分类</strong>: cs.NE</p>
+<p><strong>核心创新</strong>: NSGA-II 是最广泛使用的多目标进化算法之一。已有理论研究揭示其在超过两目标时难以覆盖整个 Pareto 前沿，但这不必然意味着在求「好的近似」上也困难——后者在实践中更相关，而现有 MOEA 近似能力理论研究一直聚焦双目标。本文在 OneMinMax 基准的三目标及以上简单版本上证明：即便只求好的近似，困难依然存在。对广泛的种群规模、无论合并父代与子代种群，原始与 sequential 生存选择都以高概率产出加性近似误差渐近大于同种群规模可达最优误差的种群；即便种群规模是 Pareto 前沿大小的任意大常数倍，加性近似误差仍以高概率超过任意固定常数。正面地，在特定设定下为使用真实 crowding distance 的 NSGA-II 建立了近似保证。</p>
+<p><strong>评分理由</strong>: 署名含 Benjamin Doerr（进化计算理论权威）；把 NSGA-II 的失效从「覆盖整个前沿」推进到实践中更相关的「连好近似都难」，负界 + 正面保证兼备，理论严谨，8.2/10。</p>
+</div>
+<div class="paper">
+<h3>8.2🌟 Where Should Capacity Go? Rethinking Channel Pruning in Mixture-of-Experts Language Models</h3>
+<p><strong>作者</strong>: Xinpei Gao</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46404">2612.46404</a></p>
+<p><strong>分类</strong>: cs.LG</p>
+<p><strong>核心创新</strong>: 专家内通道剪枝在保留预训练路由器与全部专家的同时降低 MoE 的显存与每 token 计算，但现有方法常采用统一专家宽度或把容量分配与校准统计耦合。提出 HARP 框架把容量分配与通道选择解耦以保跨任务性能：免校准的分层容量分配器（HCA）从预训练权重集中度推导层与专家优先级，在精确全局预算下分配三档硬件对齐宽度；兼容现有通道打分器并支持 GPU 高效分组矩阵乘。跨三个 MoE、八基准，50% 剪枝下用 HCA 替代均匀分配使平均保留性能提升 9.2-15.9pp；单张 H20 节省 27-30 GiB 并带来 1.13-1.26× prefill 加速。</p>
+<p><strong>评分理由</strong>: 定位「容量该往哪放」这一被均匀分配掩盖的核心问题，免校准 + 精确全局预算 + 硬件对齐三档宽度的设计务实，系统收益实测清晰，8.2/10。</p>
+</div>
+<div class="paper">
+<h3>8.1🌟 Reference-State Decoupling Regeneration for Restoring Image Editability</h3>
+<p><strong>作者</strong>: Xiaojing Chen, Lei Yu, Hui Zhang, Xu Zhao, Wan Jiang</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46415">2612.46415</a></p>
+<p><strong>代码</strong>: <a href="https://github.com/Limes-Lab/RSDR">github.com/Limes-Lab/RSDR</a></p>
+<p><strong>分类</strong>: cs.CV</p>
+<p><strong>核心创新</strong>: 保护性扰动在视觉上接近干净图像却严重破坏下游图像编辑。现有扩散净化方法通常从加噪的保护图像初始化生成，使图像内容与保护扰动一起进入初始生成态；更强加噪虽抑制扰动却也丢弃忠实编辑所需内容。本文区分保护图像的两个角色——状态初始化（直接把保护像素引入生成态）与参考条件化（提供图像信息引导生成），诊断实验表明逐步降低保护图像对初始态的贡献可在保持重建保真下提升可编辑性恢复，独立初始化 Recovery 最高。据此提出 RSDR：保留保护图像为固定参考、而从独立高斯噪声初始化演化像素态，经轻量接口用时间相关参考特征引导状态轨迹，四种保护方法上一致优于基线。</p>
+<p><strong>评分理由</strong>: 开源可复现；用「参考条件化 vs 状态初始化」这一角色拆分精确定位净化为何伤编辑性，解法简洁有效，8.1/10。</p>
+</div>
+<div class="paper">
+<h3>8.0🌟 SPOF-Bench: Matched-Budget Evaluation of Multi-Hop Fourth-Party Risk Across LLM Agents and System-1 Decision Models</h3>
+<p><strong>作者</strong>: Zidan Zhu</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46406">2612.46406</a></p>
+<p><strong>分类</strong>: cs.CL</p>
+<p><strong>核心创新</strong>: 企业风险 agent 在名义冗余的供应商共享未观测上游组件时会发生相关联的连锁中断。多数多周期基准用单一终局分数汇总轨迹，且把工具调用 LLM 与单遍 System-1 决策模型分开评测。提出 SPOF-Bench：一个开放的确定性承保基准，隐藏二/三跳供应商图、上游核心退化、供应商中程在不披露新目标的情况下重新接线；用键控 SHA-256 状态分叉、14 项反捷径检查、固定清算蒙特卡洛 Run-off 估值（离线重放差异 0.000000），在相同探测预算下评测 10 个工具调用 LLM、11 个 System-1 决策模型与经典预算化贝叶斯隐马尔可夫滤波器。64 个配对世界中前沿 LLM 的 Trap Selectivity 几乎相同却因承保姿态与主动退出纪律在均值净财富相差 21.88 万模拟美元；预算化贝叶斯滤波器胜过规则启发式与 11 个交互式 System-1 中的 9 个。</p>
+<p><strong>评分理由</strong>: 提出「第四方风险 + 跨 LLM agent 与 System-1 模型同预算评测」这一此前缺失的评测维度，确定性可复现（零重放差异）设计严谨，揭示 LLM 间选择性相近而财富差异来自姿态，8.0/10。</p>
+</div>
+<div class="paper">
+<h3>8.0🌟 Evaluation of post hoc explanations: fusing fidelity, explainability and robustness</h3>
+<p><strong>作者</strong>: Mehdi Borjkhani, Hadi Borjkhani, Paolo Giudici</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46405">2612.46405</a></p>
+<p><strong>分类</strong>: stat.ML</p>
+<p><strong>核心创新</strong>: 事后解释方法通常在单一无需真值的准则上比较，而在某一准则上最优的方法往往在另一准则上并非最优。提出多准则评估，在一个基于秩的尺度上同时度量对真实解释的保真度、可解释性与鲁棒性（AURGA/AURGE/AURGR），并用均值-方差有效前沿（如 Markowitz 组合理论）比较三准则的所有加权。应用于欧盟 AI 法案下的高风险用途信用评分：六模型 × 七种解释方法，三准则仅弱相关、单准则最优者仅在 19-50% 情形同时是等权组合最优；interventional SHAP 最忠实、LIME 最鲁棒、KernelSHAP 从不在有效前沿上。结论在 0.2-5 标准差噪声下成立。</p>
+<p><strong>评分理由</strong>: 把解释方法的评估从单准则升级为带有效前沿的多准则融合，并在 EU AI Act 高风险场景落地，方法论清晰、结论（KernelSHAP 从不有效等）有冲击力，8.0/10。</p>
+</div>
+
+    </section>
+
+    <section>
+      <h2>🔥 GitHub Trending <span style="font-size:0.7em;color:#888">(按当日新增 Star)</span></h2>
+<div class="repo"><span class="stars">🔥 +2,508 (⭐30,598)</span><a href="https://github.com/BitterSecurity/Decepticon">BitterSecurity/Decepticon</a><span>Python</span><p>面向红队的自主渗透测试/攻击 Agent</p></div>
+<div class="repo"><span class="stars">🔥 +2,086 (⭐13,334)</span><a href="https://github.com/0x0funky/agent-sprite-forge">0x0funky/agent-sprite-forge</a><span>Python</span><p>把请求变成 2D 游戏美术的 agent skills：角色/动作/地图乃至可在浏览器游玩的整款游戏</p></div>
+<div class="repo"><span class="stars">🔥 +1,877 (⭐5,289)</span><a href="https://github.com/thisnick/agent-wechat">thisnick/agent-wechat</a><span>Rust</span><p>开源微信客户端替代品，支持桌面/CLI/API/AI agent（OpenClaw）</p></div>
+<div class="repo"><span class="stars">🔥 +1,676 (⭐130,455)</span><a href="https://github.com/Panniantong/Agent-Reach">Panniantong/Agent-Reach</a><span>Python</span><p>给 AI agent「看整个互联网」的眼睛：一个 CLI 读/搜 Twitter/Reddit/YouTube/GitHub/B站/小红书，零 API 费</p></div>
+<div class="repo"><span class="stars">🔥 +1,197 (⭐23,942)</span><a href="https://github.com/Thysrael/Horizon">Thysrael/Horizon</a><span>Python</span><p>用 AI 构建你专属的新闻雷达，降噪增信，生成每日简报</p></div>
+<div class="repo"><span class="stars">🔥 +1,134 (⭐361,022)</span><a href="https://github.com/mattpocock/skills">mattpocock/skills</a><span>Shell</span><p>Matt Pocock 开源的「真工程师」AI 编码 skills，直接来自其 .agents 目录</p></div>
+<div class="repo"><span class="stars">🔥 +692 (⭐17,742)</span><a href="https://github.com/HeyPuter/everything">HeyPuter/everything</a><span>JavaScript</span><p>从零重建并开源「世界软件」（everything）</p></div>
+<div class="repo"><span class="stars">🔥 +561 (⭐133,146)</span><a href="https://github.com/pbakaus/impeccable">pbakaus/impeccable</a><span>Rust</span><p>给编码 agent 的设计词汇表，用更精致更大胆的取向来引导生成</p></div>
+<div class="repo"><span class="stars">🔥 +390 (⭐277,594)</span><a href="https://github.com/NousResearch/hermes-agent">NousResearch/hermes-agent</a><span>Python</span><p>Nous Research 的「与你一起成长」的 agent</p></div>
+<div class="repo"><span class="stars">🔥 +295 (⭐8,014)</span><a href="https://github.com/shinyobjectz/raea">shinyobjectz/raea</a><span>TypeScript</span><p>Render Anything Engine：告诉 AI 做什么，生成视频/动效/3D 等多种内容</p></div>
+
+    </section>
+
+    <footer>
+      <p>生成时间 2026-12-30 ·
+        <a href="https://yenanjing.github.io/ai-briefings/">← 返回全部简报</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

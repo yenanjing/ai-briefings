@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Briefing - 2026-12-31</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 40px; padding: 40px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; color: white; }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    header .date { font-size: 1.2em; opacity: 0.9; }
+    header .stats { margin-top: 15px; font-size: 0.95em; opacity: 0.85; }
+    section { margin-bottom: 40px; }
+    h2 { font-size: 1.5em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; color: #1a1a2e; }
+    .paper { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .paper h3 { color: #1a1a2e; margin-bottom: 12px; font-size: 1.1em; }
+    .paper p { margin-bottom: 6px; font-size: 0.92em; color: #4a4a5a; }
+    .paper a { color: #667eea; text-decoration: none; }
+    .paper a:hover { text-decoration: underline; }
+    .repo { background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .repo a { color: #667eea; text-decoration: none; font-size: 1.05em; }
+    .repo .stars { color: #f39c12; font-weight: bold; }
+    .repo p { width: 100%; color: #4a4a5a; font-size: 0.9em; margin-top: 4px; }
+    footer { text-align: center; margin-top: 40px; padding: 20px; color: #888; font-size: 0.9em; }
+    footer a { color: #667eea; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🤖 AI Research Briefing</h1>
+      <div class="date">2026-12-31</div>
+      <div class="stats">12 篇论文 · 10 个 GitHub Trending 项目 · arXiv L1</div>
+    </header>
+
+    <section>
+      <h2>📝 论文精选</h2>
+<div class="paper">
+<h3>8.8🌟 SQLAct: SQL as the Action Space for Web Agents</h3>
+<p><strong>作者</strong>: Renjie Liu, Jinkun Lin, Ding Ding, Zhuohan Gu, Jinyang Li, Michael Cafarella, Samuel Madden</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47759">2612.47759</a></p>
+<p><strong>代码</strong>: <a href="https://github.com/Liu-rj/SQLAct">github.com/Liu-rj/SQLAct</a></p>
+<p><strong>分类</strong>: cs.AI, cs.DB</p>
+<p><strong>核心创新</strong>: LLM web agent 现有动作空间（UI 操作/代码/站点专用工具/编译程序）无法同时做到「表达力强」与「简洁」。核心洞察：多数网站背后是数据库，网站任务可表示为 SQL 语句。SQLAct 把网站建模为由 table spec 定义的「虚拟 web 表」，将 SQL 操作绑定到网站行为（由 builder agent 每站一次性生成）；运行时 agent 循环里唯一动作就是一条 SQL，由 web SQL 引擎在真实网站上执行并做谓词下推、排序下推、增量重放等查询优化。在 WebArena + WebChoreArena 全部 1,344 任务、5 个 LLM 上，SQLAct 构造出成功率-成本-延迟的新 Pareto 前沿：每个模型都取得两基准最高成功率，成功率最高领先强基线 5.2pp，同时快 2.5-3×、成本低至 1/5。</p>
+<p><strong>评分理由</strong>: 署名含 Michael Cafarella / Samuel Madden（知名数据库与信息系统学者）；把 web agent 动作空间重构为 SQL 这一洞察既优雅又实用，全基准 Pareto 前沿 + 开源可复现，8.8/10 + 开源 🌟。</p>
+</div>
+<div class="paper">
+<h3>8.5🌟 From A to (A | s): State-Conditioned Optimization Algorithm Design with Large Language Models</h3>
+<p><strong>作者</strong>: Hao Guo, Wenjie Qiu, Yue-Jiao Gong, Jianfeng Wang, Qingfu Zhang</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47763">2612.47763</a></p>
+<p><strong>分类</strong>: cs.AI</p>
+<p><strong>核心创新</strong>: LLM 自动算法设计现有工作搜索的是无条件算法 A，而非能随优化状态 s 演化自适应的状态条件算法策略，固定单体求解器对陌生地形/维度/更紧预算适应性有限。提出 Meta² 双层框架，共同学习一个紧凑搜索算子库与一个状态条件算法设计策略，把 LLM 上移一层——从设计单个求解器升级为演化「算法设计空间」本身，让策略在其中学习选择算子、分配预算、调参。单个训练好的策略可为每个问题实例定制算法并随优化状态演化而调整，共享黑板在算子切换间保持搜索连续性。在全部测试套件（含两个零样本迁移基准）的 19 个方法中取得最高平均分，测试时每任务平均仅 0.31s。</p>
+<p><strong>评分理由</strong>: 署名含 Qingfu Zhang / Yue-Jiao Gong（演化计算与优化算法设计知名学者）；「把 LLM 从设计求解器上移到演化设计空间」这一层级跃迁是概念性创新，零样本迁移 + 亚秒级测试开销实证扎实，8.5/10。</p>
+</div>
+<div class="paper">
+<h3>8.4🌟 SingVL-S1: Unified Multimodal Decision Models with Efficient Shared-Prefix Parallel Inference</h3>
+<p><strong>作者</strong>: SingVL Team</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47735">2612.47735</a></p>
+<p><strong>分类</strong>: cs.AI, cs.CL, cs.LG</p>
+<p><strong>核心创新</strong>: 大多模态模型擅长开放式生成，但用自回归解码做高频结构化决策效率低。提出开源 4B/27B 多模态决策模型家族 SingVL-S1，把 Choice/Noul/Score 统一为单 token 预测。训练上策展 920 万文本 + 550 万多模态样本，递归数据改进迭代精炼，采用 sample-train-merge 范式 + 两阶段注意力训练 + 专家合并，把文本推理与视觉理解融进单一模型。推理时单问题用全双向注意力保准确率，多共享前缀问题切换 RI-Mask 并行执行（逻辑位置对齐 + 分支状态隔离）一次前向回答多问。4B 在 Decision Index Full 达 Text 59.35 / Vision 71.18 超 4B 视觉基线 3.3pp，五个外部公开基准第一（均分 78.47）；RI-Mask 把 10 问共享前缀的中位本地 API 延迟从 2,452ms 降到 1,061ms，较 prefix-cached batching 提速 2.31×、较串行 9.13×。</p>
+<p><strong>评分理由</strong>: 开源 4B/27B 双规模、把「双向决策准确率 vs 共享前缀效率」的权衡用 RI-Mask 巧妙化解，数据规模 + 提速实证俱佳，8.4/10。</p>
+</div>
+<div class="paper">
+<h3>8.3🌟 DofiAvatar: Towards Cost-Efficient and Deployable Real-Time Avatar Generation</h3>
+<p><strong>作者</strong>: Xulu Zhang, Yuanhang Li, Taiheng Zhang, Shujie Luo, Huaxin Zhang, Yizhen Shao et al.</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47762">2612.47762</a></p>
+<p><strong>分类</strong>: cs.CV</p>
+<p><strong>核心创新</strong>: avatar 生成在视觉质量与运动控制上已进步，但实时部署算力昂贵。提出多模态框架 DofiAvatar，兼顾生成质量与低部署成本：支持音频驱动动画与文本引导运动，覆盖真人/虚拟角色/动物，离线用 4 步 14B 模型、实时流式用 5B 模型。训练管线结合策展数据、渐进微调、偏好优化后再蒸馏；流式生成用 Diffusion Forcing 适配 + Rolling Forcing 蒸馏实现带自生成历史的少步生成，并在华为昇腾加速器上做硬件特定训练与推理优化。单张昇腾 910B4 上，DofiAvatar-5B 以 24 FPS、实时因子 0.85 生成 832×480 视频，估算成本每视频分钟 $0.005，比所评实时配置低 6-34 倍。</p>
+<p><strong>评分理由</strong>: 直击实时 avatar「部署成本」这一落地瓶颈，Diffusion Forcing + Rolling Forcing 蒸馏 + 昇腾软硬协同的工程完成度高，成本优势量化清晰，8.3/10。</p>
+</div>
+<div class="paper">
+<h3>8.3🌟 P⁴Bench: Proof-Carrying, Publicly Verifiable, and Privacy-Preserving LLM Evaluation via Zero-Knowledge Proofs</h3>
+<p><strong>作者</strong>: Enhan Zhao, Yuanrui Zhang, Zhang Zhang, Wei Wu, Di He</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47714">2612.47714</a></p>
+<p><strong>分类</strong>: cs.CR, cs.AI</p>
+<p><strong>核心创新</strong>: 公开数学基准常发布可复用解（数据污染风险），私有基准则要信任中心裁判同时掌握答案与分数——公开可审计与答案保护两难。提出 P⁴Bench 证明携带、公开可验证、隐私保护框架，把「检验一个构造」与「公开它」分离：每个任务发布题面、算术验证电路与评分规则，求解者发布签名的 Groth16 证明（可选认证分级边界）供公开审计，harness 强制解码策略。86 个 Circom 验证电路（51 可解 + 35 开放前沿）、7 个模型上，128k 可解准确率跨 2.0%-84.3%（开放 0/35），而对固定输出的 256k 事后重评分会反转前两名。验证轻量：每次签名提交 1,086B、0.25s 验证，141 个模型证明 10.1s 全部审计完。</p>
+<p><strong>评分理由</strong>: 署名含 Di He；用 ZK 证明把 LLM 评测升级为「可公开审计又不泄答案」，直挂数据污染与中心裁判信任两大痛点，密码学工程完成度高，8.3/10。</p>
+</div>
+<div class="paper">
+<h3>8.2🌟 Placement, Not Variance: Redefining the Axis of Security for Multi-Agent AI Systems</h3>
+<p><strong>作者</strong>: Zakaria Elghazzali, Kenneth Eaton</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47747">2612.47747</a></p>
+<p><strong>分类</strong>: cs.AI, cs.MA</p>
+<p><strong>核心创新</strong>: 多 agent 系统通常靠监控「多少 agent 被攻陷」或「抗性水平的方差」这类聚合统计来加固。本文理论与真实部署双重证明这是错误的轴：把 MAS 建模为加权接触图，每个 agent 对虚假信息的抗性诱导一个易感性加权传输矩阵，把传播风险化为图上的流行病阈值。一阶谱扰动理论表明，高易感 agent 相对图 Perron 特征向量的位置（而非抗性分布方差）决定阈值移动的方向与幅度——固定平均抗性下，改变「放置」对流行病阈值的影响最高是改变方差的 4 倍。真实部署 MAS 的链式传播诊断证实假事实可跨 agent 边界传播，聚合测量与模型中心预测吻合；在理论识别的「live cell」区域，方差对级联规模的预测近乎为零（R²=0.01），而放置感知的谱暴露预测极好（pseudo-R²=0.93）。放置感知监控在所有预算下都降低级联漏报率。</p>
+<p><strong>评分理由</strong>: 用流行病阈值 + 谱扰动理论重定义 MAS 安全的「正确轴」，理论-部署闭环验证，方差 R²=0.01 vs 谱暴露 0.93 的反差极具冲击力，8.2/10。</p>
+</div>
+<div class="paper">
+<h3>8.2🌟 Predictive Energy-Based Attractors for Open-Ended Streaming Visual Memory</h3>
+<p><strong>作者</strong>: Qing Su, Jiaxin Yuan, Shihao Ji</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47753">2612.47753</a></p>
+<p><strong>分类</strong>: cs.CV, cs.AI, cs.LG, cs.RO</p>
+<p><strong>核心创新</strong>: 单目 RGB 长程感知需把观测在线组织成持久、内容可寻址的场景记忆，且不用 3D 传感器/相机位姿/分割掩码/预设场景数。现有记忆机制三大结构瓶颈：竞争 slot 模型在零和 softmax 下固定 slot 数、稀释共见场景；扁平 KV/Hopfield 存储以 O(T) 线性增长且无场景级分组；把共现地标绑进共享表征会平均成「特征汤」。提出 PEBA—— atop 冻结骨干 patch 的 O(1) 状态流式视觉记忆：在线通过 Noisy-OR 预测能量的免梯度闭式松弛推断非独占场景激活，当未解释的视觉惊奇仍高时生成新场景寄存器；把学习的上下文 place key 与前景权重从冻结外观值解耦，按视觉相似度跨多面寄存器路由记忆写入。在室内/自我中心/城市驾驶流、多骨干、为 SAM 2.1 与 StreamVGGT 即插即用，一致提升长程重访召回与下游跟踪、3D 一致性。</p>
+<p><strong>评分理由</strong>: 用预测能量吸引子把流式视觉记忆压到 O(1) 状态，同时解决 slot 固定、线性增长、特征汤三大瓶颈，跨多域即插即用实证扎实，8.2/10。</p>
+</div>
+<div class="paper">
+<h3>8.1🌟 Why does π₀ forget to speak? Model stitching locates different captioning failures in π₀ and π₀.₅</h3>
+<p><strong>作者</strong>: Raahim Arbaz, Muhammad Ibrahim Khalid, Walid Khalid, Eury Raza, Daneyal Rafique, Irtaza Khalid</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47722">2612.47722</a></p>
+<p><strong>分类</strong>: cs.CV</p>
+<p><strong>核心创新</strong>: 把 VLM 微调成机器人控制的 VLA 常使模型失去语言输出。PaliGemma 三个后代印证：π₀ 与 π₀-FAST 写不出 COCO caption，而 π₀.₅ 被普通提问时却能 caption——网络里到底哪里丢了？用「父模型作固定读取器」的功能差分，把每个后代的输出层换入 PaliGemma，经线性映射把中间隐状态喂入 PaliGemma 上层，探测这些状态中的图像内容（关键测试在 COCO 上预注册）。发现丢失位置不同：π₀ 的输出层仍能从 PaliGemma 隐状态 caption，但其 image token 线性可解码的物体内容更少，丢失在读出上游；而 PaliGemma 经单次重缩放就能从 π₀.₅ 的中层状态 caption，但 π₀.₅ 的输出头已不再读 PaliGemma 状态，丢失在头与 prompt。稀疏 crosscoder 特征计数无法做出这一区分，而本归因策略独立于训练选择。</p>
+<p><strong>评分理由</strong>: 用 model stitching 精确定位 VLA「忘记说话」这一有趣现象的不同失效位置，预注册测试 + 与 crosscoder 方法的对照使结论可信，8.1/10。</p>
+</div>
+<div class="paper">
+<h3>8.0🌟 LLM Agents Recover from Silent Tool Failures When Told or When They Know Better</h3>
+<p><strong>作者</strong>: Sugam Panthi, Muhaiminul Yeamin, Siyan Luo, Rabab Abdelfattah</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47719">2612.47719</a></p>
+<p><strong>分类</strong>: cs.CL, cs.SE</p>
+<p><strong>核心创新</strong>: 工具会「静默失败」——以正常格式返回错误值。能恢复的 agent 要么找到了取值的另一条路，要么模型早已记住答案；参数化知识会让 agent 的恢复能力看起来比实际更强。用故障注入在 ToolHop 多步工具任务及一个「所有名字均为虚构」的副本中植入静默失败，让后续工具接受错误值。有命名备份工具且不给消息时，三模型在真实任务合计成功 45%，虚构副本仅 6%（无失败时分别为 88%/82%）——差距正来自参数记忆。当给一个 flag 告知哪个结果错误，agent 能在虚构副本上赢回大部分损失；该 flag 在 ALFWorld、HotpotQA 同样有效，但在重试无效的 ToolMaze 上收效甚微。结论：工具使用的错误恢复应在模型无法凭记忆回答的任务上测试（如服务私有/最新数据的工具）。</p>
+<p><strong>评分理由</strong>: 用「虚构副本」这一巧妙对照剥离参数记忆的干扰，揭示 agent 恢复能力被高估的真实失效模式，开源任务与代码可复现，8.0/10 + 开源 🌟。</p>
+</div>
+<div class="paper">
+<h3>8.0🌟 How Much Speedup Is Left for Speculative Decoding on MoE Models?</h3>
+<p><strong>作者</strong>: Hongyu Li, Kuan Liu, Hong Huang, Huimin Lu, Yuan Chen, Xiaoyu Shen</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47734">2612.47734</a></p>
+<p><strong>分类</strong>: cs.AI</p>
+<p><strong>核心创新</strong>: 投机解码靠并行验证多个草稿 token 复用已加载权重来加速，但 MoE 目标的稀疏性在让解码变便宜的同时也限制了这种复用——验证会加载其 token 选择的专家并集，更长草稿成本更高反而抵消收益。本文用「理想加速比」（drafting 免费且全接受）对照真实 drafter 的实现加速比，跨 6 个 MoE 与 4 个 dense 目标系统分析。理想设定下 MoE 在每 token 选各自专家时达线性加速上限的 50%、全 token 用相同专家时 60%，而两个 dense 目标为 70-78%。真实 drafter 下验证两倍 token 两目标都约多产出 1 token/轮，但 MoE 实现加速降 10%、27B dense 升 7%。据此给出部署建议：专家全在 GPU 时按 batch size 调 drafter 与块长，部分 offload 时优先把 GPU 显存分给激活最异构专家的层。</p>
+<p><strong>评分理由</strong>: 用「理想 vs 实现」加速比的干净框架回答「MoE 投机解码还剩多少加速空间」这一务实问题，给出可操作的 offload 调参建议，8.0/10。</p>
+</div>
+<div class="paper">
+<h3>8.0🌟 ChainSDP: A GPU Interior-Point Solver for Certifiable Trajectory Optimization</h3>
+<p><strong>作者</strong>: Yicheng Huang, Hongpei Li, Shucheng Kang, Dongdong Ge, Huikang Liu, Heng Yang</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47725">2612.47725</a></p>
+<p><strong>分类</strong>: cs.RO, cs.AI</p>
+<p><strong>核心创新</strong>: 矩量/平方和（SOS）松弛为可认证轨迹优化提供路径，但产生的半定规划（SDP）求解昂贵；GPU 一阶求解器利用时间稀疏却常只达中等精度。证明同一链结构也能让内点法获得 GPU 加速并保持高 SDP 解精度：从稀疏牛顿基中消去阶段内部量后，留下带全局边界的块三对角接口系统；固定局部/接口/边界规模与右端项数时，结构化牛顿求解为 N 阶段 O(N) 工作量、O(log N) 并行深度。实现 ChainSDP GPU 内点求解器，通过批量局部消元与并行块循环归约落实该结构。在 PushT/PushBox/飞行器着陆上：11 个推动实例误差均低于 10⁻⁶，最大 PushBox 问题较 MOSEK 快 11.1×，并能求解超出 MOSEK 内存预算的着陆实例。</p>
+<p><strong>评分理由</strong>: 署名含 Heng Yang（可认证机器人学习/SDP 方向学者）；把内点法的高精度与 GPU 结构化并行结合，理论上界 + 11.1× 实测 + 突破 MOSEK 内存上限，8.0/10。</p>
+</div>
+<div class="paper">
+<h3>7.9🌟 AirDive: Selective Corrections for Frozen Robot Policies</h3>
+<p><strong>作者</strong>: Ziying Song, Wanshui Gan, Lei Yang, Lin Liu, Zirui Li, Zhuoran Xu et al.</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47757">2612.47757</a></p>
+<p><strong>分类</strong>: cs.RO, cs.AI, cs.LG</p>
+<p><strong>核心创新</strong>: 第二视角或朝目标的一次伸展可在一个任务上拯救冻结的机器人策略、却在另一个任务上干扰它；哪些任务值得帮助还取决于策略本身，因此为某一策略拟合的清单会左右它与其他策略的比较。提出 AirDive 免训练协议：从同一起点分别带/不带纠正运行每个策略，按「拯救减干扰」对任务排序，再在每个策略自己的清单、同伴的清单、共享清单下为每个策略打分。LIBERO-PRO 上，仅帮 π₀.₅ 的 27 任务中 7 个，成功率从 57.8% 升到 78.2%，高于帮全部 27 任务的 71.4%；两者都用 OpenVLA-OFT 清单时 π₀.₅ 领先 23.5 分、都用自己清单时领先 51.2 分。20 个新任务上，交换等长清单平均使差距移动 8.65 分。</p>
+<p><strong>评分理由</strong>: 揭示「选择性纠正清单本身会左右策略比较」这一被忽视的评测公平性问题，免训练协议 + 跨清单敏感性分析有方法论价值，7.9/10。</p>
+</div>
+
+    </section>
+
+    <section>
+      <h2>🔥 GitHub Trending <span style="font-size:0.7em;color:#888">(按当日新增 Star)</span></h2>
+<div class="repo"><span class="stars">🔥 +2,574 (⭐32,912)</span><a href="https://github.com/cursor/plugins">cursor/plugins</a><span>TypeScript</span><p>Cursor 插件规范与官方插件集</p></div>
+<div class="repo"><span class="stars">🔥 +2,326 (⭐14,929)</span><a href="https://github.com/0x0funky/agent-sprite-forge">0x0funky/agent-sprite-forge</a><span>Python</span><p>把请求变成 2D 游戏美术的 agent skills：角色/动作/地图乃至可在浏览器游玩的整款游戏</p></div>
+<div class="repo"><span class="stars">🔥 +2,052 (⭐32,240)</span><a href="https://github.com/BitterSecurity/Decepticon">BitterSecurity/Decepticon</a><span>Python</span><p>面向红队的自主渗透测试/攻击 Agent</p></div>
+<div class="repo"><span class="stars">🔥 +1,689 (⭐362,547)</span><a href="https://github.com/mattpocock/skills">mattpocock/skills</a><span>Shell</span><p>Matt Pocock 开源的「真工程师」AI 编码 skills，直接来自其 .agents 目录</p></div>
+<div class="repo"><span class="stars">🔥 +1,164 (⭐33,097)</span><a href="https://github.com/togg53192-cmd/jailbreaks">togg53192-cmd/jailbreaks</a><span>—</span><p>作者收集的全部 LLM 越狱 prompt 清单</p></div>
+<div class="repo"><span class="stars">🔥 +1,065 (⭐134,111)</span><a href="https://github.com/pbakaus/impeccable">pbakaus/impeccable</a><span>Rust</span><p>给编码 agent 的设计词汇表，用更精致更大胆的取向来引导生成，在上线前拦住 AI slop</p></div>
+<div class="repo"><span class="stars">🔥 +1,024 (⭐5,780)</span><a href="https://github.com/thisnick/agent-wechat">thisnick/agent-wechat</a><span>HTML</span><p>开源微信客户端替代品，支持桌面/CLI/API/AI agent（已暂停更新）</p></div>
+<div class="repo"><span class="stars">🔥 +776 (⭐278,286)</span><a href="https://github.com/NousResearch/hermes-agent">NousResearch/hermes-agent</a><span>Python</span><p>Nous Research 的「与你一起成长」的 agent</p></div>
+<div class="repo"><span class="stars">🔥 +635 (⭐97,263)</span><a href="https://github.com/infiniflow/ragflow">infiniflow/ragflow</a><span>Go</span><p>agent 原生数据库：从 RAG 引擎长成的上下文基础设施</p></div>
+<div class="repo"><span class="stars">🔥 +541 (⭐346,188)</span><a href="https://github.com/obra/superpowers">obra/superpowers</a><span>Shell</span><p>一个真正可用的 agentic skills 框架与软件开发方法论</p></div>
+
+    </section>
+
+    <footer>
+      <p>生成时间 2026-12-31 ·
+        <a href="https://yenanjing.github.io/ai-briefings/">← 返回全部简报</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

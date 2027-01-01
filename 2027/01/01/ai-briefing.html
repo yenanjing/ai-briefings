@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Briefing - 2027-01-01</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; margin-bottom: 40px; padding: 40px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; color: white; }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    header .date { font-size: 1.2em; opacity: 0.9; }
+    header .stats { margin-top: 15px; font-size: 0.95em; opacity: 0.85; }
+    section { margin-bottom: 40px; }
+    h2 { font-size: 1.5em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; color: #1a1a2e; }
+    .paper { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .paper h3 { color: #1a1a2e; margin-bottom: 12px; font-size: 1.1em; }
+    .paper p { margin-bottom: 6px; font-size: 0.92em; color: #4a4a5a; }
+    .paper a { color: #667eea; text-decoration: none; }
+    .paper a:hover { text-decoration: underline; }
+    .repo { background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .repo a { color: #667eea; text-decoration: none; font-size: 1.05em; }
+    .repo .stars { color: #f39c12; font-weight: bold; }
+    .repo p { width: 100%; color: #4a4a5a; font-size: 0.9em; margin-top: 4px; }
+    footer { text-align: center; margin-top: 40px; padding: 20px; color: #888; font-size: 0.9em; }
+    footer a { color: #667eea; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🤖 AI Research Briefing</h1>
+      <div class="date">2027-01-01</div>
+      <div class="stats">12 篇论文 · 9 个 GitHub Trending 项目 · arXiv L1</div>
+    </header>
+
+    <section>
+      <h2>📝 论文精选</h2>
+<div class="paper">
+<h3>8.2 TwinRecon: Unposed Generative Reconstruction via Coupled Shape-Pointmap Diffusion</h3>
+<p><strong>作者</strong>: Jinjian Zhao, Jiahao Chang, Yushuang Wu, Xianzu Wu, Yan-Pei Cao, Zi-Xin Zou et al.</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.50274">2612.50274</a></p>
+<p><strong>分类</strong>: cs.CV</p>
+<p><strong>核心创新</strong>: 从稀疏、无位姿多视角图像重建 3D 物体，需要基于可见像素的相机位姿恢复 + 全局生成先验补全未观测区域。现有混合流水线把稠密 2D-3D 对应当作解耦的静态条件喂给 3D 扩散模型。提出耦合 shape-pointmap 扩散，把形状与 pointmap 联合建模，使位姿恢复与生成补全相互约束。</p>
+<p><strong>评分理由</strong>: 署名含 Yan-Pei Cao / Zi-Xin Zou（知名 3D 视觉与生成重建学者）；把 2D-3D 对应从静态条件升级为耦合扩散联合建模是概念性创新，稀疏无位姿设定实证扎实，8.2/10。</p>
+</div>
+<div class="paper">
+<h3>8.0 JEPA-Loc: Learning to Track with Fewer Wireless Resources via World Models</h3>
+<p><strong>作者</strong>: Guangjin Pan, Zhiqiang Yuan, Minjie Tang, Lu Bai, Jeongwan Kang, Henk Wymeersch</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.50227">2612.50227</a></p>
+<p><strong>分类</strong>: eess.SP, cs.LG, cs.NI</p>
+<p><strong>核心创新</strong>: 5G/6G 连续用户设备（UE）跟踪传统上需在每个时隙发送定位参考信号 PRS，占用大量时频资源。研究如何在多基站多时隙间分配 PRS 以更少资源持续跟踪。用世界模型（JEPA）学习跟踪动力学，让控制器决定何时、在哪个基站发信号，大幅降低无线资源占用。</p>
+<p><strong>评分理由</strong>: 署名含 Henk Wymeersch（6G/无线定位知名学者）；把 JEPA 世界模型引入无线资源分配这一跨域迁移新颖，问题定义清晰且面向真实 6G 痛点，8.0/10。</p>
+</div>
+<div class="paper">
+<h3>8.0 Cache Complete Cone Prefill for Local-Attention Decoders</h3>
+<p><strong>作者</strong>: Zhaoyun Chen, Kehan Liu, Li Ao, Yiyang Liu, Xianquan Yan</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.50232">2612.50232</a></p>
+<p><strong>分类</strong>: cs.LG, cs.CL</p>
+<p><strong>核心创新</strong>: 在 local attention 解码器中，prefill 阶段有一部分计算既不影响下一个 token 也不影响任何后续 token。提出 Cache Complete Cone Prefill（C3P），一个免训练、免校准的加速器，保留预训练权重与原生解码接口，剔除 prefill 中的无效计算以降低 time-to-first-token。</p>
+<p><strong>评分理由</strong>: 直击 local-attention decoder 部署中 prefill 冗余这一真实系统痛点，免训练免校准、保留原生接口的工程友好设计价值高，8.0/10。</p>
+</div>
+<div class="paper">
+<h3>7.9 Backstop First: Empirical Failure Modes of Reasoning-DoS Defenses and the Role of Deterministic Caps</h3>
+<p><strong>作者</strong>: Chao Pan</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.50211">2612.50211</a></p>
+<p><strong>分类</strong>: cs.CR, cs.CL</p>
+<p><strong>核心创新</strong>: 大型推理模型（LRM）靠长思维链解题，但变长解码使服务系统暴露于 Reasoning-DoS 攻击——prompt-only 输入膨胀 token 占用、拖垮并发批次。系统实证六类缓解范式（早退监控、预推理路由、prompt 审计、外部上限等）的失效模式，并论证确定性硬上限作为最后兜底的必要性。</p>
+<p><strong>评分理由</strong>: 首次系统梳理 Reasoning-DoS 防御的实证失效模式并给出「确定性上限兜底」这一可落地结论，对 LRM 生产部署安全有直接价值，7.9/10。</p>
+</div>
+<div class="paper">
+<h3>7.9 Safety × Security: AgentS²Range for Evaluating Long-Horizon Cyber Attacks on Agent-based Systems</h3>
+<p><strong>作者</strong>: Wenjie Xiao, Xinhong Duan, Sicheng He, Qingren Zhang, Biyu Zhou, Dongqin Liu et al.</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.50228">2612.50228</a></p>
+<p><strong>分类</strong>: cs.CR, cs.AI</p>
+<p><strong>核心创新</strong>: AI agent 进入信息系统后，agent 安全失效与软件漏洞会在系统组件间交互，形成新攻击面。现有基准大多把两类风险隔离评测。提出 AgentS²Range，首个在端到端业务流中评测 agent 系统上 long-horizon 自主网络攻击的基准，把 safety 失效与 security 漏洞的交互纳入考量。</p>
+<p><strong>评分理由</strong>: 把 agent safety 与系统 security 两轴在 long-horizon 网络攻击场景下联合评测是新的基准视角，填补了隔离评测的空白，7.9/10。</p>
+</div>
+<div class="paper">
+<h3>7.8 ARMS: Alarm-triggered Routing with Matched Supervision for Frozen Vision-Language-Action Policies</h3>
+<p><strong>作者</strong>: Jianyu Chen, Chenyang Jiang, Junyu Long, Guoying Sun, Yandong Guo, Yiren Zhao et al.</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.50263">2612.50263</a></p>
+<p><strong>分类</strong>: cs.RO</p>
+<p><strong>核心创新</strong>: 冻结 VLA 策略在操作 rollout 的不同阶段各有所长，但一个失败配置可能同时难住两个策略，使简单交接失效。核心洞察：应在纠正干预真正产生的 post-recovery 状态下比较候选策略——那里下一个 VLA 要重新接管。提出 ARMS，告警触发路由 + 匹配监督。</p>
+<p><strong>评分理由</strong>: 「在恢复后状态而非失败点比较策略」这一洞察解决了多 VLA 路由中被忽视的评测错位，匹配监督设计严谨，7.8/10。</p>
+</div>
+<div class="paper">
+<h3>7.8🌟 Gaussian Approximation for Covariance-Mixture Posteriors</h3>
+<p><strong>作者</strong>: Emilio Porcu, Mohammed El-Amine Azz, Antonello Maruotti, Marcos López De Prado</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.50244">2612.50244</a></p>
+<p><strong>代码</strong>: <a href="https://github.com/meazz2/gaussian-cov-mixtures">github.com/meazz2/gaussian-cov-mixtures</a></p>
+<p><strong>分类</strong>: math.ST, cs.LG, stat.ML</p>
+<p><strong>核心创新</strong>: 研究在固定数量未知协方差尺度下、高斯先验回归均值向量的联合后验。识别出一个谱比率，它同时决定后验矩匹配与 Kass–Steffey 高斯近似的精度：分子在先验支撑上累加平方残差特征值，分母度量尺度上的后验曲率。</p>
+<p><strong>评分理由</strong>: 署名含 Marcos López De Prado（金融机器学习知名学者）；给出协方差混合后验高斯近似精度的可解析判据，理论清晰且开源可复现，7.8/10 + 开源 🌟。</p>
+</div>
+<div class="paper">
+<h3>7.7 ZYT-MoBoT-0.5: A Generalist Robot Mobility System</h3>
+<p><strong>作者</strong>: ZYT AI Team, Chuangxin Yuan, Fan Zhou, Guiyong Zheng, Guli Zhang, Hanpeng Zhao et al.</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.50262">2612.50262</a></p>
+<p><strong>分类</strong>: cs.RO</p>
+<p><strong>核心创新</strong>: 专用导航模型在理解复杂指令、规划 long-horizon 任务、泛化到新环境上仍有困难。提出通用机器人移动系统，把通用 agent 的推理、规划与工具使用能力从数字世界延伸到物理世界导航，构建 0.5B 级可部署移动系统。</p>
+<p><strong>评分理由</strong>: 把通用 agent 的推理/工具使用能力迁移到具身导航这一「generalist mobility」定位清晰，端侧小模型可部署有工程价值，7.7/10。</p>
+</div>
+<div class="paper">
+<h3>7.6 The Return of Classical Operators: Medical Image Segmentation in the LLM Era</h3>
+<p><strong>作者</strong>: Qing Xu, Zhen Chen</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.50249">2612.50249</a></p>
+<p><strong>分类</strong>: cs.CV</p>
+<p><strong>核心创新</strong>: 深度神经网络主导医学图像分割十年，但其分割知识隐式藏在百万参数中，每个决策难以追溯与纠正。经典算子把这类知识显式表达为公式，过去因每个公式都需手工设计而被搁置。论证它们受限的是表达力而非原理本身，LLM 时代可自动设计算子，让分割决策可解释可修正。</p>
+<p><strong>评分理由</strong>: 「经典算子 + LLM 自动设计」挑战了 DNN 隐式知识不可追溯这一惯性，可解释可纠正的分割方向有方法论价值，7.6/10。</p>
+</div>
+<div class="paper">
+<h3>7.5 FloorScape: Rich and Faithful 3D Indoor Scene Generation from Floorplans</h3>
+<p><strong>作者</strong>: Liewen Liao, Luchao Wang, Yaohua Wang, Zhi Chen, Yaoming Wang, Jin Li et al.</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.50221">2612.50221</a></p>
+<p><strong>分类</strong>: cs.CV</p>
+<p><strong>核心创新</strong>: 从户型图生成 3D 室内场景需同时做到：遵循指定布局（faithful）并用丰富真实的上下文细节填充空间（rich）。现有方法难以兼得——分解式方法先预测布局再生成/检索资产，结果稀疏且不够真实。提出 FloorScape 实现丰富且忠实的场景生成，可用于室内设计与具身仿真。</p>
+<p><strong>评分理由</strong>: 同时解决「布局忠实」与「细节丰富」这一 3D 场景生成的经典矛盾，面向具身仿真有应用价值，7.5/10。</p>
+</div>
+<div class="paper">
+<h3>7.4 KalmanAgent: Prediction and Update for Autonomous Dynamic Robotic Manipulation</h3>
+<p><strong>作者</strong>: Qijin Song, Weibang Bai</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.50234">2612.50234</a></p>
+<p><strong>分类</strong>: cs.RO</p>
+<p><strong>核心创新</strong>: 通用机器人 agent 在动态操作中面临显著端到端延迟：目标在感知、推理、执行全程持续移动，基于陈旧观测规划的抓取常失败。agent 需判断何时获取额外观测、何时沿用预测。引入 Kalman 预测-更新机制来协调这一决策，降低陈旧观测导致的抓取失败。</p>
+<p><strong>评分理由</strong>: 用 Kalman 预测-更新框架解决动态操作中「何时重新观测」的延迟-新鲜度权衡，问题真实、方案简洁，7.4/10。</p>
+</div>
+<div class="paper">
+<h3>7.4 When Memory Misleads: Learning Task-Conditioned Applicability for Reliable Conversational Memory</h3>
+<p><strong>作者</strong>: Beichen Huang, Zongxi Li, Haoran Xie</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.50226">2612.50226</a></p>
+<p><strong>分类</strong>: cs.CL, cs.AI</p>
+<p><strong>核心创新</strong>: 长期对话助手跨会话检索过去轮次，但语义相关并不决定一段记忆在所有权、参与者或内容被修订时是否适用。基于重叠的剪枝会放过不适用的轮次，而 LLM 过滤要么过度剪枝要么高延迟。对 4 类架构 10 个模型的 probe 发现 Late-Layer Applicability Collapse，并提出学习任务条件化的适用性判断。</p>
+<p><strong>评分理由</strong>: 揭示对话记忆「语义相关≠任务适用」这一被忽视的失效模式，Late-Layer Applicability Collapse 的实证发现有洞察价值，7.4/10。</p>
+</div>
+    </section>
+
+    <section>
+      <h2>🔥 GitHub Trending <span style="font-size:0.7em;color:#888">(按当日新增 Star)</span></h2>
+<div class="repo"><span class="stars">🔥 +1,489 (⭐363,667)</span><a href="https://github.com/mattpocock/skills">mattpocock/skills</a><span>Shell</span><p>Matt Pocock 开源的「真工程师」AI 编码 skills，直接来自其 .agents 目录</p></div>
+<div class="repo"><span class="stars">🔥 +1,260 (⭐16,019)</span><a href="https://github.com/0x0funky/agent-sprite-forge">0x0funky/agent-sprite-forge</a><span>Python</span><p>把请求变成 2D 游戏美术的 agent skills：角色/动作/地图乃至可在浏览器游玩的整款游戏</p></div>
+<div class="repo"><span class="stars">🔥 +1,189 (⭐227,437)</span><a href="https://github.com/firecrawl/firecrawl">firecrawl/firecrawl</a><span>TypeScript</span><p>让 agent 更聪明的知识基础设施，连接 agent 与 web 及 Alexandria 万物库</p></div>
+<div class="repo"><span class="stars">🔥 +968 (⭐90,642)</span><a href="https://github.com/opendatalab/MinerU">opendatalab/MinerU</a><span>Python</span><p>把 PDF/Office 等复杂文档转成 LLM 可用的 markdown/JSON，服务 agentic 工作流</p></div>
+<div class="repo"><span class="stars">🔥 +376 (⭐88,334)</span><a href="https://github.com/bytedance/deer-flow">bytedance/deer-flow</a><span>Python</span><p>字节开源的 long-horizon SuperAgent harness，集研究/编码/创作为一体，带沙箱/记忆/工具/子agent</p></div>
+<div class="repo"><span class="stars">🔥 +318 (⭐9,655)</span><a href="https://github.com/shinyobjectz/raea">shinyobjectz/raea</a><span>TypeScript</span><p>Render Anything Engine：用 TypeScript+Solid+Three.js 让 AI 生成视频/动效/3D/游戏，在自己 GPU 上渲染</p></div>
+<div class="repo"><span class="stars">🔥 +213 (⭐28,080)</span><a href="https://github.com/OpenBMB/MiniCPM-o">OpenBMB/MiniCPM-o</a><span>Python</span><p>边看边听边说、同时思考与行动的端侧多模态模型</p></div>
+<div class="repo"><span class="stars">🔥 +207 (⭐56,032)</span><a href="https://github.com/KeygraphHQ/shannon">KeygraphHQ/shannon</a><span>TypeScript</span><p>面向 Web 应用与 API 的 AI 渗透测试 agent，分析源码、识别攻击向量并执行真实 exploit</p></div>
+<div class="repo"><span class="stars">🔥 +35 (⭐8,795)</span><a href="https://github.com/hatchet-dev/hatchet">hatchet-dev/hatchet</a><span>Go</span><p>面向后台任务、AI agent 与持久化工作流编排的引擎</p></div>
+    </section>
+
+    <footer>
+      <p>生成时间 2027-01-01 ·
+        <a href="https://yenanjing.github.io/ai-briefings/">← 返回全部简报</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
